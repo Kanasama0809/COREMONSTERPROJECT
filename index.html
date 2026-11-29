@@ -2320,6 +2320,42 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 /* 長めの説明文：最後の行に1〜2文字だけ残らないように、行の長さをそろえる */
 .td,.tabletHint,.aboutNote,.gbSub,.evStory,.cpIntro,.frNote,.evRw,.pEmpty,.stLockMsg,.nwMsg,.askTitle,.ewNote{text-wrap:pretty}
 .cpCopy h2,.ban h2{text-wrap:balance}
+
+/* ガチャ一覧（11/29）縦に並べる＋背景ぼかし */
+.gachaBlur{position:fixed;inset:-40px;z-index:0;pointer-events:none;display:none}
+.gachaBlur>div{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(20px) brightness(.42) saturate(1.3);opacity:0;transition:opacity .5s}
+.gachaBlur>div.on{opacity:1}
+#gacha.gList:not(.shopMode) .gachaBlur{display:block}
+#gacha>*:not(.gachaBlur){position:relative;z-index:1}
+#gacha .foot{z-index:3}
+.gvH{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-size:13px;font-weight:900;letter-spacing:.05em;color:#fff}
+.gvH::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffffff55,#fff0)}
+.gvH span{font-size:10px;padding:2px 8px;border-radius:99px;background:#3a6ad0}.gvH span.ev{background:#ff5a7a}
+.gBlock.gv{background:none;border:0;box-shadow:none;overflow:visible;margin-bottom:10px}
+.gvBn{position:relative;display:block;aspect-ratio:3/1;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 6px 18px #0009;border:1px solid #ffffff22;cursor:pointer;transition:transform .15s,filter .3s}
+.gvBn:active{transform:scale(.98)}
+.gBlock.gvShut .gvBn{filter:brightness(.78)}
+.gBlock.gvOn .gvBn{outline:3px solid #ffd76a;outline-offset:-3px;box-shadow:0 0 22px #ffd76a55,0 6px 18px #0009}
+.gvPer{position:absolute;left:8px;top:8px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:#000b;border:1px solid #fff4;color:#fff}
+.gvPer.ev{background:#ff5a7a;border-color:#ff9ab0}
+.gvNo{position:absolute;right:8px;top:8px;font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;background:#0009;border:1px solid #fff3;color:#fff}
+.gvNm{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 6px;background:linear-gradient(#0000,#000c);font-weight:900;font-size:14px;color:#fff;text-shadow:0 1px 4px #000;text-align:left}
+.gvNm i{font-style:normal;font-weight:700;font-size:10px;opacity:.85;margin-left:6px}
+.gBlock.gvShut .gBody{display:none}
+.gBlock.gv .gBody{margin-top:-8px;padding:18px 12px 12px;border-radius:0 0 16px 16px;background:#0b1226d9;border:1px solid #ffffff1f;border-top:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:gvOpen .3s ease}
+@keyframes gvOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.gvPity{margin-bottom:10px}.gvPity>div:first-child{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;color:#d8e6f5}.gvPity b{font-size:18px;color:var(--ga)}
+.gvBar{height:9px;border-radius:99px;background:#0007;margin-top:5px;overflow:hidden;border:1px solid #fff2}.gvBar i{display:block;height:100%;background:linear-gradient(90deg,#8a7cff,#ffd76a)}
+.gvSec{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;margin:12px 2px 6px;color:#fff}
+.gvSec .rateLink{margin:0;padding:0;font-size:11px}
+.gvPick{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.gvPick::-webkit-scrollbar{display:none}
+.gvPc{flex:0 0 64px;text-align:center}.gvPc img{width:64px;aspect-ratio:5/7;object-fit:cover;border-radius:7px;border:2px solid #fff3;display:block}
+.gvPc span{display:block;font-size:9px;margin-top:3px;line-height:1.2;max-height:2.4em;overflow:hidden;color:#dfe8f5}
+.gvR{display:inline-block;font-style:normal;font-size:8.5px;font-weight:900;padding:0 5px;border-radius:99px}
+.gvR.r-UR{background:#ffd76a;color:#2a1a00}.gvR.r-SR{background:#b48cff;color:#1a0a33}.gvR.r-R{background:#6ab8ff;color:#001a33}.gvR.r-N{background:#9aa6b8;color:#111}.gvR.r-Q{background:#e9dcff;color:#2a0a4a}
+.gvR.r-CR{background:linear-gradient(90deg,#ff6ad5,#ffd76a,#6ae0ff);color:#1a0a1a}
+.gvCol{display:flex;align-items:center;gap:8px;font-size:12px;color:#fff}.gvCol .gvBar{flex:1;margin:0}.gvCol .gvBar i{background:#6ae0a0}
+.gvRates{display:flex;gap:4px;margin-top:8px}.gvRates span{flex:1;text-align:center;font-size:10px;padding:4px 0;border-radius:8px;background:#0006;color:#fff}.gvRates b{display:block;font-size:12px}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2330,7 +2366,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.55.3</div>
+ <div class="tVer" id="tVer">ver.5.59.0</div>
 </div>
 
 <div id="app">
@@ -2777,6 +2813,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 </div>
 
 <div id="gacha" class="hide gList">
+ <div id="gachaBlur" class="gachaBlur"><div></div><div></div></div>
  <div class="editorHead"><h1>ガチャ</h1><div class="sub">引いたカードはすぐ所持に入ります（データは端末に保存）</div><div id="gachaTicketBadge" class="ticketBadge hide">🎫 0</div><div id="gachaShard" class="shardBadge">🔹 0</div><div id="gachaCrystal" class="crystalBadge">💎 0</div></div>
  <div class="gmTabs"><button type="button" id="gmGacha" class="gmTab on" onclick="setGachaMode(false)">ガチャ</button><button type="button" id="gmShop" class="gmTab" onclick="setGachaMode(true)">ショップ</button></div>
  <div id="shopView" class="shopView"></div>
@@ -3003,7 +3040,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.55.3</div>
+  <div class="aboutVer" id="aboutVer">ver.5.59.0</div>
   <div class="aboutRow">開発：かな</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3667,7 +3704,10 @@ const PROMO_TOTAL=Math.max(...Object.values(PROMO_NO));
 // 図鑑でどのタブに入れるか。イベントのカード（ガチャ上は pack 90）もプロモ枠へ
 function codexTabOf(c){return (c.event||c.pack===0||c.codexSeen)?0:(c.b2?92:(c.pack??1))}   // 第2弾（共通・ボルテア・フロスティア）は1つのタブ
 BOSS_CARDS.forEach(c=>{if(!CARD_IMAGES[c.id]&&CARD_IMAGES[c.imgOf])CARD_IMAGES[c.id]=CARD_IMAGES[c.imgOf]});
-P.forEach(c=>{if(c.imgOf&&!CARD_IMAGES[c.id]&&CARD_IMAGES[c.imgOf])CARD_IMAGES[c.id]=CARD_IMAGES[c.imgOf]});   // 絵がまだのカードは元の絵を仮に使う
+P.forEach(c=>{if(c.imgOf&&!CARD_IMAGES[c.id]&&CARD_IMAGES[c.imgOf])CARD_IMAGES[c.id]=CARD_IMAGES[c.imgOf]});
+/* 11/26 バランス調整：元のカードと、同じ能力のCR・プロモ（baseId）にまとめて反映。ボス専用は対象外 */
+const BAL_1126={"b2c01": {"atk": 5000, "def": 5000}, "b2v02": {"def": 3000}, "uradracula": {"atk": 5500, "def": 5500}, "b3m55": {"def": 3500}, "b3m38": {"def": 4500}, "lk09": {"def": 6000, "turnG": {"h": [{"a": "heal", "x": 1000}], "t": [{"a": "heal", "x": 500}]}, "text": "守護。自分のターンの初めに【博打】表：自分のHPを+1000する／裏：自分のHPを+500する"}, "b3m34": {"def": 4000}, "tarakong": {"def": 3500, "atk": 4500}, "b2f16": {"atk": 2500, "def": 3500}, "lk07": {"atk": 3500, "def": 3500}, "xm12": {"atk": 3500}, "xm11": {"onActs": [{"a": "discardEnemy", "n": 2}], "text": "突撃。登場時、相手の手札を2枚ランダムに捨てさせる"}, "kami": {"cost": 4, "text": "自分のHPを-3000する。その後、相手の場のモンスター全てを破壊する"}, "hontou": {"cost": 6}, "mimi": {"cost": 6, "text": "自分の場が全て埋まっているなら、このカードのコストを-5する。コスト4以下のモンスター全てを破壊する"}, "b3s24": {"acts": [{"a": "killAll", "maxDef": 2500}, {"a": "heal", "x": 2500, "if": "even"}], "text": "相手のDEF2500以下のモンスターを全て破壊する。自分の偶数回目のターンなら、自分のHPを+2500する"}, "b2f31": {"acts": [{"a": "freeze", "t": "all"}, {"a": "curseAll", "def": 1000}, {"a": "draw", "n": 1}], "text": "相手のモンスター全てを【凍結】する。次の自分のターンの開始まで、相手のモンスター全てのDEFを-1000する。その後、自分の山札を1枚ドローする"}, "jirasanaide": {"cost": 2, "text": "自分のモンスター全てを破壊する。その後、破壊したモンスターの数×2000ダメージを相手プレイヤーに与える"}, "firecurve": {"text": "相手のDEF2000以下のモンスター全てを破壊する"}, "gabriel": {"cost": 4}, "chantprep": {"cost": 2}, "b3l24": {"cost": 3}, "maketakunai": {"cost": 5, "text": "自分の墓地のカードの枚数×1000、自分のHPを+する（最大+5000）"}, "b2f34": {"cost": 4, "acts": [{"a": "random", "list": [{"a": "freeze", "t": "all"}, {"a": "dmg", "x": 3000}, {"a": "heal", "x": 3000}, {"a": "draw", "n": 2}]}], "text": "ランダムで1つ：相手のモンスター全てを【凍結】する／相手プレイヤーに3000ダメージ／自分のHPを+3000する／自分の山札を2枚ドローする"}, "b3l11": {"acts": [{"a": "copyDeck", "maxCost": 3, "put": 1}], "text": "自分の場のコスト3以下のモンスター1体と同じカードを、自分の山札から1枚、空いている自分のレーンに出す"}, "spelllock": {"cost": 4}, "b2v46": {"cost": 4}, "xm20": {"cost": 2}, "b3m84": {"cost": 3}, "b2f35": {"acts": [{"a": "kill", "maxDef": 3000}], "text": "相手のDEF3000以下のモンスター1体を破壊する"}, "b2f41": {"cost": 2}, "quickorder": {"eff": "acts", "acts": [{"a": "buffOne", "atk": 500, "charge": 1}], "text": "次の自分のターンの開始まで、自分のモンスター1体に突撃を与え、ATKを+500する"}, "b2c36": {"cost": 3}, "b3l19": {"cost": 3}, "b3m62": {"acts": [{"a": "buffOne", "def": 2000}], "text": "次の自分のターンの開始まで、自分のモンスター1体のDEFを+2000する"}, "b2v33": {"acts": [{"a": "buffAll", "atk": 2000}], "text": "次の自分のターンの開始まで、自分のモンスター全てのATKを+2000する"}, "b3m90": {"cost": 1}, "b2c35": {"cost": 3}, "b2v05": {"shockHit": 2500, "text": "突撃。このモンスターとバトルした相手モンスターに【感電2500】を与える"}, "b2v15": {"atk": 2000, "def": 500}, "b2f17": {"atk": 2500, "def": 1500}, "b2c06": {"atk": 3000, "def": 2000}, "hw07": {"atk": 2000, "def": 2000}, "b2c28": {"atk": 1000, "def": 1000}, "xm16": {"atk": 3000, "def": 0}, "xm04": {"atk": 1500, "def": 2500}, "xm08": {"link": ["サンタ・クロース"], "pas": [{"if": "link", "atk": 1000}], "text": "突撃。【リンク「サンタ・クロース」】：ATK+1000"}, "xm18": {"link": ["マックロース"], "pas": [{"if": "link", "atk": 1000}], "text": "突撃。【リンク「マックロース」】：ATK+1000"}, "b2c31": {"acts": [{"a": "freeze", "t": "all"}, {"a": "kill"}], "text": "相手のモンスター全てを【凍結】する。その後、相手のモンスター1体を破壊する"}, "kinkyu": {"eff": "acts", "acts": [{"a": "heal", "x": 1000}], "text": "自分のHPを+1000する"}, "b3m68": {"acts": [{"a": "heal", "x": 1000}], "text": "自分のHPを+1000する"}, "b2f42": {"acts": [{"a": "heal", "x": 2000}], "text": "自分のHPを+2000する"}, "b2c42": {"acts": [{"a": "heal", "x": 2000}], "text": "自分のHPを+2000する"}, "b2v49": {"acts": [{"a": "heal", "x": 3000}], "text": "自分のHPを+3000する"}, "magnetmin": {"atk": 0, "def": 2000}, "ikiru": {"atk": 3500, "def": 4500}, "b2v21": {"atk": 3500, "def": 3500, "shockHit": 1000, "text": "このモンスターとバトルした相手モンスターに【感電1000】を与える"}, "b2f10": {"atk": 3000, "def": 3500}, "b3m39": {"atk": 3000, "def": 4500}, "b3m40": {"atk": 3000, "def": 4500}, "lk05": {"atk": 2500, "def": 3500}, "b3l17": {"atk": 2000, "def": 4000}, "b3m41": {"atk": 4000, "def": 5000}, "b3m57": {"atk": 2000, "def": 4000}, "boobybar": {"atk": 2000, "def": 3000}, "b2f07": {"atk": 2500, "def": 2500}, "b2f_setsu": {"atk": 3500, "def": 5500}, "dk_raizen": {"atk": 4500, "def": 3000}, "b2c38": {"acts": [{"a": "returnMon", "rand": 1}], "text": "自分の墓地のモンスター1体をランダムに手札に加える"}, "lk18": {"def": 4000}, "b2v20": {"atk": 1000, "def": 4000}, "b2c16": {"atk": 1000, "def": 3500}, "b3s15": {"def": 4000}, "b3m32": {"def": 3500}, "b3m60": {"atk": 6000, "def": 6000}, "xm03": {"def": 3500}};
+P.forEach(c=>{const k=BAL_1126[c.id]?c.id:(!c.bossOnly&&c.baseId&&BAL_1126[c.baseId]?c.baseId:null);if(!k)return;const v=JSON.parse(JSON.stringify(BAL_1126[k]));Object.assign(c,v)});   // 絵がまだのカードは元の絵を仮に使う
 
 /* ================= 基盤 ================= */
 function $(id){return document.getElementById(id)}
@@ -3748,9 +3788,26 @@ function sfxCard(card,scene,fallback){
  sfx(fallback||({atk:"hit",summon:"summon",cast:"cast",death:"boom"})[scene]||"sel");
 }
 
+/* 音が消える対策（iPhone）：
+   ・アプリの切りかえ・通知・ほかのアプリの音で、AudioContext が止まる（suspended／interrupted）ことがある
+   ・止まっていたら、画面をさわったときと画面に戻ったときに再開する。再開できないときは作り直す
+   ・止まっている間の音は捨てずに、再開してから鳴らす */
+function acNew(){try{if(AC&&AC.close&&AC.state!="closed"){const q=AC.close();if(q&&q.catch)q.catch(()=>{})}}catch(e){}AC=null;try{AC=new (window.AudioContext||window.webkitAudioContext)();AC._tries=0}catch(e){AC=null}return AC}
+function acWake(){if(!AC||AC.state=="closed")acNew();if(!AC)return Promise.reject();if(AC.state=="running"){AC._tries=0;return null}
+ if((AC._tries=(AC._tries||0)+1)>2)acNew();if(!AC)return Promise.reject();
+ const x=AC;return Promise.race([x.resume(),new Promise((_,rj)=>setTimeout(rj,600))]).then(()=>{if(x.state!="running")throw 0;x._tries=0})}
+function acUnlock(){if(!sndOn)return;try{const p=acWake();if(p&&p.catch)p.catch(()=>{});
+ const x=AC;if(!x)return;const b=x.createBuffer(1,1,22050),s=x.createBufferSource();s.buffer=b;s.connect(x.destination);s.start(0)}catch(e){}}
+if(typeof document!="undefined"&&document.addEventListener){["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,acUnlock,{capture:true,passive:true}));
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&AC&&AC.state!="running"){const p=acWake();if(p&&p.catch)p.catch(()=>{})}});
+ window.addEventListener&&window.addEventListener("pageshow",()=>{if(AC&&AC.state!="running"){const p=acWake();if(p&&p.catch)p.catch(()=>{})}})}
 function sfx(t){if(!sndOn)return;
  if(playFile(t))return;                    // ファイルがあればそれを鳴らす
- try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume();
+ let p;try{p=acWake()}catch(e){return}
+ if(p&&p.then){const at=Date.now();p.then(()=>{if(Date.now()-at<700)sfxNow(t)}).catch(()=>{});return}
+ sfxNow(t)}
+function sfxNow(t){if(!AC)return;
+ try{
  if(t=="summon")tone(280,620,.14,"square",.07);
  else if(t=="cast"){tone(660,1250,.16,"sine",.08);tone(990,1600,.16,"sine",.04)}
  else if(t=="hit")tone(190,55,.13,"sawtooth",.11);
@@ -4751,9 +4808,9 @@ const EVENTS=[
    {id:"normal",label:"ふつう",name:"サンタ・クロース",card:"xm01",ticket:1,hp:10000,theme:["#7a1a2a","#140a10"],accent:"#ffb3bd",
     sub:"夢を届けるサンタ。凍結と突撃",deckFrom:"boss",line:"「闇の組織に挑むなら、まずはわしを越えてゆけ」"},
    {id:"awake",label:"覚醒",name:"覚醒 サンタ・クロース",card:"xm_santa_a",ticket:2,hp:15000,theme:["#1f6a45","#0a1a10"],accent:"#ffe27a",needWin:"normal",
-    sub:"本気のサンタ・とても手ごわい",deckFrom:"boss",line:"「ほっほっほ……本気でゆくぞ！」",deck:["xm_santa_a", "xm01", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm10", "xm10", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "b2f19", "b2f19"]}],
+    sub:"本気のサンタ・とても手ごわい",deckFrom:"boss",line:"「ほっほっほ……本気でゆくぞ！」",deck:["xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm10", "xm10", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "b2f19", "b2f19"]}],
   dark:{n:{name:"サンタ・マックロース",card:"xm11",hp:10000,line:"「プレゼント？ ぜんぶ、わしらがいただいた」",deck:["xm11", "xm11", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm17", "xm17", "xm18", "xm18", "xm19", "xm19", "xm20", "xm20", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},
-        a:{name:"覚醒 サンタ・マックロース",card:"xm_mac_a",hp:15000,line:"「夢など、わしが全部まっくろに塗ってやる」",deck:["xm_mac_a", "xm11", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm17", "xm17", "xm18", "xm18", "xm19", "xm19", "xm20", "xm20", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},tk:5},
+        a:{name:"覚醒 サンタ・マックロース",card:"xm_mac_a",hp:15000,line:"「夢など、わしが全部まっくろに塗ってやる」",deck:["xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm17", "xm17", "xm18", "xm18", "xm19", "xm19", "xm20", "xm20", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},tk:5},
   reward:{ticket:1,dailyCap:20}},
  // ===== ハロウィン（10月）=====
  {id:"zsolo",kind:"zsolo",open:true,icon:"🎲",tag:"11/11",
@@ -5311,7 +5368,17 @@ function renderDraft(){const o=draftSt(),r=o.run;$("drSub").textContent="最高 
    勝つたびに「ごほうびドラフト」3枚から1枚×2回（上の階ほど強いレア度。5階はUR）→ 手に入れたカードとデッキを入れかえ。
    1日1回はじめられる（とちゅうの挑戦は次の日もつづけられる）。保存 cmTower：{day,used,best,run:{phase,picks,deck,pool,floor,lives,rw,got}} */
 const TOWER_PICKS=15,TOWER_LIVES=3,TOWER_RW_PICKS=2;
-const TOWER_FLOORS=[["rk_riku"],["rk_mei"],["rk_gen"],["rk_jin"],["rk_kotaro","中ボス",12000],["rk_bakushin"],["rk_gard"],["rk_kagero"],["rk_shirayuki"],["rk_reina","塔の主",15000]];
+/* ドラフトタワー：毎日、全CPUから選び直す。TW_ORDER は sim で測った強さの順（弱い→強い）。
+   1〜4階は弱い組、5〜7階は中くらいの組、8〜10階は強い組から。10階は強い組の上位5人から */
+const TW_ORDER=["rk_mei", "b2yukina", "rk_riku", "cpu_nova", "rk_minato", "balance", "burn", "b2koharu", "cpu_kagutsu", "rk_kotaro", "aggro", "control", "cpu_shiden", "cpu_dice", "grave", "rk_bakushin", "b2raiga", "cpu_ibuki", "cpu_hinata", "cpu_shion", "cpu_yomi", "rk_gen", "b2tempe", "cpu_towa", "sacrifice", "rk_kagero", "cpu_freesia", "rk_gard", "cpu_joy", "rk_jin", "cpu_bolt", "cpu_hisame", "rk_shirayuki", "b2bakugo", "cpu_gantetsu", "rk_reina", "rk_rune", "cpu_amane"];
+function towerDayFloors(day){let h=0;for(const ch of "tw"+day)h=(h*31+ch.charCodeAt(0))>>>0;const rnd=()=>{h=(h*1103515245+12345)>>>0;return (h>>>8)/16777216};
+ const ids=TW_ORDER.filter(id=>twCpu(id)),n=ids.length,a=Math.round(n/3),b=Math.round(n*2/3);
+ const take=(arr,k)=>{const x=[...arr],o=[];while(o.length<k&&x.length)o.push(x.splice(Math.floor(rnd()*x.length),1)[0]);return o.sort((p,q)=>ids.indexOf(p)-ids.indexOf(q))};
+ const top=take(ids.slice(n-5),1),strong=take(ids.slice(b).filter(x=>!top.includes(x)),2);
+ const F=[...take(ids.slice(0,a),4),...take(ids.slice(a,b),3),...strong,...top].map(id=>[id]);
+ F[4].push("中ボス",12000);F[9].push("塔の主",15000);return F}
+function twCpu(id){return [...PERSONALITIES,...RANK_CPUS].find(x=>x.id==id)}
+function towerFloors(){const o=towerSt();return (o.run&&o.run.fl)||towerDayFloors(todayStr())}
 const TOWER_GEM=[30,30,40,50,100,60,70,80,90,300];
 // 何階をクリアしたあとのごほうびドラフトか → レア度の重み
 const TOWER_RATE={0:[["N",60],["R",40]],1:[["N",50],["R",50]],2:[["N",50],["R",50]],3:[["R",80],["SR",20]],4:[["R",80],["SR",20]],5:[["UR",100]],6:[["R",40],["SR",60]],7:[["R",40],["SR",60]],8:[["SR",80],["UR",20]],9:[["SR",80],["UR",20]]};
@@ -5325,7 +5392,7 @@ function towerRoll(rate,has){const t=rate.reduce((a,x)=>a+x[1],0);let x=Math.ran
 function towerHas(r){return [...(r.picks||[]),...(r.deck||[]),...(r.pool||[])]}
 function openTower(){if(!isIntroDone())return;hideAll();$("tower").classList.remove("hide");$("app").scrollTop=0;renderTower();syncTab()}
 function towerStart(){const o=towerSt();if(o.used&&!o.run){sfx("no");log2Toast("ドラフトタワーは1日1回です（また明日）");return}
- o.used=1;o.run={phase:"draft",picks:[],deck:null,pool:[],floor:1,lives:TOWER_LIVES,rw:0,got:0};towerSave(o);towerOffer=null;towerSel=null;sfx("sel");renderTower()}
+ o.used=1;o.run={fl:towerDayFloors(todayStr()),phase:"draft",picks:[],deck:null,pool:[],floor:1,lives:TOWER_LIVES,rw:0,got:0};towerSave(o);towerOffer=null;towerSel=null;sfx("sel");renderTower()}
 function towerQuit(){const o=towerSt();o.run=null;towerSave(o);towerOffer=null;renderTower()}
 function towerPick(i){const o=towerSt(),r=o.run;if(!r||!towerOffer)return;const id=towerOffer[i];if(!id)return;sfx("summon");towerOffer=null;
  if(r.phase=="draft"){r.picks.push(id);if(r.picks.length>=TOWER_PICKS){r.deck=r.picks.flatMap(x=>[x,x]);r.phase="tower"}}
@@ -5335,7 +5402,7 @@ function towerSwapPick(k){towerSel=towerSel===k?null:k;sfx("sel");renderTower()}
 function towerSwap(id){const o=towerSt(),r=o.run;if(!r||towerSel==null)return;const nid=r.pool[towerSel];if(!nid)return;
  r.deck=r.deck.map(x=>x===id?nid:x);r.pool.splice(towerSel,1,id);towerSel=null;towerSave(o);sfx("summon");renderTower()}
 function towerDone(){const o=towerSt(),r=o.run;if(!r)return;r.phase="tower";towerSel=null;towerSave(o);sfx("sel");renderTower()}
-function towerOpp(f){const [id,tag,hp]=TOWER_FLOORS[f-1],c=RANK_CPUS.find(x=>x.id==id)||PERSONALITIES[0];
+function towerOpp(f){const [id,tag,hp]=towerFloors()[f-1],c=twCpu(id)||PERSONALITIES[0];
  return {...c,id:"tw_"+c.id,name:c.name,hp:hp||10000,tagline:f+"F"+(tag?" "+tag:"")+"｜"+(c.tagline||""),deck:[...c.deck]}}
 function towerFight(){const o=towerSt(),r=o.run;if(!r||!r.deck||r.phase!="tower")return;const opp=towerOpp(r.floor);opp.pDeck=[...r.deck];
  towerCtx={floor:r.floor};draftCtx=null;eventBattleId=null;storyContext=null;drCtx=null;prematch(opp)}
@@ -5345,9 +5412,9 @@ function towerOnResult(won){const box=$("rTower"),btns=$("rBtns");if(!towerCtx){
  if(won){const g=TOWER_GEM[f-1]||0;addCrystal(g,"ドラフトタワー "+f+"F");r.got+=g;o.best=Math.max(o.best||0,f);
   try{const t=ttStats();t.towerBest=Math.max(t.towerBest||0,f);
    if(r.deck&&r.deck.every(id=>(by(id)||{}).rarity=="N"))t.towerNOnly=1;
-   if(f>=TOWER_FLOORS.length){t.towerClear=(t.towerClear||0)+1;if(r.lives>=TOWER_LIVES)t.towerNoMiss=1;if(r.lives==1)t.towerLast=1}
+   if(f>=10){t.towerClear=(t.towerClear||0)+1;if(r.lives>=TOWER_LIVES)t.towerNoMiss=1;if(r.lives==1)t.towerLast=1}
    ttSave(t);titleCheck()}catch(e){}
-  if(f>=TOWER_FLOORS.length){o.run=null;towerSave(o);
+  if(f>=10){o.run=null;towerSave(o);
    h='<div class="drRes">🏆 '+f+'階クリア！ 塔のてっぺん！</div><div class="drRes">💎+'+g+'（今回 合計💎'+r.got+'）</div><button class="gold" onclick="hideP(\'resultov\');openTower()">タワーの画面へ</button>'}
   else{r.floor++;r.phase="reward";r.rw=TOWER_RW_PICKS;towerSave(o);towerOffer=null;
    h='<div class="drRes">🗼 '+f+'階クリア！　💎+'+g+'</div>'+(f==5?'<div class="drRes" style="font-size:12px">中ボス撃破！ ごほうびドラフトはURから選べる</div>':'')
@@ -5381,7 +5448,7 @@ function renderTower(){const o=towerSt(),r=o.run;$("twSub").textContent="最高 
    +'<div class="twH">デッキ 30枚（'+(towerSel==null?'上のカードを選んでから押すと入れかえ':'押したカードと入れかえ')+'）</div><div class="twDk" id="twDeck">'
    +U.map(id=>'<button type="button" class="twDc" style="background-image:url('+(CARD_IMAGES[id]||"")+')" data-id="'+id+'"><b>×2</b><span>'+escH((by(id)||{}).name||"")+'</span></button>').join("")+'</div>'
    +'<button type="button" class="gold evGoBtn" onclick="towerDone()">これで決定 ▶</button>'}
- else{const F=TOWER_FLOORS.map((x,i)=>{const c=RANK_CPUS.find(q=>q.id==x[0]);const f=i+1;
+ else{const F=towerFloors().map((x,i)=>{const c=twCpu(x[0]);const f=i+1;
    return '<div class="twFl'+(f<r.floor?' done':f==r.floor?' now':'')+(x[1]=="中ボス"?' boss':'')+(x[1]=="塔の主"?' top':'')+'"><span class="n">'+f+'F</span><span class="o">'+(x[1]?x[1]+'：':'')+escH(c?c.name:"？")+'</span><span class="rw">💎'+TOWER_GEM[i]+'</span></div>'}).reverse().join("");
   h='<div class="twLv"><span>今 '+r.floor+'階　今回 💎'+r.got+'</span>'+towerHearts(r)+'</div>'
    +'<button type="button" class="gold evGoBtn" style="margin:0 0 10px" onclick="towerFight()">'+r.floor+'階に挑戦 ▶</button><div class="twTw">'+F+'</div>'
@@ -6032,6 +6099,9 @@ const TUT_STEPS=[
  {msg:"上出来だ。……最後に2つ。「🛡守護」を持つ相手がいる間は、そいつを先に倒さねばならん"},
  {msg:"「⚡突撃」を持つモンスターは、出したそのターンから攻撃できる。……以上だ。あとは体で覚えろ"}
 ];
+/* 11/28 弱いCPUのデッキ見直し（A案：テーマに合うカード4種を入れかえ） */
+const CPU_DECK_1128={"b2yukina": [["b2f37", "xm03"], ["b2f13", "xm05"], ["b2f07", "b2f09"], ["b2f19", "b2f18"]], "b2tempe": [["b2c34", "b2v34"], ["b2c_kosame", "b2v22"], ["b2c40", "b2v32"], ["b2c35", "b2v06"]], "rk_mei": [["b2c26", "komoku"], ["b2c28", "b3s09"], ["b2c23", "b2c21"], ["b2v47", "babygolem"]], "rk_gen": [["makijack", "b2v23"], ["b2v44", "b2c11"], ["shoukyuukei", "lk09"], ["b2f49", "b3s05"]]};
+[...PERSONALITIES,...RANK_CPUS].forEach(p=>{const L=CPU_DECK_1128[p.id];if(L)p.deck=p.deck.map(x=>{const f=L.find(([a])=>a==x);return f?f[1]:x})});
 
 // チュートリアルの前後の会話
 const TUT_PRE=[
@@ -7020,19 +7090,38 @@ function gachaBlockStep(G){
  return '<div class="stepInfo"><div class="stepTop"><span>ステップアップ（初回のみ）</span><span>'+((i+1)*10)+'連目 / '+(L.length*10)+'連</span></div>'
   +'<div class="sgTrack">'+cells+'</div>'
   +'<div class="stepCard"><div class="sc1">'+((i+1)*10)+'連目・💎'+s.cost+'</div><div class="sc2">'+s.head+'</div>'+(s.note?'<div class="sc3">'+s.note+'</div>':"")+'</div></div>'}
+/* ガチャ一覧（11/29 リニューアル）：縦に並べる＋背景ぼかし。
+   上が「イベント・限定」、下が「常設パック」（パック番号の順）。タップしたパックだけ開いて、引くボタンが出る。
+   目玉カードにCRは出さない。レアごとの種類数のCRは、当てるまで「？？」 */
+function gachaNum(G){const m=String(G.title).match(/-(\d+)([a-z]?)$/);return m?m[1]+m[2]:""}
+function gachaArtUrl(G){if(G.bg)return TREE_BASE_URL+G.bg;if(G.art)return TREE_BASE_URL+G.art;if(G.banner)return TREE_BASE_URL+G.banner;
+ const ev=EVENTS.find(e=>e.gachaPack==G.pack);if(ev){const im=eventArtImg(ev);if(im)return im}return ""}
+function gachaPool(G){return P.filter(c=>packHasCard(G.pack,c)&&c.type!="item")}
+function gachaFeatured(G){const RO=RARITY_ORDER,used=new Set();
+ return gachaPool(G).filter(c=>c.rarity!="CR"&&CARD_IMAGES[c.id]).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0))
+  .filter(c=>{const k=c.baseId||c.id;if(used.has(k))return false;used.add(k);return true}).slice(0,6)}
+function gachaGroups(){const L=visibleGachas();
+ return {ev:[...L.filter(G=>G.whenEvent),...L.filter(G=>!G.whenEvent&&G.limit)],st:L.filter(G=>!G.whenEvent&&!G.limit).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
+function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPool(G),own=pool.filter(c=>ownedCount(c.id)>0).length;
+ const cnt={};pool.forEach(c=>cnt[c.rarity]=(cnt[c.rarity]||0)+1);const ev=!!(G.whenEvent||G.limit);
+ const feat=gachaFeatured(G);
+ return '<section class="gBlock gv" id="gb_'+G.id+'" style="--g1:'+G.theme[0]+';--g2:'+G.theme[1]+';--ga:'+G.accent+'">'
+  +'<div class="gvBn" onclick="pickGacha(\''+G.id+'\')" style="'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'">'
+  +'<span class="gvPer'+(ev?' ev':'')+'">'+(ev?gachaPeriodText(G):"常設")+'</span>'+(no?'<span class="gvNo">No.'+no+'</span>':'')
+  +'<span class="gvNm">'+escH(String(G.title).replace(/-\d+[a-z]?$/,""))+'<i>'+escH(G.sub||"")+'</i></span></div>'
+  +'<div class="gBody">'+gachaBlockStep(G)
+  +(G.limit?'<div class="gLeft">残り <b>'+gachaLeft(G)+'</b> 回</div>':"")
+  +(G.pity?'<div class="gvPity"><div><span>'+pityLabel(G)+'確定まで</span><span>あと <b>'+pityLeft(G)+'</b> 回</span></div><div class="gvBar"><i style="width:'+Math.max(0,Math.min(100,(G.pity.n-pityLeft(G))/G.pity.n*100))+'%"></i></div></div>':"")
+  +'<div class="gBtns">'+gachaBlockBtns(G)+'</div>'
+  +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
+    :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
+  +'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>'
+  +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
+  +'</div></section>'}
 function renderGachaList(){
- const box=$("gachaList");if(!box)return;
- let _sec="";
- box.innerHTML=visibleGachas().map(G=>{const sec=G.whenEvent?"イベント":"メイン";const head=sec!=_sec?'<div class="gSec">'+sec+'</div>':"";_sec=sec;
-  const banner=G.banner
-   ?'<div class="gBanner hasImg" style="background-image:url('+TREE_BASE_URL+G.banner+')"><div class="gbPeriod">'+gachaPeriodText(G)+'</div></div>'
-   :'<div class="gBanner'+(G.art?' hasArt" style="background-image:url('+TREE_BASE_URL+G.art+')"':(' showBn"'+(G.bg?' style="background-image:url('+TREE_BASE_URL+G.bg+')"':'')))+'><div class="gbPeriod">'+gachaPeriodText(G)+'</div><div class="gbTitle">'+G.title+'</div><div class="gbSub">'+G.sub+'</div>'+(G.art?'':'<div class="gbShade"></div>'+gachaShowcase(G))+'</div>';
-  return head+'<section class="gBlock" id="gb_'+G.id+'" style="--g1:'+G.theme[0]+';--g2:'+G.theme[1]+';--ga:'+G.accent+'">'+banner
-   +'<div class="gBody">'+gachaBlockStep(G)
-   +(G.limit?'<div class="gLeft">残り <b>'+gachaLeft(G)+'</b> 回</div>':"")
-   +(G.pity?'<div class="gLeft">'+pityLabel(G)+'確定まで あと <b>'+pityLeft(G)+'</b> 回</div>':"")
-   +'<div class="gBtns">'+gachaBlockBtns(G)+'</div>'
-   +'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button></div></section>'}).join("");
+ const box=$("gachaList");if(!box)return;const {ev,st}=gachaGroups();
+ box.innerHTML=(ev.length?'<div class="gvH"><span class="ev">開催中</span>イベント・限定</div>'+ev.map(gachaBlockHtml).join(""):"")
+  +(st.length?'<div class="gvH"><span>いつでも</span>常設パック</div>'+st.map(gachaBlockHtml).join(""):"");
  renderGachaPick();
 }
 /* ガチャ（デザインA）：上にパックを横に並べて、選んだパックだけを大きく出す */
@@ -7050,12 +7139,14 @@ function gachaThumb(G){if(G.art)return TREE_BASE_URL+G.art;if(G.banner)return TR
 let gThumbCache={};   // ガチャ画面を開くたびに選び直す
 // パックの短い名前（「パック」を省いて、番号は2行目に。言葉の途中で折れないように）
 function gachaShortName(G){const t=String(G.title).replace("パック","").trim();const m=t.match(/^(.*?)(-\w+)$/);return m?escH(m[1])+'<br>'+escH(m[2]):escH(t)}
-function renderGachaPick(){const L=visibleGachas(),box=$("gpPick");if(!box)return;
- if(!L.some(G=>G.id===gachaPickId)){const ev=L.find(G=>G.whenEvent);gachaPickId=(ev||L[0]||{}).id||null}
- box.innerHTML=L.map(G=>'<button type="button" class="gpCard'+(G.id===gachaPickId?' on':'')+'" style="--ga:'+G.accent+'" onclick="pickGacha(\''+G.id+'\')"><span class="gpTh" style="background-image:url('+gachaThumb(G)+')"></span><span class="gpNm">'+gachaShortName(G)+'</span></button>').join("");
- document.querySelectorAll("#gachaList .gBlock").forEach(b=>b.classList.toggle("gHide",b.id!=="gb_"+gachaPickId));
- const on=box.querySelector(".gpCard.on");if(on)setTimeout(()=>{box.scrollLeft=on.offsetLeft-box.offsetLeft-(box.clientWidth-on.clientWidth)/2},0)}
-function pickGacha(id){if(id!==gachaPickId){gachaPickId=id;sfx("sel")}renderGachaPick()}
+function renderGachaPick(scroll){const L=visibleGachas(),box=$("gpPick");if(box)box.innerHTML="";
+ if(!L.some(G=>G.id===gachaPickId)){const g=gachaGroups();gachaPickId=((g.ev[0]||g.st[0])||{}).id||null}
+ document.querySelectorAll("#gachaList .gBlock").forEach(b=>{const on=b.id==="gb_"+gachaPickId;b.classList.toggle("gvOn",on);b.classList.toggle("gvShut",!on)});
+ const G=L.find(x=>x.id===gachaPickId),bl=$("gachaBlur");
+ if(bl&&G&&bl.children&&bl.children.length>=2){const u=gachaArtUrl(G);const a=bl.querySelector(".on")||bl.children[0],b=bl.children[0]===a?bl.children[1]:bl.children[0];
+  if(a.dataset.u!==u){b.style.backgroundImage=u?"url("+u+")":"";b.dataset.u=u;b.classList.add("on");a.classList.remove("on")}}
+ if(scroll){const el=$("gb_"+gachaPickId),app=$("app");if(el&&app)setTimeout(()=>{const y=el.offsetTop-90;if(app.scrollTo)app.scrollTo({top:y,behavior:"smooth"});else app.scrollTop=y},30)}}
+function pickGacha(id){if(id===gachaPickId)return;gachaPickId=id;sfx("sel");renderGachaPick(true)}
 // ガチャのバナーに、そのパックのSR以上のカードをランダムで3枚並べる（開くたびに変わる）
 function gachaShowcase(G){const RO=RARITY_ORDER;
  const pool=P.filter(c=>(packOf(c)==G.pack||(c.packs&&c.packs.includes(G.pack)))&&!c.unreleased&&!c.bossOnly&&CARD_IMAGES[c.id]&&(RO[c.rarity]||0)>=(RO.SR||0)&&c.rarity!="CR");   // CRは出さない
@@ -7095,7 +7186,7 @@ async function pullCustom(G,b){if(gachaBusy||!b)return;
 function guaranteeText(g){const c={};(g||[]).forEach(r=>c[r]=(c[r]||0)+1);
  return Object.keys(c).map(r=>r=="CRx"?"CR（勇者以外） "+c[r]+"枚確定":r+"以上 "+c[r]+"枚確定").join("・")}
 function gachaBackToList(){if(gachaBusy)return;
- gachaResetView();gachaMode("list");renderGachaList();$("app").scrollTop=0;sfx("sel")}
+ gachaResetView();gachaMode("list");renderGachaList();$("app").scrollTop=0;renderGachaPick(true);sfx("sel")}
 function openGacha(){gThumbCache={};hideAll();$("gacha").classList.remove("hide");$("app").scrollTop=0;
  gachaMode("list");
  gachaResetView();renderPackTabs();renderGachaButtons();renderStepGacha();renderGachaList();guideOnce("gacha")}
@@ -7759,7 +7850,9 @@ function b2Target(a,side,MB,EB,okKill){const os=b2Other(side);
   case"killOwn":return {kind:"ally",n:1,valid:(m,sd)=>sd==side,score:(m,sd)=>-(at(m,sd)+df(m,sd)+(m.cost||0)*300),apply:(sd,i)=>{const m=b2B(sd)[i];if(m){log(a._nm+"：「"+m.name+"」を破壊");boomKill(sd,i)}}};
   case"killOwnName":return {kind:"ally",n:1,valid:(m,sd)=>sd==side&&linkNameHit(a.name,m),score:(m,sd)=>-(at(m,sd)+df(m,sd))+(m.used?3000:0),apply:(sd,i)=>{const m=b2B(sd)[i];if(m){log(a._nm+"：「"+m.name+"」を破壊");boomKill(sd,i)}}};
   case"copyDeck":{const D=side=="p"?S.pd:S.cd;return {kind:"ally",n:1,valid:(m,sd)=>sd==side&&((by(m.id)||m).cost||0)<=(a.maxCost||3)&&D.some(x=>x&&x.id==m.id),score:(m,sd)=>(m.cost||0)*100+at(m,sd),
-   apply:(sd,i)=>{const m=b2B(sd)[i];if(!m)return;const H=side=="p"?S.ph:S.ch,k=D.findIndex(x=>x&&x.id==m.id);if(k>=0){const c=D.splice(k,1)[0];H.push(c);log(a._nm+"：山札から「"+c.name+"」を手札に")}}}}
+   apply:(sd,i)=>{const m=b2B(sd)[i];if(!m)return;const H=side=="p"?S.ph:S.ch,k=D.findIndex(x=>x&&x.id==m.id);if(k<0)return;
+    if(a.put){const B=b2B(side),pos=[1,0,2].find(j=>!B[j]&&htLaneOK(j));if(pos==null){log("空いているレーンがない");return}const c=D.splice(k,1)[0],n={...c,uid:c.uid||Math.random(),used:!c.charge,attacks:c.charge?(c.double?2:1):0,buff:0,defBuff:0};B[pos]=n;sfx("summon");log(a._nm+"：山札から「"+c.name+"」を出した");try{summonEff(n,side);afterSummon(n,side);encounterCard(c.id)}catch(e){}return}
+    const c=D.splice(k,1)[0];H.push(c);log(a._nm+"：山札から「"+c.name+"」を手札に")}}}
   case"stripGuard":return {kind:"enemy",n:1,valid:(m,sd)=>sd==os&&m.guard,score:(m,sd)=>df(m,sd),apply:(sd,i)=>{const m=b2B(sd)[i];if(m){m.guard=0;m.permGuard=0;m.noGuard=1;log("「"+m.name+"」の守護がなくなった")}}};
   case"buffOne":case"buffTwo":return {kind:"ally",n:a.a=="buffTwo"?2:1,valid:(m,sd)=>sd==side,score:(m,sd)=>a.def&&!a.atk?df(m,sd):at(m,sd)+(a.charge&&m.used?2000:0),
    apply:(sd,i)=>{const m=b2B(sd)[i];if(!m)return;b3Buff(m,a);if(a.g)gambleFlip(side,{name:a._nm},hd=>{if(hd&&a.g.guard&&!m.noGuard){m.guard=1;m.permGuard=1;log(m.name+"に守護")}})}};
@@ -7870,6 +7963,7 @@ function doActs(acts,side,src,opt){if(!S||!acts)return;const os=b2Other(side),MB
   case"discardSelfDraw":discardRnd(side,a.d||2);for(let n=0;n<(a.n||3);n++)draw(side);break;
   case"returnMon":case"returnSpell":{const G=side=="p"?S.pg:S.cg,H=side=="p"?S.ph:S.ch,want=a.a=="returnMon"?"monster":"spell";
    let bi=-1,bv=-1;G.forEach((c,i)=>{if(c&&c.type==want&&(!src||c.id!==src.id)&&(c.cost||0)>bv){bv=c.cost||0;bi=i}});
+   if(a.rand){const L=G.map((c,i)=>c&&c.type==want&&(!src||c.id!==src.id)?i:-1).filter(i=>i>=0);bi=L.length?L[Math.floor(Math.random()*L.length)]:-1}
    if(bi>=0){const c=G.splice(bi,1)[0];H.push(cp(by(c.id)));log(nm+"：「"+c.name+"」を手札に戻した");if(side=="p"&&src&&(src.baseId||src.id)=="b2f03"){try{ttSet("tsuru",1)}catch(e){}}}break}
   case"search":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,i=D.findIndex(c=>c&&c.id==a.id);if(i>=0){const c=D.splice(i,1)[0];H.push(c);log(nm+"：「"+c.name+"」を山札から手札に")}break}
   case"cure":MB.forEach(m=>{if(!m)return;
@@ -7965,7 +8059,7 @@ function b2CpuGate(c){const A=c.acts||[],EB=S.pb,MB=S.cb,en=EB.filter(Boolean).l
   case"random":ok=true;break;
   case"bindOne":case"zeroTop":if(en>0)ok=true;break;
   case"killOwn":ok=true;break;
-  case"copyDeck":if(MB.some(m=>m&&((by(m.id)||m).cost||0)<=3&&S.cd.some(x=>x&&x.id==m.id)))ok=true;break;
+  case"copyDeck":if((!a.put||MB.filter(Boolean).length<3)&&MB.some(m=>m&&((by(m.id)||m).cost||0)<=3&&S.cd.some(x=>x&&x.id==m.id)))ok=true;break;
   case"searchQ":if(S.ch.length<=5)ok=true;break;
   case"deckSummonQ":if(MB.some(m=>!m)||MB.filter(Boolean).length<3)ok=true;break;
   case"gattai":ok=true;break;
@@ -9632,6 +9726,7 @@ function castCheck(c){const E=c.eff;
   if(A.some(a=>a.a=="killOwn")&&!own)return"自分のモンスターがいません";
   if(A.some(a=>a.a=="killOwn")&&A.some(a=>a.a=="kill")&&!ene)return"相手のモンスターがいません";
   const g=A.find(a=>a.a=="gattai");if(g&&S.pb.filter(m=>m&&linkNameHit(g.name,m)).length<2)return"「メカ」のモンスターが2体いません";
+  if(A[0]&&A[0].a=="copyDeck"&&A[0].put&&S.pb.filter(Boolean).length>=3)return"空いているレーンがありません";
   if(A[0]&&A[0].a=="copyDeck"&&!S.pb.some(m=>m&&((by(m.id)||m).cost||0)<=3&&S.pd.some(x=>x&&x.id==m.id)))return"山札に同じカードがあるコスト3以下のモンスターがいません";
   if(A[0]&&["buffOne","buffAll"].includes(A[0].a)&&!A.some(a=>a.a!="buffOne"&&a.a!="buffAll")&&!own)return"自分のモンスターがいません";
   if(A[0]&&["bindOne","zeroTop"].includes(A[0].a)&&!ene)return"相手のモンスターがいません";
@@ -9688,7 +9783,7 @@ function spell(c,side,refund){const p=side=="p",MB=p?S.pb:S.cb,EB=p?S.cb:S.pb,MS
  if(E=="draw1heal1000"){draw(side);heal(1000)}
  if(E=="healMill"){heal(3000);for(let k=0;k<3;k++)if(myD.length)myG.push(myD.pop())}
  if(E=="graveToDeck"){const n=myG.length;myD.push(...myG.splice(0));shuf(myD);log(n+"枚を山札に戻した")}
- if(E=="graveHealShuffle"){const n=myG.length,h=Math.min(5000,n*500);heal(h);log("墓地"+n+"枚：HP+"+h)}   // 10/5リワーク：山札には戻さない・上限+5000
+ if(E=="graveHealShuffle"){const n=myG.length,h=Math.min(5000,n*1000);heal(h);log("墓地"+n+"枚：HP+"+h)}   // 10/5リワーク：山札には戻さない・上限+5000
  if(E=="spellSearch1"||E=="spellSearch3"){const n=E=="spellSearch3"?3:1;let got=0;
   for(let k=0;k<n;k++){const idx=myD.map((x,i)=>x.type=="spell"?i:-1).filter(i=>i>=0);
    if(!idx.length)break;myH.push(myD.splice(idx[Math.random()*idx.length|0],1)[0]);got++}
@@ -9716,15 +9811,15 @@ function spell(c,side,refund){const p=side=="p",MB=p?S.pb:S.cb,EB=p?S.cb:S.pb,MS
  if(E=="allGuard"){MB.forEach(m=>{if(m)m.guard=1});log("味方全体に守護を付与")}
  if(E=="allkill"){killAll(S.pb,"p");killAll(S.cb,"c");log("場のモンスター全てを破壊")}
  if(E=="allkillHalfHp"){killAll(S.pb,"p");killAll(S.cb,"c");const half=Math.min(5000,Math.ceil((p?S.chp:S.php)/2));oDmg(half);/* 上限5000：協力バトル・総力戦など、HPの多いボスで強すぎないように */log((p?"自分":"相手")+"：場を全滅させ、相手のHPを半分にした")}
- if(E=="selfAllKill"){sDmg(5000);killAll(EB,ES);log("HP-5000で相手の場を全滅")}
+ if(E=="selfAllKill"){sDmg(3000);killAll(EB,ES);log("HP-3000で相手の場を全滅")}
  if(E=="allKillBoth3000"){killAll(S.pb,"p");killAll(S.cb,"c");oDmg(3000);sDmg(3000);log("全破壊＋双方に3000ダメージ")}
- if(E=="selfBoardBurn"){const n=MB.filter(Boolean).length;killAll(MB,MS);oDmg(n*1000);log(n+"体破壊し"+n*1000+"ダメージ")}
+ if(E=="selfBoardBurn"){const n=MB.filter(Boolean).length;killAll(MB,MS);oDmg(n*2000);log(n+"体破壊し"+n*2000+"ダメージ")}
  if(E=="enemyCenterKill"){const t=EB[1];if(t){const d=(t.cost||0)*300;boomKill(ES,1);if(d>0){oDmg(d);log(t.name+"を破壊し"+d+"ダメージ")}}}
  if(E=="bothCenterKill"){if(MB[1])boomKill(MS,1);if(EB[1])boomKill(ES,1)}
  if(E=="enemySidesKill"){if(EB[0])boomKill(ES,0);if(EB[2])boomKill(ES,2)}
- if(E=="cost3AllKill"){const eb=(side=="p"?S.cb:S.pb).filter(m=>m&&m.cost<=3).length;killAll(S.pb,"p",m=>m.cost<=3);killAll(S.cb,"c",m=>m.cost<=3);log("コスト3以下を全破壊");if(side=="p"&&!FM.on&&eb>=2)ttSet("mimi2",1)}
+ if(E=="cost3AllKill"){const eb=(side=="p"?S.cb:S.pb).filter(m=>m&&m.cost<=4).length;killAll(S.pb,"p",m=>m.cost<=4);killAll(S.cb,"c",m=>m.cost<=4);log("コスト4以下を全破壊");if(side=="p"&&!FM.on&&eb>=2)ttSet("mimi2",1)}
  if(E=="def2000"){EB.forEach((m,i)=>{if(m&&df(m,ES)<=2000)boomKill(ES,i)});log("相手のDEF2000以下を破壊")}
- if(E=="def1500"){EB.forEach((m,i)=>{if(m&&df(m,ES)<=1500)boomKill(ES,i)});log("相手のDEF1500以下を破壊")}
+ if(E=="def1500"){EB.forEach((m,i)=>{if(m&&df(m,ES)<=2000)boomKill(ES,i)});log("相手のDEF2000以下を破壊")}
  if(E=="finish")oDmg(2000);
  /* --- 対象選択系 --- */
  const eneScore=(m,sd)=>(sd==ES?1e5:0)+at(m,sd)+df(m,sd)+(m.guard?800:0);
@@ -9998,7 +10093,60 @@ function smartBias(c){if(!cpuSmart())return 0;let b=0;
  if(c.gSure&&S.ch.some(x=>x!==c&&x.gamble))b+=1200;
  if(c.guard&&smartDanger())b+=2500;
  return b}
+/* 呪文の使い方（11/27 かなさんのチェック結果）。CPUとシムの両方がこれを見る。
+   x＝saCtx(side)：自分側から見た盤面。ルールが true のときだけ使う。ここにない呪文は今までどおり */
+function saCtx(side){const o=side=="p"?"c":"p",MB=side=="p"?S.pb:S.cb,EB=side=="p"?S.cb:S.pb;
+ const en=EB.filter(Boolean),mn=MB.filter(Boolean),act=m=>!m.cantAttack&&!isFrozen(m);
+ const ready=mn.filter(m=>act(m)&&!m.used&&(m.attacks||0)>0),sick=mn.filter(m=>act(m)&&!ready.includes(m));
+ return {side,o,MB,EB,en,mn,ready,sick,me:side=="p"?S.php:S.chp,op:side=="p"?S.chp:S.php,H:side=="p"?S.ph:S.ch,OH:side=="p"?S.ch:S.ph,G:side=="p"?S.pg:S.cg,
+  odd:ownTurn(side)%2==1,cc:side=="p"?S.cost:(S.cpuCC!=null?S.cpuCC:S.cost),sure:!!(S.gSure&&S.gSure[side]>0),
+  eAtk:en.filter(act).reduce((a,m)=>a+at(m,o),0),mPow:mn.reduce((a,m)=>a+at(m,side),0),ePow:en.reduce((a,m)=>a+at(m,o),0),
+  A:m=>at(m,side),EA:m=>at(m,o),ED:m=>df(m,o)}}
+/* とどめできるか（ざっくり）：相手の中央が空いていて、守護がいなければ、殴れるモンスターのATK合計が相手HP以上 */
+function saLethal(x,list,dbl){if(x.EB[1]||guards(x.EB,-1).length)return false;const v=list.map(x.A);if(!v.length)return false;let s=v.reduce((a,b)=>a+b,0);if(dbl)s+=Math.max(...v);return s>=x.op}
+/* 相手の攻撃で倒されそうな自分のモンスターが、守りの呪文で助かるか */
+function saSaved(x,f){return x.mn.some(m=>x.en.some(e=>!e.cantAttack&&!isFrozen(e)&&x.EA(e)>df(m,x.side)&&x.EA(e)<=f(df(m,x.side))))}
+function saOther(x,c){return x.H.filter(h=>h!==c)}
+function saHand(x,c){return saOther(x,c).length}
+const SPELL_AI={
+ mimi:x=>{const k=B=>B.filter(m=>(m.cost||0)<=4).length;return (x.mn.length==3&&x.en.some(m=>(m.cost||0)<=4))||(k(x.en)>=2&&k(x.en)>k(x.mn))},
+ kanpou:x=>(x.op<=3000&&x.me>3000)||(x.en.length>=2&&x.mn.length<=1&&x.me>5000),
+ b3s24:x=>!x.odd&&x.en.some(m=>x.ED(m)<=2500),
+ b2f31:x=>x.en.length>=2,
+ firecurve:x=>x.en.filter(m=>x.ED(m)<=2000).length>=2,
+ lk12:x=>(x.en.some(m=>x.ED(m)<=1000)&&x.en.filter(m=>x.ED(m)<=3000).length>=2)||(x.sure&&x.en.some(m=>x.ED(m)<=3000)),
+ tomoni:x=>{const e=x.EB[1];return !!e&&(!x.MB[1]||e.guard||x.EA(e)>=3000)},
+ sk05:x=>x.en.some(m=>x.EA(m)>=3000),
+ b3m84:x=>x.en.some(m=>m.guard&&x.ED(m)<=2000),
+ b3l19:x=>x.eAtk>=4000||(x.eAtk>0&&x.eAtk>=x.me*0.4),
+ b2c40:x=>x.eAtk>=4000||(x.eAtk>0&&x.eAtk>=x.me*0.4),
+ b3l21:x=>{const k=d=>x.en.filter(e=>x.ready.some(m=>x.A(m)>x.ED(e)-d)).length;return k(500)>k(0)},
+ b3s18:x=>x.en.some(m=>x.EA(m)>=3000),
+ b3m86:x=>x.en.some(m=>x.EA(m)>=2500),
+ spelllock:x=>saLethal(x,x.ready)||(x.OH.length>=3&&x.mPow>x.ePow)||x.OH.length>=4,
+ b2v46:x=>saLethal(x,x.ready)||(x.OH.length>=3&&x.mPow>x.ePow)||x.OH.length>=4,
+ lk04:x=>x.sure||x.op<=4000||(x.me>6000&&x.op<=8000),
+ b2f34:x=>x.en.length>=2&&x.me<=6000,
+ gomen:x=>saLethal(x,[...x.ready,...x.sick])||(x.sick.length>=2&&x.me>=6000),
+ tsubame:x=>x.sick.length>=2||saLethal(x,[...x.ready,...x.sick]),
+ b3m95:x=>saLethal(x,x.ready,1),
+ armor:x=>saSaved(x,d=>d*2)||(x.mn.length>=2&&x.eAtk>=5000),
+ mikaera:x=>saSaved(x,d=>d+3000)||(x.mn.length>=2&&x.en.length>=1),
+ b2f32:x=>x.mn.some(m=>isFrozen(m)&&!m.used&&(m.attacks||0)>0)||saSaved(x,d=>d+2000)||(x.mn.length>=2&&x.eAtk>=5000),
+ minnano:x=>x.me<=5000&&x.en.length>=2,
+ b3s23:x=>x.odd?x.me<=7000:x.mn.length>=2,
+ gabriel:(x,c)=>saHand(x,c)<=3||!saOther(x,c).some(h=>ec(h,x.side)<=x.cc-ec(c,x.side)),
+ b3l24:(x,c)=>saHand(x,c)<=4,
+ b3m82:(x,c)=>saHand(x,c)<=3,
+ lk29:(x,c)=>saHand(x,c)<=3,
+ lk14:(x,c)=>saOther(x,c).some(h=>/【博打】/.test(h.text||"")&&ec(h,x.side)<=x.cc-ec(c,x.side)),
+ maketakunai:x=>(x.me<=5000&&x.G.length>=5)||x.me<=4000,
+ b2c38:(x,c)=>saHand(x,c)<=3&&x.G.some(g=>g&&g.type=="monster"),
+ b3m88:(x,c)=>{const e=x.MB.filter(m=>!m).length;return e>=2||(saHand(x,c)<=3&&e>=1)},
+};
+function spellAi(c,side){const r=SPELL_AI[c.baseId||c.id];if(!r)return null;try{return !!r(saCtx(side),c)}catch(e){return null}}
 function cpuGate(c){const E=c.eff,ps=pStats(),cs=cStats(),php=S.php,chp=S.chp;
+ {const r=spellAi(c,"c");if(r!==null)return r}
  {const sg=smartGate(c);if(sg!==null)return sg}
  if(E=="acts")return b2CpuGate(c);
  if(E=="turnBurn")return php<=Math.min(5000,turnTotal()*500)||turnTotal()>=8;
@@ -10022,7 +10170,7 @@ function cpuGate(c){const E=c.eff,ps=pStats(),cs=cStats(),php=S.php,chp=S.chp;
   case"cost3kill":return S.pb.some(m=>m&&m.cost<=3&&(at(m,"p")>=1500||m.guard));
   case"cost2kill":return S.pb.some(m=>m&&m.cost<=2&&(at(m,"p")>=1000||m.guard));
   case"enemyCenterKill":return S.pb[1]&&at(S.pb[1],"p")>=2000;
-  case"def1500":{const t=S.pb.filter(m=>m&&df(m,"p")<=1500);return t.length>=2||t.some(m=>at(m,"p")>=2500)}
+  case"def1500":{const t=S.pb.filter(m=>m&&df(m,"p")<=2000);return t.length>=2||t.some(m=>at(m,"p")>=2500)}
   // プロモ弾（時の神）の呪文。条件がないとCPUが一度も使わなかった
   case"selfDiscard2Draw2":return S.ch.length>=4;                       // 自分を除いて3枚以上あるとき
   case"millBoth3":return S.cd.length>=10;                              // 山札切れの心配がないうち
@@ -10034,17 +10182,17 @@ function cpuGate(c){const E=c.eff,ps=pStats(),cs=cStats(),php=S.php,chp=S.chp;
   case"allkill":return ps.pow>cs.pow+2000&&ps.n>=Math.max(1,cs.n);
   case"allkillHalfHp":return ps.pow>=cs.pow-1000;
   case"allKillBoth3000":return php<=3000||(ps.pow>cs.pow+3000&&chp>4000);
-  case"selfAllKill":return ps.n>=2&&chp>6000&&ps.pow>=5000;
+  case"selfAllKill":return ps.n>=2&&chp>4000&&ps.pow>=5000;
   case"allyKillEnemyAll":return cs.n>=1&&ps.n>=2;
   case"allyAndEnemyKill":return cs.n>=1&&ps.mx>=2500;
-  case"selfBoardBurn":return cs.n*1000>=php&&php>0;
-  case"cost3AllKill":return S.pb.filter(m=>m&&m.cost<=3).length>S.cb.filter(m=>m&&m.cost<=3).length;
+  case"selfBoardBurn":return cs.n*2000>=php&&php>0;
+  case"cost3AllKill":return S.pb.filter(m=>m&&m.cost<=4).length>S.cb.filter(m=>m&&m.cost<=4).length;
   case"discard2":case"discard3":return S.ph.length>=3;
   case"discard2draw2":return S.ph.length>=2;
   case"spelllock":return S.ph.length>=3;
   case"spellSearch1":case"spellSearch3":return S.cd.some(x=>x.type=="spell");
   case"graveToDeck":return S.cd.length<=4&&S.cg.length>=8;
-  case"graveHealShuffle":return chp<=6000&&S.cg.length>=6;
+  case"graveHealShuffle":return chp<=6000&&S.cg.length>=4;
   case"def2":case"allDef3000":case"targetAllyDef3000":case"allGuard":return cs.n>=2&&ps.n>=1;
   case"damageShield":return chp<=4000;
   /* バフ系（攻撃前フェーズ）：掛けると攻撃の得が十分増えるときだけ使う。とどめになるなら必ず使う */
