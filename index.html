@@ -2356,6 +2356,37 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .gvR.r-CR{background:linear-gradient(90deg,#ff6ad5,#ffd76a,#6ae0ff);color:#1a0a1a}
 .gvCol{display:flex;align-items:center;gap:8px;font-size:12px;color:#fff}.gvCol .gvBar{flex:1;margin:0}.gvCol .gvBar i{background:#6ae0a0}
 .gvRates{display:flex;gap:4px;margin-top:8px}.gvRates span{flex:1;text-align:center;font-size:10px;padding:4px 0;border-radius:8px;background:#0006;color:#fff}.gvRates b{display:block;font-size:12px}
+
+/* オークションドラフト */
+.auHero{background:linear-gradient(160deg,#6a4210,#1e1208)!important;box-shadow:inset 0 0 0 1px #ffc46a66!important}
+.auLot{text-align:center;font-size:12px;font-weight:800;opacity:.85;margin:2px 0 4px}
+.auSch{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin:0 2px 8px}
+.auSch i{width:9px;height:12px;border-radius:2px;display:block}
+.auSch .s-N{background:#9aa6b8}.auSch .s-R{background:#6ab8ff}.auSch .s-SR{background:#b48cff}.auSch .s-UR{background:#ffd76a}
+.auSch .past{opacity:.2}.auSch .now{outline:2px solid #fff;transform:scale(1.3)}.auSch .mile{box-shadow:0 0 0 1px #fff8}
+.auPl{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px}
+.auP{position:relative;border-radius:12px;padding:6px 3px;text-align:center;background:#00000055;border:1px solid #ffffff22;display:flex;flex-direction:column;align-items:center;transition:.3s}
+.auP.me{border-color:#ffd76a;background:#3a2a0a99}.auP.win{box-shadow:0 0 0 2px #ffd76a,0 0 16px #ffd76a;transform:translateY(-3px)}
+.auP b{font-size:9.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auP i{font-style:normal;font-size:8px;opacity:.75;line-height:1.2}
+.auAv{font-size:18px;line-height:1.1}.auCo{font-size:11px;font-weight:900;color:#ffd76a}.auCa{font-size:9px;opacity:.8}
+.auB{position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:99px;background:#fff;color:#2a1a00;white-space:nowrap;animation:auPop .35s cubic-bezier(.2,1.4,.4,1)}
+.auB.pass{background:#555;color:#ddd}@keyframes auPop{from{transform:translateX(-50%) scale(.4);opacity:0}}
+.auStage{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px;border-radius:16px;background:linear-gradient(160deg,#5a3a14cc,#1e1208dd);border:1px solid #ffd76a55}
+.auImg{flex:0 0 34%;aspect-ratio:5/7;border-radius:10px;border:2px solid #fff;background-size:cover;background-position:center;background-color:#3a2a10;box-shadow:0 6px 18px #000a}
+.auStage b{display:block;font-size:14.5px;line-height:1.3}.auSt{font-size:11.5px;margin:4px 0;opacity:.9}.auTx{font-size:11px;line-height:1.45;opacity:.85}
+.auHint{font-size:11.5px;color:#ffe2a8;text-align:center;margin:10px 4px 0;line-height:1.5}
+.auBox{margin:8px 0 0;padding:10px;border-radius:16px;background:#00000066;border:1px solid #ffffff22}
+.auAmt{display:flex;align-items:center;justify-content:center;gap:6px}
+.auAmt button{font:inherit;font-weight:900;font-size:13px;width:46px;height:38px;border-radius:10px;border:1px solid #ffd76a77;background:#3a2a0a;color:#ffd76a}
+.auAmt .n{min-width:100px;text-align:center;font-size:24px;font-weight:900;color:#ffd76a}.auAmt .n small{font-size:12px}
+.auGo{display:flex;gap:8px;margin-top:10px}.auGo button{flex:1;margin:0}
+.auMine{margin-top:12px}.auH{font-size:12px;font-weight:900;margin:12px 2px 5px}
+.auRow{display:flex;gap:4px;flex-wrap:wrap}.auMc{position:relative;width:calc((100% - 28px)/8);aspect-ratio:5/7;border-radius:5px;border:1.5px solid #fff5;background-size:cover;background-position:center;background-color:#2a1e10}
+.auMc.empty{border-style:dashed;border-color:#fff3;background:none}
+.auMc i{position:absolute;right:1px;bottom:1px;font-style:normal;font-size:8px;font-weight:900;background:#000c;color:#ffd76a;padding:0 2px;border-radius:3px}
+.auLg{display:flex;flex-direction:column;gap:6px;margin-top:8px}.auLgR{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:12px;background:#00000055;border:1px solid #ffffff22;font-size:13px;font-weight:800}
+.auLgR button{margin:0;padding:6px 14px;font-size:13px}.auLgR b.w{color:#7fe0a0}.auLgR b.l{color:#ff8a8a}
+.auTb{width:100%;border-collapse:collapse;font-size:12px}.auTb td,.auTb th{padding:5px 3px;text-align:center;border-bottom:1px solid #ffffff1a}.auTb .me td{color:#ffd76a;font-weight:900}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2366,7 +2397,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.59.1</div>
+ <div class="tVer" id="tVer">ver.5.60.0</div>
 </div>
 
 <div id="app">
@@ -2569,7 +2600,8 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
   <button type="button" class="bt2" style="--c:#7fd8ff" onclick="menuGo(1)"><span class="bt2Art" data-art="hien_cr"></span><span class="bt2Cp"><b>ランダムバトル</b><small>好きなデッキで</small></span></button>
   <button type="button" class="bt2" style="--c:#ff8ad8" onclick="htStart()"><span class="bt2Art" data-art="hw01cr"></span><span class="bt2St" id="btHtSt"></span><span class="bt2Cp"><b>へんてこバトル</b><small>毎回ちがうルール</small></span></button>
   <button type="button" class="bt2" style="--c:#75efaa" onclick="openDraft()"><span class="bt2Art" data-art="chronoga_cr"></span><span class="bt2St" id="btDrSt"></span><span class="bt2Cp"><b>ドラフト</b><small>3枚から選ぶ</small></span></button>
-  <button type="button" class="bt2 bt2Big" style="--c:#c9a6ff" onclick="openTower()"><span class="bt2Art" data-art="b3m42"></span><span class="bt2St" id="btTwSt"></span><span class="bt2Cp"><b>🗼 ドラフトタワー</b><small>N・Rでドラフトして10階をめざす（1日1回）</small></span></button>
+  <button type="button" class="bt2" style="--c:#c9a6ff" onclick="openTower()"><span class="bt2Art" data-art="b3m42"></span><span class="bt2St" id="btTwSt"></span><span class="bt2Cp"><b>🗼 ドラフトタワー</b><small>10階をめざす</small></span></button>
+  <button type="button" class="bt2" style="--c:#ffc46a" onclick="openAuction()"><span class="bt2Art" data-art="b3l24"></span><span class="bt2St" id="btAuSt"></span><span class="bt2Cp"><b>🔨 オークション</b><small>入札でデッキづくり</small></span></button>
  </div>
  <div id="btDare" class="btGrid hide">
   <button type="button" class="bt2 bt2Big bt2Tall" style="--c:#75efaa" onclick="openCoopPage()"><span class="bt2Art" id="btCoopArt"></span><span class="bt2St" id="btCoopSt"></span><span class="bt2Cp"><b>協力バトル</b><small id="btCoopSub"></small></span></button>
@@ -2587,6 +2619,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
   <button type="button" class="btCard bt-ht" onclick="htStart()"><span class="btTtl">へんてこバトル</span><span class="btSub" id="btHtSub">毎回ランダムなルールで戦う</span></button>
   <button type="button" class="btCard bt-dr" onclick="openDraft()"><span class="btTtl">ドラフトチャレンジ</span><span class="btSub" id="btDrSub">その場でデッキを作って連勝をめざす</span></button>
   <button type="button" class="btCard bt-dr" onclick="openTower()"><span class="btTtl">🗼 ドラフトタワー</span><span class="btSub">N・Rでドラフトして、勝つたびにカードを足して10階をめざす</span></button>
+  <button type="button" class="btCard bt-dr" onclick="openAuction()"><span class="btTtl">🔨 オークションドラフト</span><span class="btSub">CPU3人とコインで入札しあってデッキを作り、総当たりで戦う</span></button>
  </div>
  <button type="button" class="deckLine" onclick="openDeckPick()"><span class="dlLbl">使うデッキ</span><span class="dlName" id="btDeckName2"></span><span class="dlGo">変える ▶</span></button>
  <div class="foot"><button type="button" class="sec" onclick="openBattleTab()">戻る</button></div>
@@ -2607,6 +2640,12 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 <div id="draft" class="hide">
  <div class="editorHead"><h1>ドラフトチャレンジ</h1><div class="sub" id="drSub"></div></div>
  <div id="drBody"></div>
+ <div class="foot"><button type="button" class="sec" onclick="openSolo()">戻る</button></div>
+</div>
+
+<div id="auction" class="hide">
+ <div class="editorHead"><h1>🔨 オークションドラフト</h1><div class="sub" id="auSub"></div></div>
+ <div id="auBody"></div>
  <div class="foot"><button type="button" class="sec" onclick="openSolo()">戻る</button></div>
 </div>
 
@@ -3040,7 +3079,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.59.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.60.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3134,7 +3173,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <button type="button" id="rStoryGo" class="gold hide" style="width:100%;margin-bottom:8px" onclick="storyGoOnAfterLose()">▶ 先に進む</button>
  <div id="rDragon" class="rDragon hide"></div>
  <div id="rDraft" class="rDragon hide"></div>
- <div id="rTower" class="rDragon hide"></div>
+ <div id="rTower" class="rDragon hide"></div><div id="rAuc" class="rDragon hide"></div>
  <div id="rRaid" class="rDragon hide"></div>
  <div id="rRank" class="rDragon hide"></div>
  <div class="rbtns" id="rBtns"><button onclick="hideP('resultov');rematchLast()">🔁 もう一度対戦</button><button class="sec" onclick="hideP('resultov');if(FM.on)fmQuit();else menu()">メニューへ</button></div>
@@ -4588,7 +4627,7 @@ function treeBurst(){
 
 /* ===== 下のタブ（ホーム・ストーリー・対戦・ガチャ・メニュー） =====
    タブの画面と、そこから開く画面で出す。対戦中・会話・チュートリアル・序章クリア前は隠す */
-const TAB_OF={menu:"home",story:"story",battleTab:"battle",soloHub:"battle",draft:"battle",tower:"battle",stats:"more",rank:"battle",coopLobby:"battle",dareHub:"battle",coopPage:"battle",events:"battle",eventDetail:"battle",friend:"battle",list:"battle",
+const TAB_OF={menu:"home",story:"story",battleTab:"battle",soloHub:"battle",draft:"battle",tower:"battle",auction:"battle",stats:"more",rank:"battle",coopLobby:"battle",dareHub:"battle",coopPage:"battle",events:"battle",eventDetail:"battle",friend:"battle",list:"battle",
  gacha:"gacha",exchange:"gacha",menuTab:"more",tasks:"more",titles:"more",codex:"more",tablet:"more",presents:"more",news:"more",edit:"more",pass:"home"};
 function tabGo(k){if(!isIntroDone())return;sfx("sel");
  if(k=="home")menu();else if(k=="story")menuGo(0);else if(k=="battle")openBattleTab();else if(k=="gacha")menuGo(6);else if(k=="more")openMenuTab();syncTab()}
@@ -4613,6 +4652,7 @@ function renderBattleTab(){$("btDeckName").textContent=deckSlotName(curSlot());
   $("btRkSt").textContent=rankInfo(rankSt().pts).name;
   const ho=htSt();$("btHtSt").textContent="💎 "+Math.min(ho.wins,HT_DAILY)+"/"+HT_DAILY;
   try{const tw=towerSt();$("btTwSt").textContent=tw.run?"挑戦中 "+tw.run.floor+"F":tw.used?"また明日":"今日1回"}catch(e){}
+  try{const au=aucSt(),r=au.run;$("btAuSt").textContent=r?(r.phase=="auction"?"入札中 "+aucMe(r).got.length+"/"+AUC_NEED:r.phase=="league"?"総当たり "+r.lg.filter(x=>x!=null).length+"/3":"結果"):au.used?"また明日":"今日1回"}catch(e){}
   const dr=draftSt();$("btDrSt").textContent=dr.run&&dr.run.deck?"挑戦中":dr.used?"練習":"💎 今日1回";
   const evs=eventsActive(),ev=evs[0];$("btEvArt").style.backgroundImage=ev?"url("+(eventArtImg(ev)||"")+")":"";
   $("btEvSt").textContent=evs.length?evs.length+"つ開催中":"";$("btEvSt").classList.toggle("hide",!evs.length);
@@ -5182,7 +5222,7 @@ function drStartTenpen(){if(!drTenpenOpen())return;drRun={mode:"tenpen",idx:0,hp
 function drGive(n,why){const left=Math.max(0,DR_TIX_CAP-ticketToday("dragon")),g=Math.min(n,left);
  if(g<=0){log2Toast("今日の龍の券はもらいきりました");return 0}bumpTicketToday(g,"dragon");addTicket(g,why,"dragon");return g}
 // 結果画面：次へ進むボタン
-function drOnResult(won){if(xmCtx)return xmOnResult(won);const box=$("rDragon"),btns=$("rBtns");if(!drCtx){box.classList.add("hide");if(!draftCtx&&!towerCtx)btns.classList.remove("hide");return}
+function drOnResult(won){if(xmCtx)return xmOnResult(won);const box=$("rDragon"),btns=$("rBtns");if(!drCtx){box.classList.add("hide");if(!draftCtx&&!towerCtx&&!aucCtx)btns.classList.remove("hide");return}
  const r=drRun;drCtx=null;box.classList.remove("hide");btns.classList.add("hide");
  const back='<button class="sec" onclick="hideP(\'resultov\');drRun=null;openEventDetail(\'dragon\')">イベントへ戻る</button>';
  if(!r){box.innerHTML=back;return}
@@ -5335,7 +5375,7 @@ function draftPick(i){const o=draftSt(),r=o.run;if(!r||r.deck||!draftOffer)retur
 function draftOpp(streak){const L=PERSONALITIES;const b=L[Math.random()*L.length|0];
  return {...b,id:"draft_"+b.id,hp:10000+streak*500,tagline:b.tagline,pDeck:null}}
 function draftFight(){const o=draftSt(),r=o.run;if(!r||!r.deck)return;const opp=draftOpp(r.streak);opp.pDeck=[...r.deck];
- draftCtx={streak:r.streak};towerCtx=null;eventBattleId=null;storyContext=null;drCtx=null;prematch(opp)}
+ draftCtx={streak:r.streak};towerCtx=null;aucCtx=null;eventBattleId=null;storyContext=null;drCtx=null;prematch(opp)}
 function draftOnResult(won){const box=$("rDraft"),btns=$("rBtns");if(!draftCtx){box.classList.add("hide");return}
  draftCtx=null;box.classList.remove("hide");btns.classList.add("hide");const o=draftSt(),r=o.run;if(!r){box.innerHTML="";return}
  let html="";
@@ -5408,7 +5448,7 @@ function towerOpp(f){const [id,tag,hp]=towerFloors()[f-1],c=twCpu(id)||PERSONALI
 function towerFight(){const o=towerSt(),r=o.run;if(!r||!r.deck||r.phase!="tower")return;const opp=towerOpp(r.floor);opp.pDeck=[...r.deck];
  towerCtx={floor:r.floor};draftCtx=null;eventBattleId=null;storyContext=null;drCtx=null;prematch(opp)}
 function towerOnResult(won){const box=$("rTower"),btns=$("rBtns");if(!towerCtx){box.classList.add("hide");return}
- towerCtx=null;box.classList.remove("hide");btns.classList.add("hide");const o=towerSt(),r=o.run;if(!r){box.innerHTML="";return}
+ towerCtx=null;aucCtx=null;box.classList.remove("hide");btns.classList.add("hide");const o=towerSt(),r=o.run;if(!r){box.innerHTML="";return}
  let h="";const f=r.floor;
  if(won){const g=TOWER_GEM[f-1]||0;addCrystal(g,"ドラフトタワー "+f+"F");r.got+=g;o.best=Math.max(o.best||0,f);
   try{const t=ttStats();t.towerBest=Math.max(t.towerBest||0,f);
@@ -5426,6 +5466,123 @@ function towerOnResult(won){const box=$("rTower"),btns=$("rBtns");if(!towerCtx){
   else{towerSave(o);h='<div class="drRes">ライフ '+"❤️".repeat(r.lives)+'<span style="filter:grayscale(1) brightness(.4)">'+"❤️".repeat(TOWER_LIVES-r.lives)+'</span></div><div class="drRes" style="font-size:12px">'+f+'階にもう一度挑戦できる</div>'
    +'<button class="gold" onclick="hideP(\'resultov\');openTower()">タワーの画面へ</button>'}}
  box.innerHTML=h}
+
+/* ================= オークションドラフト（12/1） =================
+   CPU3人（全CPUからランダム）と💰10,000コインで入札しあい、15種（×2で30枚）のデッキを作る。
+   ・出品は80枚。レア度の並びは最初に全部見える。後ろほど高レア、10枚ごとの節目は高レア、最後はUR
+   ・全員が同時にこっそり入札。いちばん高い人がもらう（同じ額ならカードが少ない人→くじ）
+   ・コインが0の人は、ほかの全員がパスしたカードを0コインでもらえる。出品が尽きて足りなければ、はじまりのカードで埋める
+   ・そろったら、3人と総当たり（実際に対戦）。CPUどうしの勝敗はデッキの強さで決める。1日1回 */
+const AUC_NEED=15,AUC_START=10000,AUC_LOTS=80,AUC_GEM_WIN=40,AUC_GEM_RANK=[200,100,50,20];
+const AUC_CHAR={"balance": ["careful"], "aggro": ["rush"], "control": ["guard"], "burn": ["spell"], "grave": ["careful"], "sacrifice": ["whim"], "b2raiga": ["rush", "rare"], "b2yukina": ["guard", "careful"], "b2tempe": ["whim", "rare", "rush"], "b2koharu": ["guard", "cheap"], "b2bakugo": ["big", "gamble"], "cpu_hinata": ["big"], "cpu_shion": ["rare"], "cpu_bolt": ["guard"], "cpu_gantetsu": ["rare"], "cpu_dice": ["whim"], "cpu_amane": ["rival"], "cpu_joy": ["careful"], "cpu_shiden": ["rival"], "cpu_towa": ["careful"], "cpu_hisame": ["guard"], "cpu_ibuki": ["rush", "gamble"], "cpu_freesia": ["guard", "rival"], "cpu_nova": ["small", "cheap"], "cpu_kagutsu": ["rush"], "cpu_yomi": ["rival"], "rk_mei": ["cheap", "guard", "small"], "rk_riku": ["cheap"], "rk_gen": ["guard"], "rk_jin": ["rush", "rare"], "rk_kotaro": ["small", "cheap"], "rk_bakushin": ["gamble"], "rk_gard": ["big"], "rk_kagero": ["rival"], "rk_shirayuki": ["guard", "rival"], "rk_minato": ["small", "rival"], "rk_rune": ["spell"], "rk_reina": ["rival", "rare", "big"]};
+const AUC_TY={rare:["💎","豪快"],cheap:["🪙","節約"],rush:["⚡","突撃好き"],guard:["🛡️","守護好き"],spell:["📜","呪文好き"],big:["🐘","大物狙い"],small:["🐭","小型好き"],gamble:["🎲","博打うち"],careful:["🦉","慎重"],rival:["🔥","張り合い"],whim:["🌀","気まぐれ"]};
+const AUC_RV={N:6,R:11,SR:20,UR:34};
+let aucCtx=null,aucBid=0,aucBusy=false;
+function aucSt(){let o={};try{o=JSON.parse(store.get("cmAuction")||"{}")||{}}catch(e){o={}}if(o.day!==todayStr()){o.day=todayStr();o.used=0}return o}
+function aucSave(o){store.set("cmAuction",JSON.stringify(o))}
+function aucMe(r){return r.pl[0]}
+function aucNeed(p){return AUC_NEED-p.got.length}
+function aucPool(){return P.filter(c=>c.type!=="item"&&!c.token&&!c.bossOnly&&!c.unreleased&&!c.premium&&!c.baseId&&["N","R","SR","UR"].includes(c.rarity))}
+function aucSchedule(){const R=[];for(let i=0;i<AUC_LOTS;i++){const t=i/(AUC_LOTS-1),x=Math.random();
+  let r=x<0.55-0.45*t?"N":x<0.85-0.35*t?"R":x<0.97-0.12*t?"SR":"UR";
+  if((i+1)%10==0)r=(i+1)>=40?"UR":"SR";if(i==AUC_LOTS-1)r="UR";R.push(r)}return R}
+function aucValue(c){let v=AUC_RV[c.rarity]||6;if(c.type=="monster")v+=((c.atk||0)+(c.def||0)-1000*(1+(c.cost||0)))/1000;return Math.max(2,v)}
+function aucStart(){const o=aucSt();if(o.used&&!o.run){sfx("no");log2Toast("オークションは1日1回です（また明日）");return}
+ const sch=aucSchedule(),fam=new Set(),pool=aucPool(),lots=sch.map(r=>{const L=pool.filter(c=>c.rarity==r&&!fam.has(familyId(c.id)));const c=L[Math.floor(Math.random()*L.length)];fam.add(familyId(c.id));return c.id});
+ const ids=Object.keys(AUC_CHAR).filter(id=>twCpu(id)).sort(()=>Math.random()-.5).slice(0,3);
+ o.used=1;o.run={phase:"auction",sch,lots,i:0,pl:[{id:"me",co:AUC_START,got:[]},...ids.map(id=>({id,co:AUC_START,got:[]}))],lg:[null,null,null],last:null};
+ aucSave(o);aucBid=0;aucBusy=false;sfx("sel");renderAuction()}
+function aucQuit(){const o=aucSt();o.run=null;aucSave(o);renderAuction()}
+function aucName(p){return p.id=="me"?"あなた":((twCpu(p.id)||{}).name||"？")}
+function aucTy(p){return p.id=="me"?[]:(AUC_CHAR[p.id]||["careful"])}
+function aucCpuBid(r,p,id){if(aucNeed(p)<=0||p.co<=0)return 0;const c=by(id);if(!c)return 0;const left=r.lots.length-r.i,mustTake=aucNeed(p)>=left,t=r.i/(r.lots.length-1),T=aucTy(p),has=k=>T.includes(k);
+ const per=p.co/Math.max(1,aucNeed(p));let w=aucValue(c)*(0.8+Math.random()*0.4);const tx=c.text||"";
+ if(has("rare"))w*=c.rarity=="UR"||c.rarity=="SR"?1.5:0.7;
+ if(has("cheap"))w*=c.rarity=="N"||c.rarity=="R"?1.15:0.65;
+ if(has("rush"))w*=c.charge?1.6:0.9;
+ if(has("guard"))w*=c.guard?1.6:0.9;
+ if(has("spell"))w*=c.type=="spell"?1.6:0.9;
+ if(has("big"))w*=(c.cost||0)>=6?1.6:0.85;
+ if(has("small"))w*=(c.cost||0)<=3?1.5:0.85;
+ if(has("careful"))w*=t<0.5?0.6:1.35;
+ if(has("rival")&&(c.rarity=="UR"||c.rarity=="SR"))w*=1.45;
+ if(has("whim"))w*=0.4+Math.random()*1.4;
+ const hiLeft=r.sch.slice(r.i+1).filter(x=>x=="SR"||x=="UR").length;if((c.rarity=="N"||c.rarity=="R")&&hiLeft>=aucNeed(p))w*=0.8;
+ let b=Math.round(Math.min(p.co,Math.max(0,w*(per/12.5)))/100)*100;
+ if(has("gamble")&&Math.random()<0.12&&c.rarity!="N")b=Math.round(p.co*(0.5+Math.random()*0.3)/100)*100;
+ if(mustTake)b=Math.max(b,Math.min(100,p.co));if(b<300&&Math.random()<.5&&!mustTake)b=0;return Math.max(0,Math.min(p.co,b))}
+/* 1枚ぶんの落札を決める（入札の配列を受けとる）。だれも入札しなければ、コイン0で足りない人が0コインでもらえる */
+function aucResolve(r,bids){const mx=Math.max(...bids);let win=-1,price=0;
+ const pickFew=c=>{const mn=Math.min(...c.map(i=>r.pl[i].got.length));const c2=c.filter(i=>r.pl[i].got.length==mn);return c2[Math.floor(Math.random()*c2.length)]};
+ if(mx>0){win=pickFew(bids.map((x,i)=>x==mx?i:-1).filter(i=>i>=0));price=mx}
+ else{const z=r.pl.map((p,i)=>p.co<=0&&aucNeed(p)>0?i:-1).filter(i=>i>=0);if(z.length)win=pickFew(z)}
+ const id=r.lots[r.i];if(win>=0){const p=r.pl[win];p.co-=price;p.got.push({id,p:price})}
+ r.last={id,bids,win,price};r.i++;return win}
+function aucFinishAuction(r){const pool1=P.filter(c=>c.pack===1&&c.type!=="item"&&!c.baseId&&["N","R"].includes(c.rarity));
+ r.pl.forEach(p=>{const fam=new Set(p.got.map(g=>familyId(g.id)));while(aucNeed(p)>0){const L=pool1.filter(c=>!fam.has(familyId(c.id)));const c=L[Math.floor(Math.random()*L.length)]||pool1[0];fam.add(familyId(c.id));p.got.push({id:c.id,p:0,fill:1})}});
+ /* CPUどうしの総当たりは、デッキの強さで決める */
+ const pw=r.pl.map(p=>p.got.reduce((a,g)=>a+aucValue(by(g.id)||{}),0)+p.co*0.0005);r.cc={};
+ for(let i=1;i<4;i++)for(let j=i+1;j<4;j++){const pa=1/(1+Math.exp(-(pw[i]-pw[j])/25));r.cc[i+"-"+j]=Math.random()<pa?i:j}
+ r.phase="league"}
+function aucIsDone(r){return r.i>=r.lots.length||r.pl.every(p=>aucNeed(p)<=0)}
+function aucGo(b){const o=aucSt(),r=o.run;if(!r||r.phase!="auction"||aucBusy)return;const me=aucMe(r);
+ const bids=r.pl.map((p,i)=>i==0?(aucNeed(p)>0?Math.max(0,Math.min(b,p.co)):0):aucCpuBid(r,p,r.lots[r.i]));
+ aucBusy=true;renderAuction(bids);const win=aucResolve(r,bids);
+ setTimeout(()=>{if(aucIsDone(r))aucFinishAuction(r);aucSave(o);if(win==0)sfx("summon");else sfx("sel");renderAuction(null,true);
+  setTimeout(()=>{aucBusy=false;aucBid=0;const o2=aucSt();if(o2.run&&o2.run.phase=="auction")renderAuction()},1300)},800)}
+/* そろったあとは、残りを一気に進める */
+function aucSkip(){const o=aucSt(),r=o.run;if(!r||r.phase!="auction")return;
+ while(!aucIsDone(r)){const bids=r.pl.map((p,i)=>i==0?0:aucCpuBid(r,p,r.lots[r.i]));aucResolve(r,bids)}
+ aucFinishAuction(r);aucSave(o);sfx("sel");renderAuction()}
+function aucAdj(d){const o=aucSt(),r=o.run;if(!r)return;const me=aucMe(r);aucBid=Math.max(0,Math.min(me.co,aucBid+d));const el=$("auBn");if(el)el.innerHTML=aucBid.toLocaleString()+"<small>💰</small>"}
+function aucDeckOf(p){return p.got.flatMap(g=>[g.id,g.id])}
+function aucOpp(r,k){const p=r.pl[k],c=twCpu(p.id)||PERSONALITIES[0];return {...c,id:"au_"+c.id,name:c.name,hp:10000,tagline:"オークション総当たり｜"+(c.tagline||""),deck:aucDeckOf(p)}}
+function aucFight(k){const o=aucSt(),r=o.run;if(!r||r.phase!="league"||r.lg[k-1]!=null)return;const opp=aucOpp(r,k);opp.pDeck=aucDeckOf(aucMe(r));
+ aucCtx={k};towerCtx=null;draftCtx=null;eventBattleId=null;storyContext=null;drCtx=null;prematch(opp)}
+function aucTable(r){const W=[0,0,0,0];r.lg.forEach((x,i)=>{if(x===true)W[0]++;else if(x===false)W[i+1]++});
+ if(r.phase=="done"||r.lg.every(x=>x!=null))Object.values(r.cc||{}).forEach(w=>W[w]++);const ord=[0,1,2,3].sort((a,b)=>W[b]-W[a]||(a==0?-1:b==0?1:0));return {W,ord}}
+function aucOnResult(won){const box=$("rAuc"),btns=$("rBtns");if(!aucCtx){box.classList.add("hide");return}
+ const k=aucCtx.k;aucCtx=null;box.classList.remove("hide");btns.classList.add("hide");const o=aucSt(),r=o.run;if(!r){box.innerHTML="";return}
+ r.lg[k-1]=!!won;let h='<div class="drRes">'+(won?'🔨 '+escH(aucName(r.pl[k]))+'に勝った！ 💎+'+AUC_GEM_WIN:escH(aucName(r.pl[k]))+'に負けた…')+'</div>';
+ if(won)addCrystal(AUC_GEM_WIN,"オークション総当たり");
+ if(r.lg.every(x=>x!=null)){const {ord}=aucTable(r),rank=ord.indexOf(0)+1,g=AUC_GEM_RANK[rank-1]||0;addCrystal(g,"オークション "+rank+"位");
+  o.best=Math.min(o.best||9,rank);r.phase="done";r.rank=rank;r.gem=g;h+='<div class="drRes">🏆 総当たり '+rank+'位　💎+'+g+'</div>'}
+ aucSave(o);box.innerHTML=h+'<button class="gold" onclick="hideP(\'resultov\');openAuction()">オークションの画面へ</button>'}
+function openAuction(){if(!isIntroDone())return;hideAll();$("auction").classList.remove("hide");$("app").scrollTop=0;renderAuction();syncTab()}
+function aucPlayers(r,bids,win){return '<div class="auPl">'+r.pl.map((p,i)=>{const c=i?twCpu(p.id):null,T=aucTy(p);
+  return '<div class="auP'+(i==0?' me':'')+(win===i?' win':'')+'">'+(bids?'<span class="auB on'+(bids[i]?'':' pass')+'">'+(bids[i]?"💰"+bids[i].toLocaleString():"パス")+'</span>':'')
+   +'<span class="auAv">'+(i==0?'🧑':(AUC_TY[T[0]]||["🤖"])[0])+'</span><b>'+escH(aucName(p))+'</b>'+(T.length?'<i>'+T.map(k=>(AUC_TY[k]||["",""])[1]).join("・")+'</i>':'')
+   +'<span class="auCo">💰'+p.co.toLocaleString()+'</span><span class="auCa">'+p.got.length+' / '+AUC_NEED+'</span></div>'}).join("")+'</div>'}
+function aucSchHtml(r){return '<div class="auSch">'+r.sch.map((x,k)=>'<i class="s-'+x+(k<r.i?' past':k==r.i?' now':'')+((k+1)%10==0?' mile':'')+'"></i>').join("")+'</div>'}
+function aucMine(p){return '<div class="auMine"><div class="auH">あなたのカード（'+p.got.length+' / '+AUC_NEED+'）</div><div class="auRow" id="auMine">'+p.got.map(g=>'<span class="auMc" data-id="'+g.id+'" style="background-image:url('+(CARD_IMAGES[g.id]||"")+')"><i>'+(g.fill?"補充":g.p>=1000?(g.p/1000).toFixed(g.p%1000?1:0)+"k":g.p)+'</i></span>').join("")+Array.from({length:Math.max(0,aucNeed(p))},()=>'<span class="auMc empty"></span>').join("")+'</div></div>'}
+function renderAuction(bids,after){const o=aucSt(),r=o.run;$("auSub").textContent=o.best?"最高 "+o.best+"位":"CPU3人とコインで入札しあう";let h="";
+ if(!r){h='<div class="twHero auHero"><b>🔨 オークションドラフト</b><p>CPU3人と💰'+AUC_START.toLocaleString()+'コインで入札しあって、'+AUC_NEED+'種（×2で30枚）のデッキを作る。そろったら3人と総当たりで戦おう。</p></div><div class="twRules">'
+   +'<div><i>🔨</i><span>1枚ずつ出品。全員が同時にこっそり入札して、<b>いちばん高い人がもらう</b>（同じ額ならカードが少ない人→くじ）。0はパス</span></div>'
+   +'<div><i>🎨</i><span>出品のレア度の並びは最初に全部見える。<b>後ろほど高レア</b>。10枚ごとの節目は高レア、最後はUR</span></div>'
+   +'<div><i>🪙</i><span>コインが0になっても、<b>ほかの全員がパスしたカードは0コインでもらえる</b>。出品が尽きて足りなければ、はじまりのカードで埋まる</span></div>'
+   +'<div><i>🏆</i><span>総当たりで勝つたびに💎'+AUC_GEM_WIN+'。順位で💎'+AUC_GEM_RANK.join("／")+'（1日1回）</span></div></div>'
+   +(o.used?'<div class="evRw">今日はもう挑戦しました。また明日！</div>':'<button type="button" class="gold evGoBtn" onclick="aucStart()">オークションをはじめる ▶</button>')}
+ else if(r.phase=="auction"){const me=aucMe(r),done=aucNeed(me)<=0;
+  if(after&&r.last){const L=r.last,c=by(L.id);
+   h='<div class="auLot">出品 '+r.i+' / '+r.lots.length+'</div>'+aucSchHtml(r)+aucPlayers(r,L.bids,L.win)
+    +'<div class="auHint">'+(L.win>=0?(L.win==0?'🎉 <b>あなた</b>が':'<b>'+escH(aucName(r.pl[L.win]))+'</b> が')+' 💰'+L.price.toLocaleString()+' で「'+escH(c?c.name:"")+'」を落札！':'だれも入札せず、カードは流れた')+'</div>'+aucMine(me)}
+  else{const id=r.lots[r.i],c=by(id)||{};if(!bids&&!aucBusy&&!done&&!aucBid)aucBid=Math.min(me.co,Math.round(aucValue(c)*(me.co/Math.max(1,aucNeed(me)))/12.5/2/100)*100);
+   h='<div class="auLot">出品 '+(r.i+1)+' / '+r.lots.length+'</div>'+aucSchHtml(r)+aucPlayers(r,bids)
+    +'<div class="auStage" id="auStage"><span class="auImg" style="background-image:url('+(CARD_IMAGES[id]||"")+')"></span><div><b><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i> '+escH(c.name||"")+'</b><div class="auSt">コスト'+c.cost+'・'+(c.type=="monster"?c.atk+'/'+c.def:'呪文')+'</div><div class="auTx">'+escH(c.text||"（効果なし）")+'</div></div></div>'
+    +'<div class="auHint">'+(done?'あなたはそろった！':'いくら出す？（のこり💰'+me.co.toLocaleString()+'・あと'+aucNeed(me)+'枚）'+(me.co<=0?'<br>コイン0：ほかの全員がパスしたら0コインでもらえる':''))+'</div>'
+    +(done?'<div class="auBox"><div class="auGo"><button type="button" class="gold" onclick="aucGo(0)">次を見る ▶</button><button type="button" class="sec" onclick="aucSkip()">残りを早送り ⏩</button></div></div>'
+     :'<div class="auBox"><div class="auAmt"><button type="button" onclick="aucAdj(-1000)">−千</button><button type="button" onclick="aucAdj(-100)">−百</button><div class="n" id="auBn">'+aucBid.toLocaleString()+'<small>💰</small></div><button type="button" onclick="aucAdj(100)">+百</button><button type="button" onclick="aucAdj(1000)">+千</button></div>'
+      +'<div class="auGo"><button type="button" class="sec" onclick="aucGo(0)">パス</button><button type="button" class="gold" onclick="aucGo(aucBid)">入札する</button></div></div>')
+    +aucMine(me)+'<button type="button" class="sec evGoBtn" onclick="askYesNo(\'オークションをやめますか？（今日の1回は使ったことになります）\',aucQuit)">やめる</button>'}}
+ else{const {W,ord}=aucTable(r);
+  h=(r.phase=="done"?'<div class="twHero auHero"><b>🏆 総当たり '+r.rank+'位</b><p>今回の報酬 💎'+(r.gem+r.lg.filter(x=>x===true).length*AUC_GEM_WIN)+'</p></div>':'<div class="auLot">総当たり戦　'+r.lg.filter(x=>x!=null).length+' / 3</div>')
+   +'<div class="auLg">'+[1,2,3].map(k=>{const p=r.pl[k],x=r.lg[k-1];return '<div class="auLgR"><span>'+(AUC_TY[aucTy(p)[0]]||["🤖"])[0]+' '+escH(aucName(p))+'</span>'+(x==null?(r.phase=="league"?'<button type="button" class="gold" onclick="aucFight('+k+')">対戦 ▶</button>':''):'<b class="'+(x?'w':'l')+'">'+(x?'勝ち':'負け')+'</b>')+'</div>'}).join("")+'</div>'
+   +'<div class="auH">順位'+(r.phase=="done"?'（CPUどうしの勝敗はデッキの強さで決まる）':'（CPUどうしの結果は、3戦おわったら出る）')+'</div><table class="auTb"><tr><th>順位</th><th></th><th>勝ち</th><th>のこり💰</th></tr>'+ord.map((i,n)=>'<tr class="'+(i==0?'me':'')+'"><td>'+(n+1)+'</td><td>'+escH(aucName(r.pl[i]))+'</td><td>'+W[i]+'</td><td>'+r.pl[i].co.toLocaleString()+'</td></tr>').join("")+'</table>'
+   +r.pl.map((p,i)=>'<div class="auH">'+escH(aucName(p))+'のデッキ</div><div class="auRow auDk" data-i="'+i+'">'+p.got.map(g=>'<span class="auMc" data-id="'+g.id+'" style="background-image:url('+(CARD_IMAGES[g.id]||"")+')"><i>'+(g.fill?"補充":"×2")+'</i></span>').join("")+'</div>').join("")
+   +(r.phase=="done"?'<button type="button" class="gold evGoBtn" onclick="aucQuit()">終わる</button>':'')}
+ $("auBody").innerHTML=h;
+ document.querySelectorAll("#auBody .auMc[data-id]").forEach(b=>bindPress(b,by(b.dataset.id),()=>showD(by(b.dataset.id))));
+ const sg=$("auStage");if(sg&&r&&r.lots[r.i])bindPress(sg,by(r.lots[r.i]),()=>showD(by(r.lots[r.i])))}
 function towerCard(id,i){const c=by(id);if(!c)return "";const img=CARD_IMAGES[id];
  return '<button type="button" class="twPc rr-'+(c.rarity||"N").toLowerCase()+'" data-i="'+i+'"><span class="twAr" style="'+(img?'background-image:url('+img+')':'')+'">'+(img?'':'<span class="twEm">'+(c.type=="monster"?"👾":"✨")+'</span>')+'<span class="twCo">'+c.cost+'</span><span class="twRr r'+c.rarity+'">'+c.rarity+'</span></span>'
   +'<span class="twNm">'+escH(c.name)+'</span><span class="twSt">'+(c.type=="monster"?c.atk+'/'+c.def:'呪文')+'</span></button>'}
@@ -5636,7 +5793,7 @@ async function coopHostStart(){const R=fr.room||{};if(!R.guest||!fr.ref)return;
  fr.ref.child("acts").on("child_added",snap=>{const a=snap.val();if(!a)return;
   if(a.t=="leave"||a.t=="resign")return fmOppGone();   // 相方が退出した
   if(FM.wait){const f=FM.wait;FM.wait=null;f(a)}else FM.queue.push(a)});
- eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;raidCtx=null;rankCtx=null;
+ eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;raidCtx=null;rankCtx=null;
  const names={A:frName(),B:R.guest.name};
  coopIntro(b,names,()=>{if(!FM.on)return;
   const opp={id:"coop_"+b.key,name:b.name,tagline:String(b.line||"").replace(/[「」]/g,""),aggro:b.aggro,hp:b.hp||COOP.bossHp,zorome:!!b.zorome,deck:[...b.deck],pDeck:(R.host&&R.host.deck&&R.host.deck.length==30?R.host.deck:coopDeckIds())};
@@ -5764,7 +5921,7 @@ function renderRank(){const o=rankSt(),ri=rankInfo(o.pts),pool=rankPool(ri.ti).l
   +(rankRuleOpen?'<div class="rkRules">'+rules.map(([k,v])=>'<div><b>'+k+'</b><span>'+v+'</span></div>').join("")+'<div class="rkNote">月末の💎はブロンズ100・シルバー300・ゴールド600・マスター1000（＋☆1つ50）。</div></div>':'')}
 function rankFight(){if(!isIntroDone())return;rankRoll();const o=rankSt(),ri=rankInfo(o.pts),L=rankPool(ri.ti);const b=L[Math.random()*L.length|0];
  const opp={...b,id:"rk_"+(b.id||"cpu"),hp:undefined,phpStart:undefined};rankCtx={pts:o.pts};
- eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;raidCtx=null;prematch(opp)}
+ eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;raidCtx=null;prematch(opp)}
 function rankOnResult(won){const box=$("rRank"),btns=$("rBtns");if(!rankCtx){box.classList.add("hide");return}
  rankCtx=null;const o=rankSt(),before=rankInfo(o.pts);let d;
  o.games=(o.games||0)+1;
@@ -5960,7 +6117,7 @@ function raidStart(){if(!raidCanTry()){sfx("no");log2Toast(raidSt().cleared?"も
  const o=raidSt();o.day=todayStr();o.tries=(o.tries||0)+1;raidSave(o);raidCtx={start:o.hp};
  const opp={id:"raid_vol",name:"暴走 氷雷龍ボルブリザ",tagline:RAID.limit+"ターンで、どれだけ削れるか",aggro:1.0,hp:o.hp,raidLimit:RAID.limit,
   bossCard:"b2c01_cr",bossLine:"「グオオオオオ……！！」",deck:[...DR_DECK.volbriza_a]};
- sfx("sel");eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;prematch(opp)}
+ sfx("sel");eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;prematch(opp)}
 function raidOnResult(w){const box=$("rRaid"),btns=$("rBtns");if(!raidCtx||!S||!S.raid){box.classList.add("hide");return}
  const st=raidCtx.start;raidCtx=null;const dealt=Math.max(0,Math.min(st,st-Math.max(0,S.chp)));const o=raidSt();
  o.hp=Math.max(0,o.hp-dealt);o.dealt=(o.dealt||0)+dealt;o.best=Math.max(o.best||0,dealt);const notes=[];
@@ -6018,7 +6175,7 @@ function htPool(type){return P.filter(c=>c.type==type&&isVisible(c)&&!c.baseId&&
 function htRandomDeck(){const pool=P.filter(c=>isVisible(c)&&!c.baseId&&c.rarity!="CR"&&!c.promo&&!c.event&&(c.type=="monster"||c.type=="spell"));const out=[],fam={};let g=0;
  while(out.length<30&&g++<5000){const c=pool[Math.random()*pool.length|0];const f=familyId(c.id);if((fam[f]||0)>=2)continue;fam[f]=(fam[f]||0)+1;out.push(c.id)}return out}
 function htStart(){if(!isIntroDone())return;const r=HT_RULES[Math.random()*HT_RULES.length|0];const L=PERSONALITIES;const b=L[Math.random()*L.length|0];
- const opp={...b,id:"ht_"+b.id,rule:r.k,tagline:r.icon+" "+r.name+"："+r.desc};sfx("sel");eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;prematch(opp)}
+ const opp={...b,id:"ht_"+b.id,rule:r.k,tagline:r.icon+" "+r.name+"："+r.desc};sfx("sel");eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;prematch(opp)}
 // 対戦の始め（手札を配る前）：デッキが変わるルール
 function htSetupDecks(mk){const k=S.rule;if(!k)return;
  if(k=="random"){S.pd=mk(htRandomDeck());S.cd=mk(htRandomDeck())}
@@ -6507,7 +6664,7 @@ function editBack(){if(deck.length>30)return log2Toast("30枚以下にしてか�
 function log2(t){$("info").textContent=t;setTimeout(renderEditInfo,1200)}
 
 /* ================= 画面遷移 ================= */
-function hideAll(){["casino","menu","game","edit","list","codex","gacha","tasks","story","storyTalk","playerSetup","tablet","events","eventDetail","exchange","presents","news","friend","pass","titles","battleTab","menuTab","soloHub","draft","tower","stats","rank","coopLobby","dareHub","coopPage","deckList"].forEach(x=>$(x).classList.add("hide"))}
+function hideAll(){["casino","menu","game","edit","list","codex","gacha","tasks","story","storyTalk","playerSetup","tablet","events","eventDetail","exchange","presents","news","friend","pass","titles","battleTab","menuTab","soloHub","draft","tower","auction","stats","rank","coopLobby","dareHub","coopPage","deckList"].forEach(x=>$(x).classList.add("hide"))}
 function hideP(id){$(id).classList.remove("show")}
 function menu(){if(introMode)return;if(TUT.on){TUT.on=false;tutRender()}hideAll();pending=null;$("ov").classList.remove("show");$("menu").classList.remove("hide");$("app").scrollTop=0;renderMenuLock();applyMenuBg();try{renderPresentBadge();renderNewsBadge();maybeShowImportantNews()}catch(e){}}
 function setFilter(f){filter=f;renderEdit()}
@@ -8391,7 +8548,7 @@ function renderHomeName(){const el=$("homeName");if(!el)return;if(!player){el.in
  try{const box=$("hmTools");if(box&&!box.children.length)["presentBtn","newsBtn"].forEach(id=>{const b=$(id);if(b)box.appendChild(b)});
   const ab=document.querySelector('#menu .menuTools button[onclick="openAbout()"]');if(ab&&box)box.appendChild(ab)}catch(e){}}
 // 対戦の結果を記録する（勝ち負け・とどめ・ボスなど）
-function statMode(friend){return friend?"friend":rankCtx?"rank":(draftCtx||towerCtx)?"draft":(drCtx||eventBattleId||(S&&S.raid))?"event":storyContext?"story":(S&&S.rule)?"henteko":"random"}
+function statMode(friend){return friend?"friend":rankCtx?"rank":(draftCtx||towerCtx||aucCtx)?"draft":(drCtx||eventBattleId||(S&&S.raid))?"event":storyContext?"story":(S&&S.rule)?"henteko":"random"}
 function titleOnBattleEnd(won,oppId,friend){if(!S)return;const o=ttStats();
  try{const md=statMode(friend);o.mode=o.mode||{};const x=o.mode[md]=o.mode[md]||{w:0,l:0};won?x.w++:x.l++;
   if(["rank","random","story","event","henteko","friend"].includes(md)&&!(S.rule=="random")){o.slot=o.slot||{};const sl=curSlot(),y=o.slot[sl]=o.slot[sl]||{w:0,l:0};won?y.w++:y.l++}
@@ -10577,7 +10734,7 @@ function renderZsoloDetail(e){const b=ZOROME_BOSS,got=!!(T().zoromeWin||T().zoro
   +'<div class="cpActs"><button type="button" class="cpAct cpGold cpDeck" onclick="zsoloStart()">⚔　挑戦する</button></div>'
   +'<div class="cpReward">🏅 勝つと称号「ゾロ目の覇者」</div></section>'}
 function zsoloStart(){const e=eventById("zsolo");if(!e||!eventInPeriod(e)){log2Toast("開催期間ではありません");return}
- eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;raidCtx=null;rankCtx=null;
+ eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;raidCtx=null;rankCtx=null;
  const b=ZOROME_BOSS,line=String(b.line||"");
  prematch({...b,id:"ev_zorome_solo",hp:ZSOLO_HP,deck:[...b.deck],tagline:line.replace(/[「」]/g,""),bossCard:b.card,bossLine:line})}
 function zsoloResult(won){if(won){const t=ttStats();t.zoromeSolo=1;ttSave(t);try{titleCheck()}catch(e){}}   // 1人版の勝ちは別の印（協力版の初勝利💎1111を消さないように）
@@ -10703,6 +10860,7 @@ function result(w){if(!S||S.over)return;S.over=true;pending=null;render();
  try{drOnResult(w===true)}catch(e){}
  try{draftOnResult(w===true)}catch(e){}
  try{towerOnResult(w===true)}catch(e){}
+ try{aucOnResult(w===true)}catch(e){}
  try{mkOnResult(w===true)}catch(e){}
  try{htOnResult(w===true)}catch(e){}
  try{raidOnResult(w)}catch(e){}
