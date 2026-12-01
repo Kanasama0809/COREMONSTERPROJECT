@@ -2397,7 +2397,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.61.2</div>
+ <div class="tVer" id="tVer">ver.5.61.3</div>
 </div>
 
 <div id="app">
@@ -3079,7 +3079,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.61.2</div>
+  <div class="aboutVer" id="aboutVer">ver.5.61.3</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3176,7 +3176,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div id="rTower" class="rDragon hide"></div><div id="rAuc" class="rDragon hide"></div>
  <div id="rRaid" class="rDragon hide"></div>
  <div id="rRank" class="rDragon hide"></div>
- <div class="rbtns" id="rBtns"><button onclick="hideP('resultov');rematchLast()">🔁 もう一度対戦</button><button class="sec" onclick="hideP('resultov');if(FM.on)fmQuit();else menu()">メニューへ</button></div>
+ <div class="rbtns" id="rBtns"><button onclick="hideP('resultov');rematchLast()">🔁 もう一度対戦</button><button class="sec" id="rMenuBtn" onclick="hideP('resultov');resultBack()">メニューへ</button></div>
 </div></div>
 
 <script>
@@ -4862,7 +4862,7 @@ function renderMenuLock(){try{titleCheck(!isIntroDone())}catch(e){}renderWheel()
      period を書くとその文字を出す。省略すると「〜10/31まで」か「常設」を自動で出す */
 const EVENTS=[
  // ===== クリスマス（11/26〜12/25）=====
- {id:"xmlogin",kind:"advent",open:true,icon:"🎄",tag:"ログボ",art:"bgxmas.webp",
+ {id:"xmlogin",kind:"advent",open:true,icon:"🎄",tag:"ログボ",   // サムネはサンタ・クロース（xm01）の絵
   name:"クリスマスログボ",title:"クリスマスログボ",sub:"30日間、1日1マス。最後の日はサンタのCRアイコン＋💎1000",
   theme:["#7a1a2a","#0c2a1a"],accent:"#ffe27a",start:"2026-11-26",end:"2026-12-25",
   desc:"11/26から12/25まで、毎日1マスずつ開けられる。開けそびれた日は🔹50であとから開けられる。12/25のマスはサンタ・クロースのCRアイコンと💎1000。"},
@@ -6636,6 +6636,7 @@ function onBattleEnd(won,oppId){ensureTaskState();addXp(won?XP_WIN:XP_LOSE,won?"
  gcEvent(won?"battle-win":"battle-lose");if(/^ev_/.test(oppId||""))gcEvent((won?"boss-win-":"boss-lose-")+String(oppId).slice(3));
  try{titleOnBattleEnd(won,oppId,false)}catch(e){}
  addPassPt(won?PASS_PT.win:PASS_PT.lose,"対戦");
+ resultEvBack=eventBattleId||null;try{const mb=$("rMenuBtn");if(mb)mb.textContent=resultEvBack?"イベントへ戻る":"メニューへ"}catch(e){}
  if(eventBattleId){if(won)onEventWin();else{try{evMisOnLose(eventById(eventBattleId))}catch(e){}eventBattleId=null}}
  completeWelcome("battle1");bumpDaily("battle",1);
  if(oppId)bumpWeeklyPersona(oppId);
@@ -9026,6 +9027,9 @@ function pauseHome(){closePause();quitGame()}
 function pauseHelp(){closePause();$("helpPop").classList.add("show")}
 function closeHelp(){$("helpPop").classList.remove("show")}
 // 同じ相手ともう一度（イベントのボス・ストーリーの敵も、そのままの相手と条件で）
+// 対戦のあと：イベントの対戦ならイベントの画面へ、それ以外はメニューへ
+let resultEvBack=null;
+function resultBack(){if(FM.on){fmQuit();return}const id=resultEvBack;resultEvBack=null;if(id&&eventById(id)){openEventDetail(id);return}menu()}
 function rematchLast(){if(FM.on)return fmBackToRoom();if(!lastMatch){prematch();return}
  if(lastMatch.rule){htStart();return}   // へんてこバトルは、相手もルールも選び直す
  if(lastMatch.random&&!lastMatch.event&&!lastMatch.story){eventBattleId=null;storyContext=null;prematch();return}   // ランダム対戦は相手も選び直す
