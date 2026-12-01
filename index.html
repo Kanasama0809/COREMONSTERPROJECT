@@ -2397,7 +2397,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.61.0</div>
+ <div class="tVer" id="tVer">ver.5.61.1</div>
 </div>
 
 <div id="app">
@@ -3079,7 +3079,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.61.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.61.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3263,38 +3263,38 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "xm01_pr", "name": "夢を届けるサンタ・クロース", "sortName": "ゆめをとどけるさんたくろーす", "cost": 7, "atk": 4500, "def": 4500, "text": "突撃。登場時、相手のモンスター1体を【凍結】する", "rarity": "CR", "pack": 0, "xm": 1, "charge": 1, "onActs": [{"a": "freeze", "t": "one"}], "promo": 1, "baseId": "xm01", "premium": 1, "lore": "「さあ、配達の時間だ。今夜だけは、誰ひとり待たせはせん」"},
 {"type": "monster", "id": "xm11_pr", "name": "サンタ・マックロース", "sortName": "さんたまっくろーす", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、相手の手札を1枚ランダムに捨てさせる", "rarity": "CR", "pack": 0, "xm": 1, "charge": 1, "onActs": [{"a": "discardEnemy", "n": 1}], "promo": 1, "baseId": "xm11", "premium": 1, "lore": "「欲しいものは、奪えばいい。――今夜の空は、わしのものだ」"},
 // ===== 天魔の審判（12/1）：シーズン3パス10種＋天魔パック20種＋CR2＋はずれ枠2 =====
-{"type": "monster", "id": "s3a1", "name": "見習い天使 ピコ", "sortName": "みならいてんしぴこ", "cost": 3, "atk": 1500, "def": 2500, "text": "登場時、自分のHPを+1000する。【リンク「天使」】：かわりに+2000する", "rarity": "R", "link": ["天使"], "onActs": [{"a": "heal", "x": 1000, "if": "nolink"}, {"a": "heal", "x": 2000, "if": "link"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
-{"type": "monster", "id": "s3a2", "name": "天啓のガブリエル", "sortName": "てんけいのがぶりえる", "cost": 3, "atk": 1500, "def": 2500, "text": "登場時、山札からランダムな呪文を1枚手札に加える", "rarity": "SR", "onActs": [{"a": "searchSpell"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3a1", "name": "見習い天使 ピコ", "sortName": "みならいてんしぴこ", "cost": 3, "atk": 1500, "def": 2500, "text": "登場時、自分の山札を1枚ドローする。【リンク「天使」】：さらに自分のHPを+1000する", "rarity": "R", "link": ["天使"], "onActs": [{"a": "draw", "n": 1}, {"a": "heal", "x": 1000, "if": "link"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3a2", "name": "天啓のガブリエル", "sortName": "てんけいのがぶりえる", "cost": 3, "atk": 1500, "def": 2500, "text": "登場時、山札からランダムな呪文を1枚手札に加える。【リンク「天使」】：その呪文のコストを0にする", "rarity": "SR", "onActs": [{"a": "searchSpell", "free0": "link"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1, "link": ["天使"]},
 {"type": "monster", "id": "s3a3", "name": "慈光のラファエル", "sortName": "じこうのらふぁえる", "cost": 4, "atk": 2500, "def": 2500, "text": "登場時、自分のHPを+1000する。その後、相手プレイヤーに1000ダメージ", "rarity": "SR", "onActs": [{"a": "heal", "x": 1000}, {"a": "dmg", "x": 1000}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
-{"type": "monster", "id": "s3a4", "name": "神炎のウリエル", "sortName": "しんえんのうりえる", "cost": 5, "atk": 3000, "def": 3500, "text": "破壊された時、次の自分のターンの開始まで、相手のモンスター全てのATKを-1500する", "rarity": "SR", "deathActs": [{"a": "debuffAll", "atk": 1500}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
-{"type": "monster", "id": "s3a5", "name": "大天使長 ミカエル", "sortName": "だいてんしちょうみかえる", "cost": 8, "atk": 5000, "def": 6000, "text": "守護。自分の偶数回目のターンなら、このモンスターのコストを-2する。登場時、次の自分のターンの開始まで、自分のモンスター全てのDEFを+3000する。【リンク「天使」】：自分のHPを+3000する", "rarity": "UR", "guard": 1, "even": 2, "link": ["天使"], "onActs": [{"a": "buffAll", "def": 3000}, {"a": "heal", "x": 3000, "if": "link"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3a4", "name": "神炎のウリエル", "sortName": "しんえんのうりえる", "cost": 5, "atk": 3000, "def": 3500, "text": "登場時、相手のモンスター1体に【感電1500】を与える。破壊された時、次の自分のターンの開始まで、相手のモンスター全てのATKを-1500する", "rarity": "SR", "deathActs": [{"a": "debuffAll", "atk": 1500}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1, "onActs": [{"a": "shock", "x": 1500}]},
+{"type": "monster", "id": "s3a5", "name": "大天使長 ミカエル", "sortName": "だいてんしちょうみかえる", "cost": 8, "atk": 5000, "def": 6000, "text": "守護。自分の偶数回目のターンなら、このモンスターのコストを-2する。登場時、自分のHPを+3000する。【リンク「天使」】：自分のほかのモンスター全てのDEF+1000", "rarity": "UR", "guard": 1, "even": 2, "link": ["天使"], "onActs": [{"a": "heal", "x": 3000}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1, "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}]},
 {"type": "monster", "id": "s3d1", "name": "小悪魔 プチデビ", "sortName": "こあくまぷちでび", "cost": 3, "atk": 2000, "def": 1500, "text": "登場時、相手の手札を1枚ランダムに捨てさせる。その後、自分のHPを-500する", "rarity": "R", "onActs": [{"a": "discardEnemy", "n": 1}, {"a": "selfDmg", "x": 500}], "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
 {"type": "monster", "id": "s3d2", "name": "契約者 ファウスト", "sortName": "けいやくしゃふぁうすと", "cost": 2, "atk": 1500, "def": 1000, "text": "突撃。登場時、自分のHPを-1000する。その後、自分の山札を2枚ドローする", "rarity": "SR", "charge": 1, "onActs": [{"a": "selfDmg", "x": 1000}, {"a": "draw", "n": 2}], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
 {"type": "monster", "id": "s3d3", "name": "色欲のリリス", "sortName": "しきよくのりりす", "cost": 4, "atk": 2500, "def": 2500, "text": "登場時、相手のDEF1500以下のモンスター1体を破壊する。【リンク「悪魔」】：かわりにDEF2500以下", "rarity": "SR", "link": ["悪魔"], "onActs": [{"a": "kill", "maxDef": 1500, "if": "nolink"}, {"a": "kill", "maxDef": 2500, "if": "link"}], "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
 {"type": "monster", "id": "s3d4", "name": "暴食のベルゼブブ", "sortName": "ぼうしょくのべるぜぶぶ", "cost": 5, "atk": 3000, "def": 3000, "text": "このモンスターのATKは、自分の墓地のカードの枚数×200アップする（最大+2000）", "rarity": "SR", "graveAdd": 200, "graveMax": 2000, "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
-{"type": "monster", "id": "s3d5", "name": "憤怒の魔王 サタン", "sortName": "ふんぬのまおうさたん", "cost": 8, "atk": 6000, "def": 5000, "text": "自分の奇数回目のターンなら、このモンスターのコストを-2する。登場時、自分のHPを-2000する。その後、相手のDEF3000以下のモンスターを全て破壊する", "rarity": "UR", "odd": 2, "onActs": [{"a": "selfDmg", "x": 2000}, {"a": "killAll", "maxDef": 3000}], "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
-{"type": "monster", "id": "tm01", "name": "小天使 ケルプ", "sortName": "しょうてんしけるぷ", "cost": 1, "atk": 500, "def": 1500, "text": "守護", "rarity": "N", "guard": 1, "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm02", "name": "白羽の天使 ハネル", "sortName": "しらはのてんしはねる", "cost": 2, "atk": 1000, "def": 1500, "text": "登場時、自分のHPを+500する", "rarity": "N", "onActs": [{"a": "heal", "x": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "s3d5", "name": "憤怒の魔王 サタン", "sortName": "ふんぬのまおうさたん", "cost": 8, "atk": 6000, "def": 5000, "text": "自分の奇数回目のターンなら、このモンスターのコストを-2する。登場時、自分のHPを-2000する。その後、相手のコストが偶数のモンスターを全て破壊する", "rarity": "UR", "odd": 2, "onActs": [{"a": "selfDmg", "x": 2000}, {"a": "killAll", "evenCost": 1}], "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "tm01", "name": "小天使 ケルプ", "sortName": "しょうてんしけるぷ", "cost": 1, "atk": 500, "def": 1500, "text": "守護。破壊された時、自分のHPを+500する", "rarity": "N", "guard": 1, "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "deathActs": [{"a": "heal", "x": 500}]},
+{"type": "monster", "id": "tm02", "name": "白羽の天使 ハネル", "sortName": "しらはのてんしはねる", "cost": 2, "atk": 1000, "def": 1500, "text": "【リンク「天使」】：ATK+500", "rarity": "N", "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "link": ["天使"], "pas": [{"if": "link", "atk": 500}]},
 {"type": "monster", "id": "tm03", "name": "聖堂の祈り手 マリエ", "sortName": "せいどうのいのりてまりえ", "cost": 3, "atk": 1500, "def": 2000, "text": "自分のターン終了時、自分のHPを+500する", "rarity": "N", "endActs": [{"a": "heal", "x": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "spell", "id": "tm04", "name": "聖翼の加護", "sortName": "せいよくのかご", "cost": 2, "atk": 0, "def": 0, "text": "次の自分のターンの開始まで、自分のモンスター1体のDEFを+2000する。その後、自分の山札を1枚ドローする", "rarity": "N", "eff": "acts", "acts": [{"a": "buffOne", "def": 2000}, {"a": "draw", "n": 1}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm05", "name": "天界の門番 ポルタ", "sortName": "てんかいのもんばんぽるた", "cost": 4, "atk": 1500, "def": 4000, "text": "守護。【リンク「天使」】：DEF+500", "rarity": "R", "guard": 1, "link": ["天使"], "pas": [{"if": "link", "def": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm04", "name": "聖翼の加護", "sortName": "せいよくのかご", "cost": 2, "atk": 0, "def": 0, "text": "次の自分のターンの開始まで、自分のモンスター1体に守護を与え、DEFを+1000する", "rarity": "N", "eff": "acts", "acts": [{"a": "buffOne", "def": 1000, "tguard": 1}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm05", "name": "天界の門番 ポルタ", "sortName": "てんかいのもんばんぽるた", "cost": 4, "atk": 1500, "def": 4000, "text": "守護。登場時、自分のHPを+1000する", "rarity": "R", "guard": 1, "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "onActs": [{"a": "heal", "x": 1000}]},
 {"type": "monster", "id": "tm06", "name": "光輪の弓兵 アルク", "sortName": "こうりんのきゅうへいあるく", "cost": 3, "atk": 2000, "def": 1500, "text": "攻撃時、自分のHPを+500する", "rarity": "R", "atkEff": "heal500", "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "spell", "id": "tm07", "name": "ホーリーブレス", "sortName": "ほーりーぶれす", "cost": 3, "atk": 0, "def": 0, "text": "自分のHPを+2000する。その後、自分の山札を1枚ドローする", "rarity": "R", "eff": "acts", "acts": [{"a": "heal", "x": 2000}, {"a": "draw", "n": 1}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm08", "name": "聖歌隊長 ハルル", "sortName": "せいかたいちょうはるる", "cost": 2, "atk": 1000, "def": 2000, "text": "守護。自分のターン終了時、自分のHPを+500する", "rarity": "SR", "guard": 1, "endActs": [{"a": "heal", "x": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm09", "name": "天威のデュナミス", "sortName": "てんいのでゅなみす", "cost": 5, "atk": 3500, "def": 3500, "text": "登場時、次の自分のターンの開始まで、自分のモンスター全てのATKを+1000する", "rarity": "SR", "onActs": [{"a": "buffAll", "atk": 1000}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm10", "name": "熾天使 セラフィム", "sortName": "してんしせらふぃむ", "cost": 7, "atk": 4500, "def": 5000, "text": "登場時、自分のHPを+2000する。【リンク「天使」】：自分のほかのモンスター全てのATKとDEFを+500する", "rarity": "UR", "link": ["天使"], "onActs": [{"a": "heal", "x": 2000}], "pas": [{"if": "link", "aAtk": 500, "aDef": 500, "aTo": "others"}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm11", "name": "いたずら鬼 インプ", "sortName": "いたずらおにいんぷ", "cost": 1, "atk": 1000, "def": 500, "text": "突撃", "rarity": "N", "charge": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm12", "name": "ガーゴイル", "sortName": "がーごいる", "cost": 3, "atk": 1500, "def": 2500, "text": "守護", "rarity": "N", "guard": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "spell", "id": "tm13", "name": "血の契約書", "sortName": "ちのけいやくしょ", "cost": 2, "atk": 0, "def": 0, "text": "自分のHPを-1000する。その後、自分の山札を2枚ドローする", "rarity": "N", "eff": "acts", "acts": [{"a": "selfDmg", "x": 1000}, {"a": "draw", "n": 2}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "spell", "id": "tm14", "name": "悪魔の手くせ", "sortName": "あくまのてくせ", "cost": 2, "atk": 0, "def": 0, "text": "相手の手札を1枚ランダムに捨てさせる", "rarity": "N", "eff": "acts", "acts": [{"a": "discardEnemy", "n": 1}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm07", "name": "ホーリーブレス", "sortName": "ほーりーぶれす", "cost": 3, "atk": 0, "def": 0, "text": "自分のHPを+1000する。その後、自分の山札を2枚ドローする", "rarity": "R", "eff": "acts", "acts": [{"a": "heal", "x": 1000}, {"a": "draw", "n": 2}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm08", "name": "聖歌隊長 ハルル", "sortName": "せいかたいちょうはるる", "cost": 2, "atk": 1000, "def": 2000, "text": "守護。【リンク「天使」】：自分のターン終了時、自分のHPを+1000する", "rarity": "SR", "guard": 1, "endActs": [{"a": "heal", "x": 1000, "if": "link"}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "link": ["天使"]},
+{"type": "monster", "id": "tm09", "name": "天威のデュナミス", "sortName": "てんいのでゅなみす", "cost": 5, "atk": 3500, "def": 3500, "text": "【リンク「天使」】：自分のほかのモンスター全てのATK+500", "rarity": "SR", "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "link": ["天使"], "pas": [{"if": "link", "aAtk": 500, "aTo": "others"}]},
+{"type": "monster", "id": "tm10", "name": "熾天使 セラフィム", "sortName": "してんしせらふぃむ", "cost": 7, "atk": 4500, "def": 5000, "text": "登場時、自分の墓地の天使1体をランダムに手札に加え、そのコストを0にする。【リンク「天使」】：ATKとDEF+1000", "rarity": "UR", "link": ["天使"], "onActs": [{"a": "returnTribe", "tribe": "天使"}], "pas": [{"if": "link", "atk": 1000, "def": 1000}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm11", "name": "いたずら鬼 インプ", "sortName": "いたずらおにいんぷ", "cost": 1, "atk": 1000, "def": 500, "text": "突撃。破壊された時、相手プレイヤーに500ダメージ", "rarity": "N", "charge": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "deathActs": [{"a": "dmg", "x": 500}]},
+{"type": "monster", "id": "tm12", "name": "ガーゴイル", "sortName": "がーごいる", "cost": 3, "atk": 1500, "def": 2500, "text": "守護。破壊された時、相手プレイヤーに500ダメージ", "rarity": "N", "guard": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "deathActs": [{"a": "dmg", "x": 500}]},
+{"type": "spell", "id": "tm13", "name": "血の契約書", "sortName": "ちのけいやくしょ", "cost": 1, "atk": 0, "def": 0, "text": "自分のHPを-500する。その後、自分の山札を2枚ドローする", "rarity": "N", "eff": "acts", "acts": [{"a": "selfDmg", "x": 500}, {"a": "draw", "n": 2}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm14", "name": "悪魔の手くせ", "sortName": "あくまのてくせ", "cost": 1, "atk": 0, "def": 0, "text": "相手の手札を1枚ランダムに捨てさせる。その後、自分のHPを-500する", "rarity": "N", "eff": "acts", "acts": [{"a": "discardEnemy", "n": 1}, {"a": "selfDmg", "x": 500}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
 {"type": "monster", "id": "tm15", "name": "怠惰のベルフェゴール", "sortName": "たいだのべるふぇごーる", "cost": 4, "atk": 1500, "def": 4000, "text": "守護。登場時、相手のモンスター1体を【凍結】する", "rarity": "R", "guard": 1, "onActs": [{"a": "freeze", "t": "one"}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm16", "name": "冥府の番犬 ケルベロス", "sortName": "めいふのばんけんけるべろす", "cost": 5, "atk": 3000, "def": 2000, "text": "二回攻撃", "rarity": "R", "double": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "spell", "id": "tm17", "name": "悪魔の甘言", "sortName": "あくまのかんげん", "cost": 3, "atk": 0, "def": 0, "text": "次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "rarity": "R", "eff": "acts", "acts": [{"a": "debuffOne", "atk": 2000}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm18", "name": "強欲のマモン", "sortName": "ごうよくのまもん", "cost": 4, "atk": 2500, "def": 2500, "text": "登場時、相手の手札を1枚ランダムに捨てさせる。その後、自分の山札を1枚ドローする", "rarity": "SR", "onActs": [{"a": "discardEnemy", "n": 1}, {"a": "draw", "n": 1}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm16", "name": "冥府の番犬 ケルベロス", "sortName": "めいふのばんけんけるべろす", "cost": 5, "atk": 3000, "def": 2000, "text": "二回攻撃。【リンク「悪魔」】：突撃を得る", "rarity": "R", "double": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "link": ["悪魔"], "pas": [{"if": "link", "charge": 1}]},
+{"type": "spell", "id": "tm17", "name": "悪魔の甘言", "sortName": "あくまのかんげん", "cost": 3, "atk": 0, "def": 0, "text": "次の自分のターンの開始まで、相手のモンスター全てのATKを-1000する", "rarity": "R", "eff": "acts", "acts": [{"a": "debuffAll", "atk": 1000}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm18", "name": "強欲のマモン", "sortName": "ごうよくのまもん", "cost": 4, "atk": 2500, "def": 2500, "text": "攻撃時、相手の手札を1枚ランダムに捨てさせる", "rarity": "SR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "atkEff": "discard1"},
 {"type": "monster", "id": "tm19", "name": "嫉妬のレヴィアタン", "sortName": "しっとのれゔぃあたん", "cost": 5, "atk": 3000, "def": 3000, "text": "登場時、次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "rarity": "SR", "onActs": [{"a": "debuffOne", "atk": 2000}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm20", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "突撃。攻撃するたび、ATKを+1000する。破壊された時、相手プレイヤーに3000ダメージ", "rarity": "UR", "charge": 1, "atkEff": "gain1000", "deathActs": [{"a": "dmg", "x": 3000}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm10cr", "name": "熾天使 セラフィム", "sortName": "してんしせらふぃむ", "cost": 7, "atk": 4500, "def": 5000, "text": "登場時、自分のHPを+2000する。【リンク「天使」】：自分のほかのモンスター全てのATKとDEFを+500する", "rarity": "CR", "link": ["天使"], "onActs": [{"a": "heal", "x": 2000}], "pas": [{"if": "link", "aAtk": 500, "aDef": 500, "aTo": "others"}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm10", "lore": "「六つの翼は、守るためにある。――燃え尽きるまで、ひとつも閉じはしない」"},
-{"type": "monster", "id": "tm20cr", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "突撃。攻撃するたび、ATKを+1000する。破壊された時、相手プレイヤーに3000ダメージ", "rarity": "CR", "charge": 1, "atkEff": "gain1000", "deathActs": [{"a": "dmg", "x": 3000}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm20", "lore": "「堕ちたのではない。――天のほうが、わたしに追いつけなかっただけだ」"},
+{"type": "monster", "id": "tm20", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "二回攻撃。【リンク「悪魔」】：登場時、この試合で自分が受けたダメージの合計だけ、自分のHPを回復する。その後、相手プレイヤーに同じだけダメージ", "rarity": "UR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "double": 1, "link": ["悪魔"], "onActs": [{"a": "revenge", "if": "link"}]},
+{"type": "monster", "id": "tm10cr", "name": "熾天使 セラフィム", "sortName": "してんしせらふぃむ", "cost": 7, "atk": 4500, "def": 5000, "text": "登場時、自分の墓地の天使1体をランダムに手札に加え、そのコストを0にする。【リンク「天使」】：ATKとDEF+1000", "rarity": "CR", "link": ["天使"], "onActs": [{"a": "returnTribe", "tribe": "天使"}], "pas": [{"if": "link", "atk": 1000, "def": 1000}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm10", "lore": "「六つの翼は、守るためにある。――燃え尽きるまで、ひとつも閉じはしない」"},
+{"type": "monster", "id": "tm20cr", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "二回攻撃。【リンク「悪魔」】：登場時、この試合で自分が受けたダメージの合計だけ、自分のHPを回復する。その後、相手プレイヤーに同じだけダメージ", "rarity": "CR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm20", "lore": "「堕ちたのではない。――天のほうが、わたしに追いつけなかっただけだ」", "double": 1, "link": ["悪魔"], "onActs": [{"a": "revenge", "if": "link"}]},
 {"type": "item", "id": "tm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 102, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
 {"type": "item", "id": "tm_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 102, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
 {"type": "item", "id": "xm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 101, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
@@ -8006,6 +8006,7 @@ function b3Buff(m,a){
  else if(a.perm){if(a.atk)m.permAtk=(m.permAtk||0)+a.atk;if(a.def)m.permDef=(m.permDef||0)+a.def}
  else{if(a.atk)m.buff=(m.buff||0)+a.atk;if(a.def)m.defBuff=(m.defBuff||0)+a.def;if(a.charge)grantCharge(m)}
  if(a.guard&&!m.noGuard){m.guard=1;m.permGuard=1}
+ if(a.tguard&&!m.noGuard)m.guard=1;
  if(a.lazy){m.lazy=1;m.lazyMsg="オーバーヒートで"}}
 // セリフの吹き出し（顔は画像か、名前の1文字）
 function sayPop(img,who,t){const el=$("bossSay"),x=$("bsTxt"),tp=document.querySelector("#game .top");if(!el||!x)return;
@@ -8107,7 +8108,7 @@ function doActs(acts,side,src,opt){if(!S||!acts)return;const os=b2Other(side),MB
  const pre=acts.map(a=>b2Cond(a,side,src));   // 条件は、先に全部判断しておく（破壊で場の数が変わる前に）
  const step=k=>{while(k<acts.length){if(!S||S.over)return;const a0=acts[k];if(!pre[k]){k++;continue}
   const a={...a0,_nm:nm};
-  const okKill=m=>(a.maxCost==null||(m.cost||0)<=a.maxCost)&&(a.maxDef==null||df(m,MB.includes(m)?side:os)<=a.maxDef);
+  const okKill=m=>(a.maxCost==null||(m.cost||0)<=a.maxCost)&&(a.maxDef==null||df(m,MB.includes(m)?side:os)<=a.maxDef)&&(!a.evenCost||((m.cost||0)%2==0));
   if(a.a=="gamble"){const rest=acts.slice(k+1);gambleFlip(side,src,hd=>{const br=(hd?a.h:a.t)||[];const L=br.concat(rest);if(L.length)doActs(L,side,src,opt)});return}   // コインが止まってから、効果とその後ろを続ける
   if(a.a=="gambleN"){const rest=acts.slice(k+1);let n=0;const run=t=>{if(!S||S.over)return;if(t>=(a.n||1)){log(nm+"：表が"+n+"回");if(rest.length)doActs(rest,side,src,opt);return}
     gambleFlip(side,src,hd=>{if(hd){n++;doActs(a.per,side,src)}run(t+1)})};run(0);return}
@@ -8191,7 +8192,9 @@ function doActs(acts,side,src,opt){if(!S||!acts)return;const os=b2Other(side),MB
    let bi=-1,bv=-1;G.forEach((c,i)=>{if(c&&c.type==want&&(!src||c.id!==src.id)&&(c.cost||0)>bv){bv=c.cost||0;bi=i}});
    if(a.rand){const L=G.map((c,i)=>c&&c.type==want&&(!src||c.id!==src.id)?i:-1).filter(i=>i>=0);bi=L.length?L[Math.floor(Math.random()*L.length)]:-1}
    if(bi>=0){const c=G.splice(bi,1)[0];H.push(cp(by(c.id)));log(nm+"：「"+c.name+"」を手札に戻した");if(side=="p"&&src&&(src.baseId||src.id)=="b2f03"){try{ttSet("tsuru",1)}catch(e){}}}break}
-  case"searchSpell":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,L=D.map((c,i)=>c&&c.type=="spell"?i:-1).filter(i=>i>=0);if(L.length){const c=D.splice(L[Math.floor(Math.random()*L.length)],1)[0];H.push(c);log(nm+"：山札から呪文「"+c.name+"」を手札に")}else log(nm+"：山札に呪文がない");break}
+  case"searchSpell":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,L=D.map((c,i)=>c&&c.type=="spell"?i:-1).filter(i=>i>=0);if(L.length){const c=D.splice(L[Math.floor(Math.random()*L.length)],1)[0];if(a.free0=="link"&&src&&linkOn(src,side)){c.costFix=0;log(nm+"：「"+c.name+"」のコストが0に")}H.push(c);log(nm+"：山札から呪文「"+c.name+"」を手札に")}else log(nm+"：山札に呪文がない");break}
+  case"returnTribe":{const G=side=="p"?S.pg:S.cg,H=side=="p"?S.ph:S.ch,L=G.map((c,i)=>c&&c.type=="monster"&&linkNameHit(a.tribe,c)&&!(src&&c.uid&&c.uid===src.uid)?i:-1).filter(i=>i>=0);if(L.length){const c=G.splice(L[Math.floor(Math.random()*L.length)],1)[0];c.costFix=0;H.push(c);log(nm+"：墓地の「"+c.name+"」を手札に（コスト0）")}else log(nm+"：墓地に"+a.tribe+"がいない");break}
+  case"revenge":{const x=(S.hurtTot&&S.hurtTot[side])||0;if(x>0){healHero(side,x);heroDmg(os,x,side);log(nm+"：受けたダメージ"+x+"を回復して、そのまま相手に返した")}else log(nm+"：まだダメージを受けていない");break}
   case"search":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,i=D.findIndex(c=>c&&c.id==a.id);if(i>=0){const c=D.splice(i,1)[0];H.push(c);log(nm+"：「"+c.name+"」を山札から手札に")}break}
   case"cure":MB.forEach(m=>{if(!m)return;
    if(isFrozen(m)&&ownerTurnNow(side,m)&&m.preFreeze){m.used=m.preFreeze.used;m.attacks=m.preFreeze.attacks}   // 凍る前の状態に戻すだけ（攻撃回数は増やさない）
@@ -8273,7 +8276,7 @@ function b2CpuGate(c){const A=c.acts||[],EB=S.pb,MB=S.cb,en=EB.filter(Boolean).l
  let ok=false;A.forEach(a=>{if(!b2Cond(a,"c",c))return;switch(a.a){
   case"freeze":case"shock":case"debuffAll":case"debuffOne":case"defDownAll":if(en>0)ok=true;break;
   case"kill":if(EB.some(m=>m&&(a.maxCost==null||m.cost<=a.maxCost)&&(a.maxDef==null||df(m,"p")<=a.maxDef)))ok=true;break;
-  case"killAll":{const f=(m,sd)=>m&&(a.maxCost==null||m.cost<=a.maxCost)&&(a.maxDef==null||df(m,sd)<=a.maxDef);const th=EB.filter(m=>f(m,"p")).length,mi=a.both?MB.filter(m=>f(m,"c")).length:0;if(th>=1&&th>mi)ok=true;break}
+  case"killAll":{const f=(m,sd)=>m&&(a.maxCost==null||m.cost<=a.maxCost)&&(a.maxDef==null||df(m,sd)<=a.maxDef)&&(!a.evenCost||((m.cost||0)%2==0));const th=EB.filter(m=>f(m,"p")).length,mi=a.both?MB.filter(m=>f(m,"c")).length:0;if(th>=1&&th>mi)ok=true;break}
   case"dmg":ok=true;break;
   case"heal":if(S.chp<=7000)ok=true;break;
   case"draw":if(S.ch.length<=4)ok=true;break;
@@ -9257,7 +9260,7 @@ function draw(side,quiet){let D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch;
 
 /* ================= 数値計算 ================= */
 function aura(side,a){let B=side=="p"?S.pb:S.cb;return B.some(m=>m&&m.aura==a)}
-function ec(c,side){if(S&&S.rule=="blood"&&c.type=="spell")return 0;   // へんてこ：命をけずる呪文
+function ec(c,side){if(c&&c.costFix!=null)return c.costFix;if(S&&S.rule=="blood"&&c.type=="spell")return 0;   // へんてこ：命をけずる呪文
  if(S&&S.rule=="mini")return c.cost>0?1:0;   // へんてこ：小型化
  if(c.kdT!=null&&S&&c.kdS===side&&c.kdT===ownTurn(side))return 1;   // 禁断召喚：このターンだけコスト1（使った側のターン数で判定）
  let v=S&&S.rule=="reverse"?10-c.cost:c.cost;   // へんてこ：さかさまコスト
@@ -9332,6 +9335,7 @@ function heroDmg(side,n,from){if(n<=0||S.over)return;
   if(side=="c"&&S.cShield){S.cShield=false;floatHero("c","無効化!","green");sfx("shield");log("CPUがダメージを無効化");return}
  }
  if(side=="p")S.php-=n;else S.chp-=n;
+ S.hurtTot=S.hurtTot||{p:0,c:0};S.hurtTot[side]+=n;
  logE({k:"dmg",sd:side,s:(side=="p"?"あなた":"相手")+"にダメージ",v:-n});
  if(side=="c")S.lastHitSpell=!!S.castingSpell;   // イベントミッション「呪文でとどめ」用
  if(side=="c")S.lastHitId=S.curSrc||null;          // 称号「〇〇でとどめ」用
@@ -10203,7 +10207,7 @@ async function battleCore(as,ai,ds,di){const AB=as=="p"?S.pb:S.cb,DB=ds=="p"?S.p
  }else{float(ds,di,av,"red");await sleep(380);await boomKill(ds,di);await boomKill(as,ai)}
  if(AB[ai])afterAtk(AB[ai],as);
  render();chk()}
-function afterAtk(m,side){m.acted=1;if(m.atkEff=="draw1")draw(side);if(m.atkEff=="gain500")m.permAtk=(m.permAtk||0)+500;if(m.atkEff=="gain1000")m.permAtk=(m.permAtk||0)+1000;if(m.atkEff=="heal500")heal(side,500);
+function afterAtk(m,side){m.acted=1;if(m.atkEff=="draw1")draw(side);if(m.atkEff=="gain500")m.permAtk=(m.permAtk||0)+500;if(m.atkEff=="gain1000")m.permAtk=(m.permAtk||0)+1000;if(m.atkEff=="heal500")healHero(side,500);if(m.atkEff=="discard1")doActs([{a:"discardEnemy",n:1}],side,m);
  m.attacks=(m.attacks||1)-1;if(m.attacks<=0)m.used=true;selA=null}
 // 破壊を山札で肩代わりできるか。できたら肩代わりして true を返す
 function tryMillGuard(side,i){
