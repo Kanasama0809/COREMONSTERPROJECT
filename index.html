@@ -2397,7 +2397,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.61.8</div>
+ <div class="tVer" id="tVer">ver.5.61.9</div>
 </div>
 
 <div id="app">
@@ -3079,7 +3079,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.61.8</div>
+  <div class="aboutVer" id="aboutVer">ver.5.61.9</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -6017,8 +6017,8 @@ const PREMIUM=[{id:"pm_komoku",card:"komoku_pr",price:3000,name:"木の勇者 �
  {id:"pm_skomoku",card:"sk01_pr",price:3000,name:"蝕樹のコモク",need:()=>(T().awake_shokuju||0)>=1},
  {id:"pm_santa",card:"xm01_pr",price:3000,name:"サンタ・クロース",title:"t_xmpr_santa"},        // クリスマス：プロモCR×2＋アイコン＋起動画面
  {id:"pm_mackrose",card:"xm11_pr",price:3000,name:"サンタ・マックロース",title:"t_xmpr_mac"},
- {id:"pm_michael",card:"s3a5_pr",price:3000,name:"大天使長 ミカエル",need:()=>!!(T().tmMiA&&T().tmSaA)},   // 天魔：プロモCR×2＋アイコン。覚醒ミカエルと覚醒サタンの両方に勝つと並ぶ
- {id:"pm_satan",card:"s3d5_pr",price:3000,name:"憤怒の魔王 サタン",need:()=>!!(T().tmMiA&&T().tmSaA)}];
+ {id:"pm_michael",card:"s3a5_pr",price:3000,name:"大天使長 ミカエル",title:"t_tmpr_mi",need:()=>!!(T().tmMiA&&T().tmSaA)},   // 天魔：プロモCR×2＋アイコン＋起動画面。覚醒ミカエルと覚醒サタンの両方に勝つと並ぶ
+ {id:"pm_satan",card:"s3d5_pr",price:3000,name:"憤怒の魔王 サタン",title:"t_tmpr_sa",need:()=>!!(T().tmMiA&&T().tmSaA)}];
 function premiumGot(){try{return JSON.parse(store.get("cmPremium")||"[]")||[]}catch(e){return[]}}
 function premiumList(){return PREMIUM.filter(x=>!x.need||x.need())}
 function buyPremium(pid){const x=PREMIUM.find(q=>q.id==pid);if(!x||premiumGot().includes(pid))return;if(crystal<x.price){sfx("no");log2Toast("💎が足りません（"+x.price.toLocaleString()+"必要）");return}
@@ -6069,7 +6069,9 @@ const TITLE_SETS=[
  {id:"ts_wood",name:"木と蝕樹",a:"t_komoku",b:"t_skomoku",c:"#7fe08a",cr:1500,sd:3000}];
 const TITLE_SKINS=[{id:"std",name:"いつもの",free:1}].concat(Object.entries(TS_HERO).map(([id,h])=>({id,name:h.name,img:CARD_IMAGES[h.card]||"",color:h.color,fx:h.fx,x:h.x})))
  .concat([{id:"t_xmpr_santa",name:"プレミアム サンタ・クロース",img:CARD_IMAGES.xm01_pr||"",color:"#ff5a6e",fx:["dn","#ffffff",5,26],x:50},     // プレミアムパックの起動画面
-          {id:"t_xmpr_mac",name:"プレミアム サンタ・マックロース",img:CARD_IMAGES.xm11_pr||"",color:"#b45cff",fx:["blink","#e08aff",3,22],x:50}]);
+          {id:"t_xmpr_mac",name:"プレミアム サンタ・マックロース",img:CARD_IMAGES.xm11_pr||"",color:"#b45cff",fx:["blink","#e08aff",3,22],x:50},
+          {id:"t_tmpr_mi",name:"プレミアム 大天使長 ミカエル",img:CARD_IMAGES.s3a5_pr||"",color:"#ffe27a",fx:["dn","#ffffff",5,26],x:50},
+          {id:"t_tmpr_sa",name:"プレミアム 憤怒の魔王 サタン",img:CARD_IMAGES.s3d5_pr||"",color:"#ff4a4a",fx:["blink","#ff6a4a",3,22],x:50}]);
 function titleSetGot(x){return kiseHas(x.a,TITLE_SKINS)&&kiseHas(x.b,TITLE_SKINS)}
 function buyTitleSet(id,k){const x=TITLE_SETS.find(q=>q.id==id);if(!x||titleSetGot(x))return;const cr=k=="cr",p=cr?x.cr:x.sd;
  if((cr?crystal:shard)<p){sfx("no");log2Toast((cr?"💎":"🔹かけら")+"が足りません（"+p.toLocaleString()+"必要）");return}
