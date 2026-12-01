@@ -2397,7 +2397,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.61.1</div>
+ <div class="tVer" id="tVer">ver.5.61.2</div>
 </div>
 
 <div id="app">
@@ -3079,7 +3079,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.61.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.61.2</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3292,9 +3292,9 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "spell", "id": "tm17", "name": "悪魔の甘言", "sortName": "あくまのかんげん", "cost": 3, "atk": 0, "def": 0, "text": "次の自分のターンの開始まで、相手のモンスター全てのATKを-1000する", "rarity": "R", "eff": "acts", "acts": [{"a": "debuffAll", "atk": 1000}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
 {"type": "monster", "id": "tm18", "name": "強欲のマモン", "sortName": "ごうよくのまもん", "cost": 4, "atk": 2500, "def": 2500, "text": "攻撃時、相手の手札を1枚ランダムに捨てさせる", "rarity": "SR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "atkEff": "discard1"},
 {"type": "monster", "id": "tm19", "name": "嫉妬のレヴィアタン", "sortName": "しっとのれゔぃあたん", "cost": 5, "atk": 3000, "def": 3000, "text": "登場時、次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "rarity": "SR", "onActs": [{"a": "debuffOne", "atk": 2000}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
-{"type": "monster", "id": "tm20", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "二回攻撃。【リンク「悪魔」】：登場時、この試合で自分が受けたダメージの合計だけ、自分のHPを回復する。その後、相手プレイヤーに同じだけダメージ", "rarity": "UR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "double": 1, "link": ["悪魔"], "onActs": [{"a": "revenge", "if": "link"}]},
+{"type": "monster", "id": "tm20", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "二回攻撃。このモンスターが場にいる間、自分のモンスターや呪文の効果で自分のHPが減るたび、相手プレイヤーにも同じだけダメージ", "rarity": "UR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "double": 1, "payBack": 1},
 {"type": "monster", "id": "tm10cr", "name": "熾天使 セラフィム", "sortName": "してんしせらふぃむ", "cost": 7, "atk": 4500, "def": 5000, "text": "登場時、自分の墓地の天使1体をランダムに手札に加え、そのコストを0にする。【リンク「天使」】：ATKとDEF+1000", "rarity": "CR", "link": ["天使"], "onActs": [{"a": "returnTribe", "tribe": "天使"}], "pas": [{"if": "link", "atk": 1000, "def": 1000}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm10", "lore": "「六つの翼は、守るためにある。――燃え尽きるまで、ひとつも閉じはしない」"},
-{"type": "monster", "id": "tm20cr", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "二回攻撃。【リンク「悪魔」】：登場時、この試合で自分が受けたダメージの合計だけ、自分のHPを回復する。その後、相手プレイヤーに同じだけダメージ", "rarity": "CR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm20", "lore": "「堕ちたのではない。――天のほうが、わたしに追いつけなかっただけだ」", "double": 1, "link": ["悪魔"], "onActs": [{"a": "revenge", "if": "link"}]},
+{"type": "monster", "id": "tm20cr", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "二回攻撃。このモンスターが場にいる間、自分のモンスターや呪文の効果で自分のHPが減るたび、相手プレイヤーにも同じだけダメージ", "rarity": "CR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm20", "lore": "「堕ちたのではない。――天のほうが、わたしに追いつけなかっただけだ」", "double": 1, "payBack": 1},
 {"type": "item", "id": "tm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 102, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
 {"type": "item", "id": "tm_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 102, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
 {"type": "item", "id": "xm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 101, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
@@ -9336,6 +9336,7 @@ function heroDmg(side,n,from){if(n<=0||S.over)return;
  }
  if(side=="p")S.php-=n;else S.chp-=n;
  S.hurtTot=S.hurtTot||{p:0,c:0};S.hurtTot[side]+=n;
+ if(from===side&&!S.payBackNow){const L=b2B(side).filter(m=>m&&m.payBack);if(L.length){S.payBackNow=1;try{L.forEach(m=>{log(m.name+"：払ったHP"+n+"を相手にも");heroDmg(side=="p"?"c":"p",n,side)})}finally{S.payBackNow=0}}}   // 傲慢のルシファー：自分の効果で減ったHPを相手にも
  logE({k:"dmg",sd:side,s:(side=="p"?"あなた":"相手")+"にダメージ",v:-n});
  if(side=="c")S.lastHitSpell=!!S.castingSpell;   // イベントミッション「呪文でとどめ」用
  if(side=="c")S.lastHitId=S.curSrc||null;          // 称号「〇〇でとどめ」用
