@@ -2397,7 +2397,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.60.0</div>
+ <div class="tVer" id="tVer">ver.5.61.0</div>
 </div>
 
 <div id="app">
@@ -3079,7 +3079,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.60.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.61.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3262,6 +3262,41 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "xm11cr", "name": "サンタ・マックロース", "sortName": "さんたまっくろーす", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、相手の手札を1枚ランダムに捨てさせる", "rarity": "CR", "pack": 101, "xm": 1, "charge": 1, "onActs": [{"a": "discardEnemy", "n": 1}], "baseId": "xm11", "lore": "「奪ったプレゼントは、まだひとつも開けていない。――開け方を、忘れてしまったから」", "promo": 1, "event": 1},
 {"type": "monster", "id": "xm01_pr", "name": "夢を届けるサンタ・クロース", "sortName": "ゆめをとどけるさんたくろーす", "cost": 7, "atk": 4500, "def": 4500, "text": "突撃。登場時、相手のモンスター1体を【凍結】する", "rarity": "CR", "pack": 0, "xm": 1, "charge": 1, "onActs": [{"a": "freeze", "t": "one"}], "promo": 1, "baseId": "xm01", "premium": 1, "lore": "「さあ、配達の時間だ。今夜だけは、誰ひとり待たせはせん」"},
 {"type": "monster", "id": "xm11_pr", "name": "サンタ・マックロース", "sortName": "さんたまっくろーす", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、相手の手札を1枚ランダムに捨てさせる", "rarity": "CR", "pack": 0, "xm": 1, "charge": 1, "onActs": [{"a": "discardEnemy", "n": 1}], "promo": 1, "baseId": "xm11", "premium": 1, "lore": "「欲しいものは、奪えばいい。――今夜の空は、わしのものだ」"},
+// ===== 天魔の審判（12/1）：シーズン3パス10種＋天魔パック20種＋CR2＋はずれ枠2 =====
+{"type": "monster", "id": "s3a1", "name": "見習い天使 ピコ", "sortName": "みならいてんしぴこ", "cost": 3, "atk": 1500, "def": 2500, "text": "登場時、自分のHPを+1000する。【リンク「天使」】：かわりに+2000する", "rarity": "R", "link": ["天使"], "onActs": [{"a": "heal", "x": 1000, "if": "nolink"}, {"a": "heal", "x": 2000, "if": "link"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3a2", "name": "天啓のガブリエル", "sortName": "てんけいのがぶりえる", "cost": 3, "atk": 1500, "def": 2500, "text": "登場時、山札からランダムな呪文を1枚手札に加える", "rarity": "SR", "onActs": [{"a": "searchSpell"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3a3", "name": "慈光のラファエル", "sortName": "じこうのらふぁえる", "cost": 4, "atk": 2500, "def": 2500, "text": "登場時、自分のHPを+1000する。その後、相手プレイヤーに1000ダメージ", "rarity": "SR", "onActs": [{"a": "heal", "x": 1000}, {"a": "dmg", "x": 1000}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3a4", "name": "神炎のウリエル", "sortName": "しんえんのうりえる", "cost": 5, "atk": 3000, "def": 3500, "text": "破壊された時、次の自分のターンの開始まで、相手のモンスター全てのATKを-1500する", "rarity": "SR", "deathActs": [{"a": "debuffAll", "atk": 1500}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3a5", "name": "大天使長 ミカエル", "sortName": "だいてんしちょうみかえる", "cost": 8, "atk": 5000, "def": 6000, "text": "守護。自分の偶数回目のターンなら、このモンスターのコストを-2する。登場時、次の自分のターンの開始まで、自分のモンスター全てのDEFを+3000する。【リンク「天使」】：自分のHPを+3000する", "rarity": "UR", "guard": 1, "even": 2, "link": ["天使"], "onActs": [{"a": "buffAll", "def": 3000}, {"a": "heal", "x": 3000, "if": "link"}], "tribe": ["天使"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3d1", "name": "小悪魔 プチデビ", "sortName": "こあくまぷちでび", "cost": 3, "atk": 2000, "def": 1500, "text": "登場時、相手の手札を1枚ランダムに捨てさせる。その後、自分のHPを-500する", "rarity": "R", "onActs": [{"a": "discardEnemy", "n": 1}, {"a": "selfDmg", "x": 500}], "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3d2", "name": "契約者 ファウスト", "sortName": "けいやくしゃふぁうすと", "cost": 2, "atk": 1500, "def": 1000, "text": "突撃。登場時、自分のHPを-1000する。その後、自分の山札を2枚ドローする", "rarity": "SR", "charge": 1, "onActs": [{"a": "selfDmg", "x": 1000}, {"a": "draw", "n": 2}], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3d3", "name": "色欲のリリス", "sortName": "しきよくのりりす", "cost": 4, "atk": 2500, "def": 2500, "text": "登場時、相手のDEF1500以下のモンスター1体を破壊する。【リンク「悪魔」】：かわりにDEF2500以下", "rarity": "SR", "link": ["悪魔"], "onActs": [{"a": "kill", "maxDef": 1500, "if": "nolink"}, {"a": "kill", "maxDef": 2500, "if": "link"}], "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3d4", "name": "暴食のベルゼブブ", "sortName": "ぼうしょくのべるぜぶぶ", "cost": 5, "atk": 3000, "def": 3000, "text": "このモンスターのATKは、自分の墓地のカードの枚数×200アップする（最大+2000）", "rarity": "SR", "graveAdd": 200, "graveMax": 2000, "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "s3d5", "name": "憤怒の魔王 サタン", "sortName": "ふんぬのまおうさたん", "cost": 8, "atk": 6000, "def": 5000, "text": "自分の奇数回目のターンなら、このモンスターのコストを-2する。登場時、自分のHPを-2000する。その後、相手のDEF3000以下のモンスターを全て破壊する", "rarity": "UR", "odd": 2, "onActs": [{"a": "selfDmg", "x": 2000}, {"a": "killAll", "maxDef": 3000}], "tribe": ["悪魔"], "pack": 0, "promo": 1, "event": 1, "passS": "s3", "tm": 1},
+{"type": "monster", "id": "tm01", "name": "小天使 ケルプ", "sortName": "しょうてんしけるぷ", "cost": 1, "atk": 500, "def": 1500, "text": "守護", "rarity": "N", "guard": 1, "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm02", "name": "白羽の天使 ハネル", "sortName": "しらはのてんしはねる", "cost": 2, "atk": 1000, "def": 1500, "text": "登場時、自分のHPを+500する", "rarity": "N", "onActs": [{"a": "heal", "x": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm03", "name": "聖堂の祈り手 マリエ", "sortName": "せいどうのいのりてまりえ", "cost": 3, "atk": 1500, "def": 2000, "text": "自分のターン終了時、自分のHPを+500する", "rarity": "N", "endActs": [{"a": "heal", "x": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm04", "name": "聖翼の加護", "sortName": "せいよくのかご", "cost": 2, "atk": 0, "def": 0, "text": "次の自分のターンの開始まで、自分のモンスター1体のDEFを+2000する。その後、自分の山札を1枚ドローする", "rarity": "N", "eff": "acts", "acts": [{"a": "buffOne", "def": 2000}, {"a": "draw", "n": 1}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm05", "name": "天界の門番 ポルタ", "sortName": "てんかいのもんばんぽるた", "cost": 4, "atk": 1500, "def": 4000, "text": "守護。【リンク「天使」】：DEF+500", "rarity": "R", "guard": 1, "link": ["天使"], "pas": [{"if": "link", "def": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm06", "name": "光輪の弓兵 アルク", "sortName": "こうりんのきゅうへいあるく", "cost": 3, "atk": 2000, "def": 1500, "text": "攻撃時、自分のHPを+500する", "rarity": "R", "atkEff": "heal500", "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm07", "name": "ホーリーブレス", "sortName": "ほーりーぶれす", "cost": 3, "atk": 0, "def": 0, "text": "自分のHPを+2000する。その後、自分の山札を1枚ドローする", "rarity": "R", "eff": "acts", "acts": [{"a": "heal", "x": 2000}, {"a": "draw", "n": 1}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm08", "name": "聖歌隊長 ハルル", "sortName": "せいかたいちょうはるる", "cost": 2, "atk": 1000, "def": 2000, "text": "守護。自分のターン終了時、自分のHPを+500する", "rarity": "SR", "guard": 1, "endActs": [{"a": "heal", "x": 500}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm09", "name": "天威のデュナミス", "sortName": "てんいのでゅなみす", "cost": 5, "atk": 3500, "def": 3500, "text": "登場時、次の自分のターンの開始まで、自分のモンスター全てのATKを+1000する", "rarity": "SR", "onActs": [{"a": "buffAll", "atk": 1000}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm10", "name": "熾天使 セラフィム", "sortName": "してんしせらふぃむ", "cost": 7, "atk": 4500, "def": 5000, "text": "登場時、自分のHPを+2000する。【リンク「天使」】：自分のほかのモンスター全てのATKとDEFを+500する", "rarity": "UR", "link": ["天使"], "onActs": [{"a": "heal", "x": 2000}], "pas": [{"if": "link", "aAtk": 500, "aDef": 500, "aTo": "others"}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm11", "name": "いたずら鬼 インプ", "sortName": "いたずらおにいんぷ", "cost": 1, "atk": 1000, "def": 500, "text": "突撃", "rarity": "N", "charge": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm12", "name": "ガーゴイル", "sortName": "がーごいる", "cost": 3, "atk": 1500, "def": 2500, "text": "守護", "rarity": "N", "guard": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm13", "name": "血の契約書", "sortName": "ちのけいやくしょ", "cost": 2, "atk": 0, "def": 0, "text": "自分のHPを-1000する。その後、自分の山札を2枚ドローする", "rarity": "N", "eff": "acts", "acts": [{"a": "selfDmg", "x": 1000}, {"a": "draw", "n": 2}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm14", "name": "悪魔の手くせ", "sortName": "あくまのてくせ", "cost": 2, "atk": 0, "def": 0, "text": "相手の手札を1枚ランダムに捨てさせる", "rarity": "N", "eff": "acts", "acts": [{"a": "discardEnemy", "n": 1}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm15", "name": "怠惰のベルフェゴール", "sortName": "たいだのべるふぇごーる", "cost": 4, "atk": 1500, "def": 4000, "text": "守護。登場時、相手のモンスター1体を【凍結】する", "rarity": "R", "guard": 1, "onActs": [{"a": "freeze", "t": "one"}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm16", "name": "冥府の番犬 ケルベロス", "sortName": "めいふのばんけんけるべろす", "cost": 5, "atk": 3000, "def": 2000, "text": "二回攻撃", "rarity": "R", "double": 1, "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "spell", "id": "tm17", "name": "悪魔の甘言", "sortName": "あくまのかんげん", "cost": 3, "atk": 0, "def": 0, "text": "次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "rarity": "R", "eff": "acts", "acts": [{"a": "debuffOne", "atk": 2000}], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm18", "name": "強欲のマモン", "sortName": "ごうよくのまもん", "cost": 4, "atk": 2500, "def": 2500, "text": "登場時、相手の手札を1枚ランダムに捨てさせる。その後、自分の山札を1枚ドローする", "rarity": "SR", "onActs": [{"a": "discardEnemy", "n": 1}, {"a": "draw", "n": 1}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm19", "name": "嫉妬のレヴィアタン", "sortName": "しっとのれゔぃあたん", "cost": 5, "atk": 3000, "def": 3000, "text": "登場時、次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "rarity": "SR", "onActs": [{"a": "debuffOne", "atk": 2000}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm20", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "突撃。攻撃するたび、ATKを+1000する。破壊された時、相手プレイヤーに3000ダメージ", "rarity": "UR", "charge": 1, "atkEff": "gain1000", "deathActs": [{"a": "dmg", "x": 3000}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1},
+{"type": "monster", "id": "tm10cr", "name": "熾天使 セラフィム", "sortName": "してんしせらふぃむ", "cost": 7, "atk": 4500, "def": 5000, "text": "登場時、自分のHPを+2000する。【リンク「天使」】：自分のほかのモンスター全てのATKとDEFを+500する", "rarity": "CR", "link": ["天使"], "onActs": [{"a": "heal", "x": 2000}], "pas": [{"if": "link", "aAtk": 500, "aDef": 500, "aTo": "others"}], "tribe": ["天使"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm10", "lore": "「六つの翼は、守るためにある。――燃え尽きるまで、ひとつも閉じはしない」"},
+{"type": "monster", "id": "tm20cr", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "突撃。攻撃するたび、ATKを+1000する。破壊された時、相手プレイヤーに3000ダメージ", "rarity": "CR", "charge": 1, "atkEff": "gain1000", "deathActs": [{"a": "dmg", "x": 3000}], "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm20", "lore": "「堕ちたのではない。――天のほうが、わたしに追いつけなかっただけだ」"},
+{"type": "item", "id": "tm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 102, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
+{"type": "item", "id": "tm_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 102, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
 {"type": "item", "id": "xm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 101, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
 {"type": "item", "id": "xm_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 101, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
 {"id": "lk02", "type": "monster", "cost": 5, "name": "ディーラー ルーレ", "rarity": "UR", "atk": 3000, "def": 4000, "text": "登場時、次の自分の【博打】は必ず表になる。自分の【博打】で表が出るたび、自分の山札を1枚ドローする", "onActs": [{"a": "sureNext"}], "onHeads": {"draw": 1}, "gamble": 1, "pack": 100, "b4": 1, "sortName": "でぃーらーるーれ"},
@@ -3707,6 +3742,8 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
    強さはここだけで調整できる（プレイヤー側のバランスに影響しない）。 */
 const BOSS_CARDS=[
  // ===== サンタイベント（11/26〜）：覚醒ボス。絵はCRと同じ =====
+ {"type": "monster", "id": "tm_mi_a", "name": "覚醒 大天使長 ミカエル", "sortName": "かくせいだいてんしちょうみかえる", "cost": 8, "atk": 5500, "def": 7000, "text": "守護。登場時、次の自分のターンの開始まで、自分のモンスター全てのDEFを+3000する。その後、自分のHPを+4000する", "rarity": "UR", "guard": 1, "onActs": [{"a": "buffAll", "def": 3000}, {"a": "heal", "x": 4000}], "imgOf": "s3a5", "tribe": ["天使"]},
+ {"type": "monster", "id": "tm_sa_a", "name": "覚醒 憤怒の魔王 サタン", "sortName": "かくせいふんぬのまおうさたん", "cost": 8, "atk": 7000, "def": 5500, "text": "登場時、相手のDEF3500以下のモンスターを全て破壊する。その後、相手の手札を1枚ランダムに捨てさせる", "rarity": "UR", "onActs": [{"a": "killAll", "maxDef": 3500}, {"a": "discardEnemy", "n": 1}], "imgOf": "s3d5", "tribe": ["悪魔"]},
  {"type": "monster", "id": "xm_santa_a", "name": "覚醒 サンタ・クロース", "sortName": "かくせいさんたくろーす", "cost": 8, "atk": 5500, "def": 5500, "text": "突撃。登場時、相手のモンスター全てを【凍結】する", "charge": 1, "onActs": [{"a": "freeze", "t": "all"}], "rarity": "UR", "imgOf": "xm01cr"},
  {"type": "monster", "id": "xm_mac_a", "name": "覚醒 サンタ・マックロース", "sortName": "かくせいさんたまっくろーす", "cost": 8, "atk": 5500, "def": 5000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる", "onActs": [{"a": "discardEnemy", "n": 2}], "rarity": "UR", "imgOf": "xm11cr"},
  /* 11/11 協力バトルの特別ボス「禁断の召喚士 ゾロ目」だけが使うカード */
@@ -4259,6 +4296,7 @@ const PACKS=[
  {id:95,name:"蝕樹パック",sub:"蝕樹のコモクと闇の森",open:!EVENTS_LOCKED,cost:"ticket",ticket:"tree",noStep:true},
  {id:98,name:"発明録パック",sub:"若き王子マキナと機巧島の発明",open:!EVENTS_LOCKED,cost:"ticket",ticket:"gear",noStep:true},
  {id:101,name:"クリスマスパック",sub:"サンタ・クロースと闇の組織",open:!EVENTS_LOCKED,cost:"ticket",ticket:"bell",noStep:true},
+ {id:102,name:"天魔パック",sub:"天使と悪魔",open:!EVENTS_LOCKED,cost:"ticket",ticket:"tenma",noStep:true},
  {id:94,name:"伝説の龍パック",sub:"龍騎士と龍の秘宝",open:!EVENTS_LOCKED,cost:"ticket",ticket:"dragon",noStep:true,table:[["N",52],["R",30],["SR",11],["UR",3.5],["CR",3.5]]},
  {id:92,name:"ボルテアパック-02a",sub:"雷の勇者ライカと雷鳴の獣たち",open:true},
  {id:93,name:"フロスティアパック-02b",sub:"雪の勇者セツと白銀の仲間たち",open:true},
@@ -4319,6 +4357,7 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
   limit:1, pulls:[{label:"10回引く",count:10,cost:100,guarantee:["SR"]}]},
  {id:"promo",pack:90,title:"時の王パック",sub:"時の王の従者たち",whenEvent:true,whenEventId:"chronoga",pity:{n:50,r:"CR"},theme:["#8a2d6e","#2a0c2a"],accent:"#ff9ad8"},
  {id:"dragon",pack:94,bg:"bg_volt.webp",title:"伝説の龍パック",sub:"龍騎士と龍の秘宝",whenEvent:true,whenEventId:"dragon",pity:{n:50,r:"CR",unowned:true},theme:["#3a2a6a","#0a1030"],accent:"#bfe9ff"},
+ {id:"tenma",pack:102,title:"天魔パック",sub:"天使と悪魔",whenEvent:true,whenEventId:"tenma",pity:{n:50,r:"CR",unowned:true},theme:["#3a2a5a","#0a0614"],accent:"#ffe9a8"},
  {id:"xmas",pack:101,bg:"bgxmas.webp",title:"クリスマスパック",sub:"サンタ・クロースと闇の組織",whenEvent:true,whenEventId:"xmas",pity:{n:50,r:"CR",unowned:true},theme:["#7a1a2a","#140a10"],accent:"#ffe27a"},
  {id:"makina",pack:98,art:"bnmakina.webp",title:"発明録パック",sub:"若き王子マキナと機巧島の発明",whenEvent:true,whenEventId:"makina",pity:{n:50,r:"CR",unowned:true},theme:["#8a5a1e","#1e140a"],accent:"#ffc15a"},
  {id:"shokuju",pack:95,title:"蝕樹パック",sub:"蝕樹のコモクと闇の森",whenEvent:true,whenEventId:"shokuju",pity:{n:50,r:"CR"},theme:["#4a1a6a","#100818"],accent:"#c29bff"},
@@ -4827,6 +4866,32 @@ const EVENTS=[
   name:"クリスマスログボ",title:"クリスマスログボ",sub:"30日間、1日1マス。最後の日はサンタのCRアイコン＋💎1000",
   theme:["#7a1a2a","#0c2a1a"],accent:"#ffe27a",start:"2026-11-26",end:"2026-12-25",
   desc:"11/26から12/25まで、毎日1マスずつ開けられる。開けそびれた日は🔹50であとから開けられる。12/25のマスはサンタ・クロースのCRアイコンと💎1000。"},
+ {id:"tenma",kind:"boss",open:true,icon:"🪽",tag:"天魔",ticket:"tenma",gachaPack:102,
+  name:"天魔の審判",title:"天魔の審判",sub:"ボスバトル",
+  theme:["#3a2a5a","#0a0614"],accent:"#ffe9a8",start:"2026-12-01",end:"2026-12-31",
+  desc:"天界の大天使長ミカエルと、魔界の憤怒の魔王サタン。光と闇の審判の日、ふたりが地上に降りてきた。どちらにも挑めて、勝つと聖魔の券がもらえる。聖魔の券で天魔パックが引ける。",
+  missions:[
+   {id:"win1", label:"イベントのボスに1回勝利する",type:"win",goal:1,tk:3},
+   {id:"win5", label:"イベントのボスに5回勝利する",type:"win",goal:5,tk:5},
+   {id:"win10",label:"イベントのボスに10回勝利する",type:"win",goal:10,tk:10},
+   {id:"miA",  label:"覚醒 大天使長 ミカエルに勝利する",type:"flag",key:"miA",goal:1,tk:5},
+   {id:"saA",  label:"覚醒 憤怒の魔王 サタンに勝利する",type:"flag",key:"saA",goal:1,tk:5},
+   {id:"pull10",label:"天魔パックを10回引く",type:"cnt",key:"pull",goal:10,reward:300},
+   {id:"fast5",label:"自分の5ターン目までにイベントのボスに勝利する",type:"fastWin",turns:5,goal:1,reward:300},
+   {id:"streak5",label:"イベントのボスに5連勝する",type:"streak",goal:5,reward:300}],
+  boss:{card:"s3a5",line:"「審判の時は来た。光の名のもとに、そなたを量ろう」",name:"大天使長 ミカエル",ico:"🪽",tagline:"天使の軍団長",smart:1,
+   story:"光と闇の審判の日。\n天界から大天使長ミカエルが、魔界から憤怒の魔王サタンが、地上に降りてきた。\nどちらの力が正しいのか――それを決めるのは、きみのデッキだ。",
+   aggro:0.9,deck:["s3a5", "s3a5", "s3a4", "s3a4", "s3a3", "s3a3", "s3a2", "s3a2", "s3a1", "s3a1", "tm10", "tm10", "tm09", "tm09", "tm08", "tm08", "tm05", "tm05", "tm03", "tm03", "tm07", "tm07", "tm04", "tm04", "shokei", "shokei", "armor", "armor", "mikaera", "mikaera"]},
+  stages:[
+   {id:"mi",label:"天使",name:"大天使長 ミカエル",card:"s3a5",ticket:1,hp:10000,theme:["#5a5a7a","#14141f"],accent:"#ffe9a8",
+    sub:"守りと回復の天使デッキ",line:"「審判の時は来た。光の名のもとに、そなたを量ろう」",deck:["s3a5", "s3a5", "s3a4", "s3a4", "s3a3", "s3a3", "s3a2", "s3a2", "s3a1", "s3a1", "tm10", "tm10", "tm09", "tm09", "tm08", "tm08", "tm05", "tm05", "tm03", "tm03", "tm07", "tm07", "tm04", "tm04", "shokei", "shokei", "armor", "armor", "mikaera", "mikaera"]},
+   {id:"miA",label:"覚醒",name:"覚醒 大天使長 ミカエル",card:"tm_mi_a",ticket:2,hp:15000,theme:["#7a6a2a","#1a1408"],accent:"#fff3b0",needWin:"mi",
+    sub:"本気のミカエル・とても手ごわい",line:"「これが、天の軍勢のすべてだ」",deck:["tm_mi_a", "tm_mi_a", "s3a4", "s3a4", "s3a3", "s3a3", "s3a2", "s3a2", "s3a1", "s3a1", "tm10", "tm10", "tm09", "tm09", "tm08", "tm08", "tm05", "tm05", "tm03", "tm03", "tm07", "tm07", "tm04", "tm04", "shokei", "shokei", "armor", "armor", "mikaera", "mikaera"]},
+   {id:"sa",label:"悪魔",name:"憤怒の魔王 サタン",card:"s3d5",ticket:1,hp:10000,theme:["#5a1a2a","#140608"],accent:"#ff8a8a",
+    sub:"手札をうばって攻める悪魔デッキ",line:"「光だ闇だとくだらん。燃やせば、どれも同じ灰だ」",deck:["s3d5", "s3d5", "s3d4", "s3d4", "s3d3", "s3d3", "s3d1", "s3d1", "s3d2", "s3d2", "tm20", "tm20", "tm19", "tm19", "tm18", "tm18", "tm16", "tm16", "tm15", "tm15", "tm11", "tm11", "tm13", "tm13", "tm14", "tm14", "shokei", "shokei", "tm17", "tm17"]},
+   {id:"saA",label:"覚醒",name:"覚醒 憤怒の魔王 サタン",card:"tm_sa_a",ticket:2,hp:15000,theme:["#7a0a1a","#1a0206"],accent:"#ff5a5a",needWin:"sa",
+    sub:"本気のサタン・とても手ごわい",line:"「怒りこそ、この世でいちばん正直な力だ」",deck:["tm_sa_a", "tm_sa_a", "s3d4", "s3d4", "s3d3", "s3d3", "s3d1", "s3d1", "s3d2", "s3d2", "tm20", "tm20", "tm19", "tm19", "tm18", "tm18", "tm16", "tm16", "tm15", "tm15", "tm11", "tm11", "tm13", "tm13", "tm14", "tm14", "shokei", "shokei", "tm17", "tm17"]}],
+  reward:{ticket:1,dailyCap:20}},
  {id:"xmas",kind:"boss",open:true,icon:"🎅",tag:"サンタ",ticket:"bell",gachaPack:101,art:"bgxmas.webp",   // クリスマスパックの背景と同じ絵（届くまではボスの絵が下から見える）
   name:"聖夜の配達大作戦",title:"聖夜の配達大作戦",sub:"ボスバトル",
   theme:["#7a1a2a","#140a10"],accent:"#ffe27a",start:"2026-11-26",end:"2026-12-25",
@@ -5023,10 +5088,11 @@ const TICKETS={
  dragon:{name:"龍の券",icon:"🐉",key:"cmTicketDr",day:"cmTicketDayDr"},
  tree:{name:"樹の券",icon:"🌿",key:"cmTicketTr",day:"cmTicketDayTr"},
  gear:{name:"発明の歯車",icon:"⚙️",key:"cmTicketGe",day:"cmTicketDayGe"},
- bell:{name:"ベルの券",icon:"🔔",key:"cmTicketBe",day:"cmTicketDayBe"}};
+ bell:{name:"ベルの券",icon:"🔔",key:"cmTicketBe",day:"cmTicketDayBe"},
+ tenma:{name:"聖魔の券",icon:"🪽",key:"cmTicketTm",day:"cmTicketDayTm"}};
 function tkOf(k){return TICKETS[k]||TICKETS.promo}
 // イベントが終わったあとに残った券は、🔹かけらに交換する（1枚＝🔹30）
-const TK_END={promo:"2026-10-31",hw:"2026-10-31",dragon:"2026-11-30",tree:"2026-11-30",gear:"2026-12-31",bell:"2026-12-31"},TK_SHARD=30;
+const TK_END={promo:"2026-10-31",hw:"2026-10-31",dragon:"2026-11-30",tree:"2026-11-30",gear:"2026-12-31",bell:"2026-12-31",tenma:"2027-01-07"},TK_SHARD=30;
 function tkExpire(){const t=todayStr(),got=[];let sum=0;
  for(const k in TK_END){if(t<=TK_END[k])continue;const n=tickets(k);if(n<=0)continue;setTickets(0,k);sum+=n*TK_SHARD;got.push(tkOf(k).icon+tkOf(k).name+n+"枚")}
  if(sum>0){addShard(sum,"イベントの券の交換");setTimeout(()=>log2Toast("期間が終わった "+got.join("・")+" を 🔹"+sum+" に交換しました"),1500)}return sum}
@@ -5304,6 +5370,7 @@ function mkOnResult(won){if(!S)return;const id=(S.opp&&S.opp.id)||"",o=ttStats()
  if(won&&S.mkCh2){o.mkCh2W=1;ch=true}
  if(won&&id=="ev_makina_normal"){o.mkN=1;ch=true;mkMis("winN")}
  if(won&&id=="ev_xmas_normal"){o.xmN=1;ch=true}
+ if(won){const tmk={ev_tenma_mi:"tmMi",ev_tenma_miA:"tmMiA",ev_tenma_sa:"tmSa",ev_tenma_saA:"tmSaA"}[id];if(tmk){o[tmk]=1;ch=true}}
  if(won&&id=="ev_makina_awake"){mkMis("winA");if(!S.pHurt){o.mkNoDmg=1;ch=true;mkMis("noDmgA")}}
  if(ch){store.set("cmStats",JSON.stringify(o));try{titleCheck()}catch(e){}}
  if(won&&/^ev_makina_/.test(id)){const q=id.endsWith("awake")?"「……トルカにも、見せてやりたかったのう」":"「やるのう！ 若い頃のわしも、そんな顔で笑っておったわ」";
@@ -5343,6 +5410,7 @@ function onEventWin(){
  if(!eventInPeriod(e)){log2Toast("イベントの開催期間が終わりました");return}
  {const ms=evMisOf(e.id);ms.stWin=ms.stWin||{};if(!ms.stWin[eventStageId]){ms.stWin[eventStageId]=1;evMisSave(e.id,ms)}}   // 覚醒のロック解除用
  if(e.dark&&eventStageId=="awake"){xmMisSet("aw",1);store.set("cmXmEver","1");const o=xmDarkSt();if(!o.open){o.open=1;xmDarkSave(o);setTimeout(()=>log2Toast("🌑 闇の組織が姿を見せた……！（イベントの画面）"),1200)}}
+ if(e.id=="tenma"){const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f[eventStageId]=1;evMisSave("tenma",ms)}
  evMisOnWin(e);
  const st=eventStage(e,eventStageId);
  const want=st.ticket||(e.reward&&e.reward.ticket)||0;if(!want)return;
@@ -6572,7 +6640,7 @@ function onBattleEnd(won,oppId){ensureTaskState();addXp(won?XP_WIN:XP_LOSE,won?"
  completeWelcome("battle1");bumpDaily("battle",1);
  if(oppId)bumpWeeklyPersona(oppId);
  if(won){completeWelcome("win1");bumpDaily("win",1);bumpWeekly("win10",1)}}
-function onGachaPull(){ensureTaskState();if(typeof curPack!=="undefined"&&curPack==101)xmMisSet("pull",1,true);ttAdd("gacha");completeWelcome("gacha1");bumpWeekly("gacha5",1);addXp(XP_GACHA,"ガチャ")}
+function onGachaPull(){ensureTaskState();if(typeof curPack!=="undefined"&&curPack==101)xmMisSet("pull",1,true);if(typeof curPack!=="undefined"&&curPack==102){try{const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("tenma",ms)}catch(e){}}ttAdd("gacha");completeWelcome("gacha1");bumpWeekly("gacha5",1);addXp(XP_GACHA,"ガチャ")}
 
 const TASK_TABS=[
  {id:"daily",label:"デイリー",title:"デイリーミッション",sub:"毎日0時にリセット"},
@@ -6800,7 +6868,7 @@ function openList(keepScroll){hideAll();$("list").classList.remove("hide");if(!k
 function detailCard(id){showD(by(id))}
 
 /* ================= 図鑑 ================= */
-const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",101:"クリスマス"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
+const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",101:"クリスマス",102:"天魔"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
 function packLabel(p){return PACK_LABELS[p]||("第"+p+"弾")}
 let codexPackKeys=[];
 function codexPacks(){
@@ -7896,7 +7964,7 @@ function b2Cond(a,side,src){if(!a.if)return true;
    常時の効果：card.pas=[{if:"link"|"chain1"|"chain2"|"even"|"odd", atk,def,guard,charge,pierce, aAtk,aDef,aTo:"all"|"others"|"chain"|"chainOthers"|"name:めか", eAtk,eChargeAtk, chainNoPierce, turnHeal}] */
 const LINK_KANJI={"闇":"やみ","光":"ひかり","量産型":"りょうさんがた"};
 function toHira(s){return String(s||"").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))}
-function linkNameHit(key,m){if(!m)return false;const nm=String(m.name||"");
+function linkNameHit(key,m){if(!m)return false;const nm=String(m.name||"");{const tb=m.tribe||(by(m.id)||{}).tribe;if(tb&&tb.includes(key))return true}
  if(LINK_KANJI[key])return nm.includes(key)||toHira(nm).includes(LINK_KANJI[key]);
  return toHira(nm).includes(toHira(key))}
 function linkHit(key,m){if(!m)return false;
@@ -8123,6 +8191,7 @@ function doActs(acts,side,src,opt){if(!S||!acts)return;const os=b2Other(side),MB
    let bi=-1,bv=-1;G.forEach((c,i)=>{if(c&&c.type==want&&(!src||c.id!==src.id)&&(c.cost||0)>bv){bv=c.cost||0;bi=i}});
    if(a.rand){const L=G.map((c,i)=>c&&c.type==want&&(!src||c.id!==src.id)?i:-1).filter(i=>i>=0);bi=L.length?L[Math.floor(Math.random()*L.length)]:-1}
    if(bi>=0){const c=G.splice(bi,1)[0];H.push(cp(by(c.id)));log(nm+"：「"+c.name+"」を手札に戻した");if(side=="p"&&src&&(src.baseId||src.id)=="b2f03"){try{ttSet("tsuru",1)}catch(e){}}}break}
+  case"searchSpell":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,L=D.map((c,i)=>c&&c.type=="spell"?i:-1).filter(i=>i>=0);if(L.length){const c=D.splice(L[Math.floor(Math.random()*L.length)],1)[0];H.push(c);log(nm+"：山札から呪文「"+c.name+"」を手札に")}else log(nm+"：山札に呪文がない");break}
   case"search":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,i=D.findIndex(c=>c&&c.id==a.id);if(i>=0){const c=D.splice(i,1)[0];H.push(c);log(nm+"：「"+c.name+"」を山札から手札に")}break}
   case"cure":MB.forEach(m=>{if(!m)return;
    if(isFrozen(m)&&ownerTurnNow(side,m)&&m.preFreeze){m.used=m.preFreeze.used;m.attacks=m.preFreeze.attacks}   // 凍る前の状態に戻すだけ（攻撃回数は増やさない）
@@ -8417,6 +8486,10 @@ const TITLES=[
  {id:"t_lk_reg",casino:1,name:"裏カジノの常連",c:"silver",cond:"裏カジノの換金所で交換する",ok:()=>!!T().lkReg},
  {id:"t_lk_lose",casino:1,name:"不幸体質",c:"bronze",cond:"ラッキーナスロットで20回つづけてはずれる",ok:()=>!!T().lkLose20},
  {id:"t_lk_all",name:"ラッキーナの収集家",c:"silver",cond:"ラッキーナパック-04のカードを全部集める（CRはのぞく）",ok:()=>ttAll(c=>c.b4&&c.rarity!="CR")},
+ {id:"t_tm1",name:"天使の加護",c:"silver",cond:"大天使長 ミカエルに勝つ",ok:()=>!!T().tmMi},
+ {id:"t_tm2",name:"悪魔の契約",c:"silver",cond:"憤怒の魔王 サタンに勝つ",ok:()=>!!T().tmSa},
+ {id:"t_tm3",name:"審判を越えし者",c:"rainbow",cond:"覚醒 ミカエルと覚醒 サタンの両方に勝つ",ok:()=>!!(T().tmMiA&&T().tmSaA)},
+ {id:"t_tm4",name:"天魔の収集家",c:"gold",cond:"天魔パックのカードを全部集める（CRはのぞく）",ok:()=>ttAll(c=>c.tm&&c.pack===102&&c.rarity!="CR")},
  {id:"t_xm1",name:"サンタの弟子",c:"bronze",cond:"ふつうのサンタ・クロースに勝つ",ok:()=>!!T().xmN},
  {id:"t_xm2",name:"聖夜を越えし者",c:"gold",cond:"覚醒 サンタ・クロースに勝つ",ok:()=>(T().awake_xmas||0)>=1},
  {id:"t_xm3",xmdark:1,name:"プレゼント奪還",c:"rainbow",cond:"闇の組織の連戦を越える",ok:()=>!!T().xmDark},
@@ -8613,7 +8686,16 @@ const SEASONS=[
    fire:{name:"炎のシーズンパス",accent:"#ff8a4a",bg:"#2a1208",
     rw:{3:"boen_s2",6:"hinoko",9:"babydragon_s2",12:"boen_s2",15:"hinoko",18:"phoenix",21:"babydragon_s2",24:"phoenix",27:"hien_s2",30:"hien_s2"}},
    water:{name:"水のシーズンパス",accent:"#5ab8ff",bg:"#0a1c2e",
-    rw:{3:"aquaknight_s2",6:"shizuku",9:"kappamaki",12:"aquaknight_s2",15:"shizuku",18:"solo_s2",21:"kappamaki",24:"solo_s2",27:"misuzui_s2",30:"misuzui_s2"}}}}
+    rw:{3:"aquaknight_s2",6:"shizuku",9:"kappamaki",12:"aquaknight_s2",15:"shizuku",18:"solo_s2",21:"kappamaki",24:"solo_s2",27:"misuzui_s2",30:"misuzui_s2"}}}},
+ {id:"s3",name:"シーズン3「天使と悪魔」",start:"2026-12-01",end:"2026-12-31",tiers:30,ptPer:100,
+  unlockCost:1500,freeFirst:false,   // シーズン3：カードはすべて新規
+  normal:[{type:"crystal",n:100,label:"💎100"},{type:"ticket",kind:"tenma",n:1,label:"🪽聖魔の券1枚"},
+          {type:"crystal",n:100,label:"💎100"},{type:"shard",n:50,label:"🔹かけら50"}],
+  lanes:{
+   angel:{name:"天翼のシーズンパス",accent:"#ffe9a8",bg:"#1e1c2a",
+    rw:{3:"s3a1",6:"s3a2",9:"s3a3",12:"s3a1",15:"s3a2",18:"s3a4",21:"s3a3",24:"s3a4",27:"s3a5",30:"s3a5"}},
+   devil:{name:"魔翼のシーズンパス",accent:"#ff6a7a",bg:"#2a0e14",
+    rw:{3:"s3d1",6:"s3d2",9:"s3d3",12:"s3d1",15:"s3d2",18:"s3d4",21:"s3d3",24:"s3d4",27:"s3d5",30:"s3d5"}}}}
 ];
 const PASS_PT={win:20,lose:10,task:10};
 function passSeason(day){day=day||todayStr();return SEASONS.find(x=>(!x.start||day>=x.start)&&(!x.end||day<=x.end))||null}
@@ -9196,6 +9278,7 @@ function ec(c,side){if(S&&S.rule=="blood"&&c.type=="spell")return 0;   // へん
 function lane(B,c){return B.findIndex(x=>x&&x.uid==c.uid)}
 function at(c,side){if(!c)return 0;let B=side=="p"?S.pb:S.cb,i=lane(B,c),v=(c.atk||0)+(c.buff||0)+(c.permAtk||0);
  if(c.graveAtk)v=(side=="p"?S.pg:S.cg).length*c.graveAtk+(c.buff||0);
+ if(c.graveAdd)v+=Math.min(c.graveMax||99999,(side=="p"?S.pg:S.cg).length*c.graveAdd);
  if(c.centerAtk&&i==1)v*=2;
  if(c.centerBuff&&i==1)v+=c.centerBuff;
  if(c.centerAtkBuff&&i==1)v+=c.centerAtkBuff;
@@ -10120,7 +10203,7 @@ async function battleCore(as,ai,ds,di){const AB=as=="p"?S.pb:S.cb,DB=ds=="p"?S.p
  }else{float(ds,di,av,"red");await sleep(380);await boomKill(ds,di);await boomKill(as,ai)}
  if(AB[ai])afterAtk(AB[ai],as);
  render();chk()}
-function afterAtk(m,side){m.acted=1;if(m.atkEff=="draw1")draw(side);if(m.atkEff=="gain500")m.permAtk=(m.permAtk||0)+500;
+function afterAtk(m,side){m.acted=1;if(m.atkEff=="draw1")draw(side);if(m.atkEff=="gain500")m.permAtk=(m.permAtk||0)+500;if(m.atkEff=="gain1000")m.permAtk=(m.permAtk||0)+1000;if(m.atkEff=="heal500")heal(side,500);
  m.attacks=(m.attacks||1)-1;if(m.attacks<=0)m.used=true;selA=null}
 // 破壊を山札で肩代わりできるか。できたら肩代わりして true を返す
 function tryMillGuard(side,i){
