@@ -2154,6 +2154,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 
 /* スマホ：画面のいちばん上（時計の帯）の下には、iOSがうすいぼかしをかける。
    時計の帯が細い機種（iPhone SE など）でも、画面の中身がぼかしの下から始まるように、上の余白を最低56pxとる */
+#topCover{display:none}
 @media (hover:none) and (pointer:coarse){
  #app{padding-top:max(calc(10px + env(safe-area-inset-top)),56px)}
  .ov{padding-top:max(calc(10px + env(safe-area-inset-top)),56px)}   /* カードの詳細も、時計の帯（ぼかし）の下から */
@@ -2162,7 +2163,11 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  .fmNet{top:max(calc(env(safe-area-inset-top,0px) + 6px),60px)}
  .pov{padding-top:max(calc(18px + env(safe-area-inset-top)),62px)}
  /* 見出し（デッキ編集など）の色を、増やした上の余白のぶんまで上にのばして、スクロールした中身が透けないように */
- .editorHead{box-shadow:0 calc(10px - max(calc(10px + env(safe-area-inset-top)),56px)) 0 #08162c}
+ .editorHead{box-shadow:0 calc(10px - max(calc(10px + env(safe-area-inset-top)),56px)) 0 #08162c;z-index:7}
+ /* どの画面でも、上の余白（時計の帯）にスクロールした中身が透けないよう、ふた（#topCover）をかぶせる */
+ #topCover{display:block;position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:6;pointer-events:none;
+  height:max(calc(10px + env(safe-area-inset-top)),56px);
+  background:linear-gradient(#0d2246 0,#0d2246f2 calc(100% - 10px),#0d224600 100%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 }
 /* 背の低い画面（拡大表示のSEなど）：上の余白が増えたぶん、盤面を少し縮めてはみ出さないように */
 @media (max-height:620px){#game>.board{flex:1 1 80px;min-height:80px}#game>.board .slot{min-height:0}.card{width:68px;flex-basis:68px}.hand{min-height:116px}#game>.hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -2397,10 +2402,10 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.61.9</div>
+ <div class="tVer" id="tVer">ver.5.62.0</div>
 </div>
 
-<div id="app">
+<div id="topCover"></div><div id="app">
 
 <div id="menu">
  <svg id="menuScene" class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -3079,7 +3084,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.61.9</div>
+  <div class="aboutVer" id="aboutVer">ver.5.62.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
