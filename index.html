@@ -1378,6 +1378,13 @@ body.calm #game.nb .nbBan.show b{animation:none}
 .pullBtn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 6px;border:none;border-radius:12px;background:linear-gradient(#1f8fff,#0a4fb0);color:#fff;font-family:inherit;cursor:pointer}
 .pullBtn.ten{background:linear-gradient(#7a52ff,#3a1fa0)}
 .pullBtn.gold{background:linear-gradient(#e6b73a,#a9781a)}
+#yesnoText{white-space:pre-line;line-height:1.6}
+.free10Row{display:flex;width:100%;margin-bottom:8px}
+.pullBtn.free10{background:linear-gradient(#ffe27a,#e0a52a);color:#2a1800;box-shadow:0 2px 0 #8a5a10}
+.free10Bar{position:sticky;top:0;z-index:6;margin:0 -10px 10px;padding:10px 12px;background:linear-gradient(90deg,#5a3a08,#a8721a 50%,#5a3a08);border-top:1px solid #ffd76a;border-bottom:1px solid #ffd76a;display:flex;align-items:center;gap:10px}
+.free10Bar .ic{font-size:26px}.free10Bar b{font-size:14px;display:block}.free10Bar small{font-size:11px;color:#ffe9b0}
+.free10Bar .cnt{margin-left:auto;background:#1a0f02;border:1px solid #ffd76a;border-radius:10px;padding:4px 10px;font-weight:900;color:#ffd76a;white-space:nowrap}
+.gvFree{position:absolute;right:8px;top:32px;z-index:2;font-size:12px;font-weight:900;padding:6px 10px;border-radius:10px;background:linear-gradient(#ffe27a,#e0a52a);color:#2a1800;box-shadow:0 2px 0 #8a5a10,0 0 12px #ffd76a88}
 .pullBtn .pl{font-size:14px;font-weight:900}
 .pullBtn .pc{font-size:12px;font-weight:800;opacity:.95}
 .backMini{flex:0 0 auto;padding:8px 12px;border:1px solid #2f5a8d;border-radius:12px;background:#0d1e33;color:#bcd6ee;font-family:inherit;font-weight:800;cursor:pointer}
@@ -2402,7 +2409,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.62.1</div>
+ <div class="tVer" id="tVer">ver.5.63.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3084,7 +3091,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.62.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.63.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -4596,6 +4603,7 @@ function wheelBadge(w){
  if(w.id=="tasks"){try{return taskReadyCount()}catch(e){return 0}}
  if(w.id=="title"){try{return titleReadyN()}catch(e){return 0}}
  if(w.id=="events"){try{return evMisReadyCount()}catch(e){return 0}}
+ if(w.id=="gacha"){try{return free10N()}catch(e){return 0}}
  return 0;
 }
 function renderMenuBadge(){try{renderWheel();renderTreeGlow()}catch(e){}}
@@ -5107,6 +5115,20 @@ function tkExpire(){const t=todayStr(),got=[];let sum=0;
  for(const k in TK_END){if(t<=TK_END[k])continue;const n=tickets(k);if(n<=0)continue;setTickets(0,k);sum+=n*TK_SHARD;got.push(tkOf(k).icon+tkOf(k).name+n+"枚")}
  if(sum>0){addShard(sum,"イベントの券の交換");setTimeout(()=>log2Toast("期間が終わった "+got.join("・")+" を 🔹"+sum+" に交換しました"),1500)}return sum}
 function tkLabel(k){const t=tkOf(k);return t.icon+t.name}
+/* ===== 選べる無料10連チケット（年末年始 12/17〜1/3、毎日1枚） =====
+   常設パック（イベント・限定以外）から好きなものを選んで、10連を無料で引ける。ふつうの10連と同じ確率（10枚目R以上）。
+   使えるのは FREE10.use まで。過ぎたら消える（かけらには換えない）。保存：cmFree10＝枚数、cmFree10Day＝最後にもらった日 */
+const FREE10={start:"2026-12-17",end:"2027-01-03",use:"2027-01-07",key:"cmFree10",day:"cmFree10Day"};
+function free10N(){if(todayStr()>FREE10.use)return 0;return Math.max(0,parseInt(store.get(FREE10.key)||"0",10)||0)}
+function setFree10(n){store.set(FREE10.key,String(Math.max(0,n)))}
+function free10Daily(){const t=todayStr();if(t<FREE10.start||t>FREE10.end||!player)return false;if(store.get(FREE10.day)===t)return false;
+ store.set(FREE10.day,t);setFree10(free10N()+1);log2Toast("🎟️ 選べる無料10連チケット +1　今"+free10N()+"枚（常設パックで使える）");return true}
+function useFree10(){const n=free10N();if(n<=0)return false;setFree10(n-1);return true}
+function free10Ok(G){return free10N()>0&&!!G&&!G.whenEvent&&!G.limit&&!G.pulls&&!isTicketPack(G.pack)}
+function askFree10(id){if(gachaBusy)return;const G=gachaById(id);if(!free10Ok(G))return;sfx("sel");
+ askYesNo(String(G.title)+" で、無料10連を引く？\n（🎟️チケット1枚 → のこり"+(free10N()-1)+"枚）",()=>{
+  curGacha=G.id;if(curPack!=G.pack)setGachaPack(G.pack);renderGachaButtons();renderStepGacha();
+  const gg=$("gacha");if(gg)gg.classList.remove("gFixed");pull10Gacha(true)})}
 function tickets(k){return parseInt(store.get(tkOf(k).key)||"0",10)||0}
 function setTickets(v,k){store.set(tkOf(k).key,String(Math.max(0,v)));renderTicketDisplays()}
 function addTicket(v,why,k){setTickets(tickets(k)+v,k);log2Toast(tkOf(k).icon+" "+tkOf(k).name+" +"+v+(why?"（"+why+"）":""))}
@@ -7163,8 +7185,9 @@ function showGachaResults(){
  renderGachaGrid();
  sfx("draw");
 }
-async function pull10Gacha(){if(gachaBusy)return;
- if(isTicketPack()){
+async function pull10Gacha(free){if(gachaBusy)return;
+ if(free===true){if(!useFree10()){gachaMsg("🎟️ 無料10連チケットがありません");sfx("hit");return}}
+ else if(isTicketPack()){
   if(!useTicket(10,packTicket())){gachaMsg(tkLabel(packTicket())+"が足りません（10枚必要）");sfx("hit");return}
  }else if(!spendCrystal(GACHA_COST_10)){gachaMsg("💎が足りません（"+GACHA_COST_10+"必要）");sfx("hit");return}
  gachaBusy=true;
@@ -7314,6 +7337,9 @@ function gachaMode(m){const g=$("gacha");if(!g)return;
  g.classList.toggle("gList",m=="list");g.classList.toggle("gRes",m=="result")}
 function isGachaList(){const g=$("gacha");return !!(g&&g.classList.contains("gList"))}
 // 1ブロック分の引くボタン（弾の通貨・ステップアップに合わせる）
+function gachaFree10Html(G){
+ const fb=free10Ok(G)?'<button class="pullBtn free10" onclick="askFree10(\''+G.id+'\')"><span class="pl">🎟️ 無料で10連</span><span class="pc">チケット1枚（のこり'+free10N()+'）</span></button>':"";
+ return fb?'<div class="free10Row">'+fb+'</div>':""}
 function gachaBlockBtns(G){
  if(G.pulls)return G.pulls.map((b,k)=>{const tk=b.cur=="ticket";
   return '<button class="pullBtn '+(b.cls||"gold")+'" onclick="pullFrom(\''+G.id+'\',\'c'+k+'\')"><span class="pl">'+(tk?tkOf(packTicket(G.pack)).icon+" ":"")+b.label+'</span><span class="pc">'+(tk?"券"+b.cost+"枚":"💎"+b.cost)+'</span></button>'}).join("");
@@ -7349,12 +7375,12 @@ function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPoo
  const feat=gachaFeatured(G);
  return '<section class="gBlock gv" id="gb_'+G.id+'" style="--g1:'+G.theme[0]+';--g2:'+G.theme[1]+';--ga:'+G.accent+'">'
   +'<div class="gvBn" onclick="pickGacha(\''+G.id+'\')" style="'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'">'
-  +'<span class="gvPer'+(ev?' ev':'')+'">'+(ev?gachaPeriodText(G):"常設")+'</span>'+(no?'<span class="gvNo">No.'+no+'</span>':'')
+  +'<span class="gvPer'+(ev?' ev':'')+'">'+(ev?gachaPeriodText(G):"常設")+'</span>'+(no?'<span class="gvNo">No.'+no+'</span>':'')+(free10Ok(G)?'<span class="gvFree" onclick="event.stopPropagation();askFree10(\''+G.id+'\')">🎟️ 無料で10連</span>':'')
   +'<span class="gvNm">'+escH(String(G.title).replace(/-\d+[a-z]?$/,""))+'<i>'+escH(G.sub||"")+'</i></span></div>'
   +'<div class="gBody">'+gachaBlockStep(G)
   +(G.limit?'<div class="gLeft">残り <b>'+gachaLeft(G)+'</b> 回</div>':"")
   +(G.pity?'<div class="gvPity"><div><span>'+pityLabel(G)+'確定まで</span><span>あと <b>'+pityLeft(G)+'</b> 回</span></div><div class="gvBar"><i style="width:'+Math.max(0,Math.min(100,(G.pity.n-pityLeft(G))/G.pity.n*100))+'%"></i></div></div>':"")
-  +'<div class="gBtns">'+gachaBlockBtns(G)+'</div>'
+  +gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div>'
   +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
     :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
   +'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>'
@@ -7364,6 +7390,7 @@ function renderGachaList(){
  const box=$("gachaList");if(!box)return;const {ev,st}=gachaGroups();
  box.innerHTML=(ev.length?'<div class="gvH"><span class="ev">開催中</span>イベント・限定</div>'+ev.map(gachaBlockHtml).join(""):"")
   +(st.length?'<div class="gvH"><span>いつでも</span>常設パック</div>'+st.map(gachaBlockHtml).join(""):"");
+ if(free10N()>0)box.innerHTML='<div class="free10Bar"><span class="ic">🎟️</span><div><b>選べる無料10連チケット</b><small>常設パックで使える・'+FREE10.use.slice(5).replace("-","/")+'まで</small></div><span class="cnt">×'+free10N()+'</span></div>'+box.innerHTML;
  renderGachaPick();
 }
 /* ガチャ（デザインA）：上にパックを横に並べて、選んだパックだけを大きく出す */
@@ -7429,7 +7456,7 @@ function guaranteeText(g){const c={};(g||[]).forEach(r=>c[r]=(c[r]||0)+1);
  return Object.keys(c).map(r=>r=="CRx"?"CR（勇者以外） "+c[r]+"枚確定":r+"以上 "+c[r]+"枚確定").join("・")}
 function gachaBackToList(){if(gachaBusy)return;
  gachaResetView();gachaMode("list");renderGachaList();$("app").scrollTop=0;renderGachaPick(true);sfx("sel")}
-function openGacha(){gThumbCache={};hideAll();$("gacha").classList.remove("hide");$("app").scrollTop=0;
+function openGacha(){gThumbCache={};try{free10Daily()}catch(e){}hideAll();$("gacha").classList.remove("hide");$("app").scrollTop=0;
  gachaMode("list");
  gachaResetView();renderPackTabs();renderGachaButtons();renderStepGacha();renderGachaList();guideOnce("gacha")}
 
@@ -11049,6 +11076,7 @@ function titleGo(){
  t.classList.add("fade");
  setTimeout(()=>{t.style.display="none";try{maybeShowImportantNews()}catch(e){}},500);
  setTimeout(()=>{try{if(player&&advCanToday())log2Toast("🎄 クリスマスログボ：今日のマスが開けられます（イベント）")}catch(e){}},2600);
+ setTimeout(()=>{try{if(player){free10Daily();renderMenuBadge()}}catch(e){}},4200);
  if(!player)bootIntro();else menu();
 }
 /* タイトル画面：持っているカードを画面いっぱいに散らす（奥のものはぼかして小さく、手前は大きく）
