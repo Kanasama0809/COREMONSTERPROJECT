@@ -1379,6 +1379,58 @@ body.calm #game.nb .nbBan.show b{animation:none}
 .pullBtn.ten{background:linear-gradient(#7a52ff,#3a1fa0)}
 .pullBtn.gold{background:linear-gradient(#e6b73a,#a9781a)}
 #yesnoText{white-space:pre-line;line-height:1.6}
+#gPull{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;overflow:hidden;background:#02060f;color:#fff;-webkit-user-select:none;user-select:none}
+#gPull.on{display:flex}
+body.gpOn .tabBar{display:none}
+.gpBg{position:absolute;inset:-30px;background:center/cover;filter:blur(18px) brightness(.45) saturate(1.2);transform:scale(1.1)}
+.gpTop{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px}
+.gpPk{font-size:13px;font-weight:900;flex:1;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpCnt{font-size:12px;font-weight:900;background:#0008;border-radius:99px;padding:4px 10px}
+.gpTop button{border:0;background:#0008;color:#fff;border-radius:99px;padding:6px 12px;font-weight:900;font-size:12px}
+.gpMid{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.gpRail{position:relative;width:100%;height:100%}
+.gpHint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#ffffffaa;z-index:3;animation:gpBl 1.4s infinite}
+@keyframes gpBl{50%{opacity:.35}}
+.gpBot{position:relative;z-index:3;display:flex;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 14px)}
+.gpBot button{flex:1;border:0;border-radius:14px;padding:13px 6px;font-weight:900;font-size:14px;color:#fff;background:#1d3150;box-shadow:0 3px 0 #0a1424}
+.gpBot button.gold{background:linear-gradient(#ffe27a,#e0a52a);color:#2a1800;box-shadow:0 3px 0 #8a5a10}
+.gpBot button small{display:block;font-size:11px;opacity:.85}
+.gpSum{position:relative;z-index:3;display:flex;gap:4px;padding:0 10px 6px;min-height:68px;align-items:flex-end;overflow-x:auto}
+.gpSum .gpC{width:44px;flex:none}.gpSum .gpNm,.gpSum .gpR{display:none}
+.gpTally{display:flex;justify-content:center;gap:6px;width:100%;font-size:12px;font-weight:900;flex-wrap:wrap}
+.gpTally span{background:#0009;border-radius:99px;padding:4px 10px}
+.gpTally .rUR{color:#ffd24a}.gpTally .rSR{color:#d6a8ff}.gpTally .rCR{color:#4ee3ff}.gpTally .rR{color:#8fd0ff}
+.gpC{position:relative;aspect-ratio:.72/1;perspective:900px}
+.gpRail>.gpC{position:absolute;top:50%;left:50%;width:min(58vw,240px);transition:transform .5s cubic-bezier(.3,1.2,.5,1),opacity .5s}
+.gpIn{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.gpC.open .gpIn{transform:rotateY(180deg)}
+.gpBk,.gpFr{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.gpBk{background:radial-gradient(circle at 50% 45%,#2a5c9a,#0c1d38 70%);border:2px solid #5aa8ff;display:flex;align-items:center;justify-content:center;font-size:26px;color:#9fd0ff}
+.gpC.gSR .gpBk{border-color:#c07aff;box-shadow:0 0 14px #c07aff99;color:#e2c4ff}
+.gpC.gUR .gpBk{border-color:#ffd24a;box-shadow:0 0 20px #ffd24acc;color:#fff1b0;animation:gpSk .5s infinite}
+.gpC.gCR .gpBk{border-color:#4ee3ff;box-shadow:0 0 22px #4ee3ffcc,0 0 40px #ff7ad9aa;animation:gpSk .4s infinite}
+@keyframes gpSk{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+.gpFr{transform:rotateY(180deg);background:#0b1626 center/cover;border:2px solid #9aa8bc}
+.gpItem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+.gpNm{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 4px;background:linear-gradient(#0000,#000c);font-size:10px;font-weight:900;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpRail>.gpC .gpNm{display:none}
+.gpCap{display:none}
+.gpRail>.gpC .gpCap{display:block;position:absolute;left:-20px;right:-20px;top:calc(100% + 10px);text-align:center;font-size:17px;font-weight:900;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .3s .35s}
+.gpRail>.gpC.open .gpCap{opacity:1}
+.gpR{position:absolute;top:3px;right:3px;font-size:9px;font-weight:900;border-radius:5px;padding:0 5px;color:#000;background:#9aa8bc}
+.gpRail>.gpC .gpR{font-size:13px;padding:2px 9px;top:8px;right:8px}
+.gpSh{position:absolute;top:3px;left:4px;color:#7fe3ff;font-size:12px;text-shadow:0 0 4px #000}
+.gpC.rR .gpFr{border-color:#4ea0ff}.gpC.rSR .gpFr{border-color:#c07aff;box-shadow:0 0 10px #c07aff88}.gpC.rUR .gpFr{border-color:#ffd24a;box-shadow:0 0 14px #ffd24aaa}.gpC.rCR .gpFr{border-color:#4ee3ff;box-shadow:0 0 16px #4ee3ffcc}
+.gpC.rR .gpR{background:#4ea0ff}.gpC.rSR .gpR{background:#c07aff}.gpC.rUR .gpR{background:#ffd24a}.gpC.rCR .gpR{background:#4ee3ff}
+.gpNew{position:absolute;top:-7px;left:-5px;z-index:4;background:#ff3b5c;color:#fff;font-size:9px;font-weight:900;border-radius:6px;padding:1px 5px;transform:rotate(-8deg);display:none}
+.gpRail>.gpC .gpNew{font-size:14px;padding:3px 10px;top:-12px;left:-8px}
+.gpC.open .gpNew.on{display:block}
+.gpGrid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 14px}
+.gpGrid.g11{grid-template-columns:repeat(4,1fr);padding:0 30px}
+.gpGrid .gpC{cursor:pointer}
+.gpRay{position:absolute;width:520px;height:520px;border-radius:50%;background:conic-gradient(from 0deg,#fff0,#fff3,#fff0 20%,#fff3 30%,#fff0 40%,#fff3 50%,#fff0 60%,#fff3 70%,#fff0 80%,#fff3 90%,#fff0);animation:gpSpin 8s linear infinite;opacity:0;transition:opacity .4s;pointer-events:none}
+.gpRay.on{opacity:1}.gpRay.UR{filter:sepia(1) saturate(5) hue-rotate(-10deg)}.gpRay.SR{filter:sepia(1) saturate(5) hue-rotate(230deg)}.gpRay.CR{filter:sepia(1) saturate(5) hue-rotate(150deg)}
+@keyframes gpSpin{to{transform:rotate(360deg)}}
 .free10Row{display:flex;width:100%;margin-bottom:8px}
 .pullBtn.free10{background:linear-gradient(#ffe27a,#e0a52a);color:#2a1800;box-shadow:0 2px 0 #8a5a10}
 .free10Bar{position:sticky;top:0;z-index:6;margin:0 -10px 10px;padding:10px 12px;background:linear-gradient(90deg,#5a3a08,#a8721a 50%,#5a3a08);border-top:1px solid #ffd76a;border-bottom:1px solid #ffd76a;display:flex;align-items:center;gap:10px}
@@ -2409,7 +2461,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.66.1</div>
+ <div class="tVer" id="tVer">ver.5.67.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3091,7 +3143,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.66.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.67.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -7139,7 +7191,7 @@ function applyPity(a){const G=pityGacha();if(!G)return a;
  m[G.id]=n;store.set("cmPity",JSON.stringify(m));
  return a}
 async function pullStepGacha(){
- if(gachaBusy)return;
+ if(gachaBusy)return;gpLast={k:"step",f:pullStepGacha};
  const s=stepCur();if(!s)return;
  if(!spendCrystal(s.cost)){gachaMsg("💎が足りません（"+s.cost+"必要）");sfx("hit");return}
  gachaBusy=true;gachaResetView();
@@ -7215,7 +7267,7 @@ const CORE_COL={n:"#ffffff",r:"#4ea8ff",sr:"#b56bff",ur:"#f0c76a",cr:"#4ee3ff"};
 
 // カード配列から最高レア度を返す
 function topRarity(cards){let best="N";cards.forEach(c=>{if((RARITY_ORDER[c.rarity]||0)>(RARITY_ORDER[best]||0))best=c.rarity});return best}
-async function pullGacha(){if(gachaBusy)return;
+async function pullGacha(){if(gachaBusy)return;gpLast={k:"one",f:pullGacha};
  if(isTicketPack()){
   if(!useTicket(1,packTicket())){gachaMsg(tkLabel(packTicket())+"が足りません");sfx("hit");return}
  }else if(!spendCrystal(GACHA_COST_1)){gachaMsg("💎が足りません（"+GACHA_COST_1+"必要）");sfx("hit");return}
@@ -7262,8 +7314,56 @@ function showGachaResults(){
  $("gachaOpenAllBtn").classList.toggle("hide",gachaBatch.length<2);
  renderGachaGrid();
  sfx("draw");
+ try{gpOpen()}catch(e){}
 }
-async function pull10Gacha(free){if(gachaBusy)return;
+/* ===== 引いている画面（全画面・ホームバーなし）：カードが右から1枚ずつ流れてきて、真ん中でめくれる =====
+   タップで次へ／スキップで全部めくって結果へ。結果のカードをタップすると詳しく見られる */
+let gpLast=null,gpI=-1,gpDone=false;
+function gpAgain(){const L=gpLast;if(!L)return null;
+ if(L.k=="one")return isTicketPack()?tkLabel(packTicket())+"×1":"💎"+GACHA_COST_1;
+ if(L.k=="ten")return isTicketPack()?tkLabel(packTicket())+"×10":"💎"+GACHA_COST_10;
+ if(L.k=="free")return free10N()>0?"🎟️無料（のこり"+free10N()+"）":null;
+ if(L.k=="step"){const st=stepCur();return st?"次のSTEP・💎"+st.cost:null}
+ if(L.k=="custom"){if(gachaLeft(L.G)<=0)return null;return L.b.cur=="ticket"?tkLabel(packTicket(L.G.pack))+"×"+L.b.cost:"💎"+L.b.cost}
+ return null}
+function gpCardH(c,i,cls){const img=c.gItem?"":(CARD_IMAGES[c.id]||CARD_IMAGES[c.baseId]||"");const r=(c.rarity||"N");
+ const face=img?'':'<div class="gpItem">'+(c.gItem?(c.gItem.shard?"🔹"+c.gItem.shard:"💎"+(c.gItem.crystal||"")):(c.type=="monster"?"👾":"✨"))+'</div>';
+ return '<div class="gpC g'+r+' r'+r+' '+(cls||"")+'" data-i="'+i+'"><span class="gpNew'+(gachaNew[i]?" on":"")+'">NEW</span><div class="gpIn"><div class="gpBk">✦</div><div class="gpFr"'+(img?' style="background-image:url('+img+')"':'')+'>'+face+'<span class="gpR">'+(r=="CR"?"CR":r)+'</span>'+(gachaShard[i]?'<span class="gpSh">◆</span>':'')+'<div class="gpNm">'+escH(c.gItem?(c.gItem.shard?"かけら":"クリスタル"):c.name)+'</div></div></div><div class="gpCap">'+escH(c.gItem?(c.gItem.shard?"かけら":"クリスタル"):c.name)+'</div></div>'}
+function gpOpen(){let ov=$("gPull");
+ if(!ov){ov=document.createElement("div");ov.id="gPull";document.body.appendChild(ov)}
+ const G=gachaById(curGacha),art=(typeof gachaArtUrl=="function"&&gachaArtUrl(G))||"";
+ ov.innerHTML='<div class="gpBg" style="'+(art?'background-image:url('+art+')':'')+'"></div>'
+  +'<div class="gpTop"><span class="gpPk">'+escH(G.title||"")+'</span><span class="gpCnt" id="gpCnt"></span><button type="button" id="gpSkip" onclick="gpSkip()">スキップ ≫</button></div>'
+  +'<div class="gpMid" onclick="gpNext()"><div class="gpRay" id="gpRay"></div><div class="gpRail" id="gpRail"></div><div class="gpHint" id="gpHint">タップで次へ</div></div>'
+  +'<div class="gpSum" id="gpSum"></div>'
+  +'<div class="gpBot" id="gpBot"><button type="button" onclick="gpClose(true)">一覧へ</button><button type="button" class="gold" id="gpAg" onclick="gpGo()"></button></div>';
+ ov.classList.add("on");document.body.classList.add("gpOn");gpI=-1;gpDone=false;$("gpBot").style.visibility="hidden";gpNext()}
+function gpReveal(i){const c=gachaBatch[i];if(!c||gachaOpened[i])return;gachaOpened[i]=true;
+ if(!gachaSaved[i]){gachaShard[i]=ownedCount(c.id)>=CARD_MAX;gachaNew[i]=unlockCard(c.id);onGachaPull();gachaSaved[i]=true}
+ giveGachaRw(i)}
+function gpNext(){if(gpDone)return;const n=gachaBatch.length;if(gpI>=n-1){gpSkip();return}
+ const rail=$("gpRail"),old=rail.querySelector(".gpC.cur");
+ if(old){old.classList.remove("cur");old.style.transform="translate(-260%,-50%) scale(.6)";old.style.opacity="0";setTimeout(()=>old.remove(),500);
+  $("gpSum").insertAdjacentHTML("beforeend",gpCardH(gachaBatch[gpI],gpI,"open"))}
+ gpI++;const i=gpI,c=gachaBatch[i];gpReveal(i);
+ rail.insertAdjacentHTML("beforeend",gpCardH(c,i,"cur"));const el=rail.lastElementChild;el.style.transform="translate(160%,-50%) scale(.7)";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transform="translate(-50%,-50%)";
+  setTimeout(()=>{if(!el.isConnected)return;el.classList.add("open");const r=c.rarity;
+   if(r=="SR"||r=="UR"||r=="CR"){const f=document.createElement("div");f.className="flashOv "+r.toLowerCase();document.body.appendChild(f);setTimeout(()=>f.remove(),r=="CR"?1150:650);$("gpRay").className="gpRay on "+r}else $("gpRay").className="gpRay";
+   gachaFanfare(c)},420)}));
+ $("gpCnt").textContent=(i+1)+" / "+n;$("gpHint").textContent=i>=n-1?"タップで結果へ":"タップで次へ"}
+function gpSkip(){if(gpDone)return;gpDone=true;gachaBatch.forEach((c,i)=>gpReveal(i));
+ const order={N:0,R:1,SR:2,UR:3,CR:4},best=gachaBatch.reduce((b,c)=>Math.max(b,order[c.rarity]||0),0);
+ $("gpRail").innerHTML='<div class="gpGrid'+(gachaBatch.length>10?" g11":"")+'">'+gachaBatch.map((c,i)=>gpCardH(c,i,"open")).join("")+'</div>';
+ $("gpRail").querySelectorAll(".gpC").forEach(el=>el.onclick=e=>{e.stopPropagation();const c=gachaBatch[+el.dataset.i];if(c&&!c.gItem){sfx("sel");showD(c)}});
+ const nn={};gachaBatch.forEach(c=>nn[c.rarity]=(nn[c.rarity]||0)+1);
+ $("gpSum").innerHTML='<div class="gpTally">'+["CR","UR","SR","R","N"].filter(r=>nn[r]).map(r=>'<span class="r'+r+'">'+(r=="CR"?"核心レア":r)+"×"+nn[r]+'</span>').join("")+'</div>';
+ $("gpRay").className="gpRay";$("gpHint").textContent="カードをタップすると、くわしく見られます";$("gpCnt").textContent="結果";$("gpSkip").style.visibility="hidden";
+ const ag=gpAgain(),b=$("gpAg");if(ag){b.innerHTML="もう1回<small>"+escH(ag)+"</small>";b.style.display=""}else b.style.display="none";
+ $("gpBot").style.visibility="visible";if(best>=3)sfx("win");try{renderGachaGrid()}catch(e){}}
+function gpClose(toList){const ov=$("gPull");if(ov)ov.classList.remove("on");document.body.classList.remove("gpOn");if(toList)gachaBackToList()}
+function gpGo(){const L=gpLast;gpClose(false);try{gachaResetView()}catch(e){}if(L)L.f()}
+async function pull10Gacha(free){if(gachaBusy)return;gpLast={k:free===true?"free":"ten",f:()=>pull10Gacha(free===true)};
  if(free===true){if(!useFree10()){gachaMsg("🎟️ 無料10連チケットがありません");sfx("hit");return}}
  else if(isTicketPack()){
   if(!useTicket(10,packTicket())){gachaMsg(tkLabel(packTicket())+"が足りません（10枚必要）");sfx("hit");return}
@@ -7516,7 +7616,7 @@ function pullFrom(id,kind){if(gachaBusy)return;
  return pullGacha()}
 function openRatesFor(id){const G=gachaById(id);curGacha=G.id;if(curPack!=G.pack)setGachaPack(G.pack);openRates()}
 // 専用ボタンのガチャを引く（回数制限・確定枠・通貨はガチャの設定に従う）
-async function pullCustom(G,b){if(gachaBusy||!b)return;
+async function pullCustom(G,b){if(gachaBusy||!b)return;gpLast={k:"custom",f:()=>pullCustom(G,b),G,b};
  if(gachaLeft(G)<=0){gachaMsg("このガチャはもう引けません");sfx("hit");return}
  if(b.cur=="ticket"){const k=packTicket(G.pack);if(!useTicket(b.cost,k)){gachaMsg(tkLabel(k)+"が足りません（"+b.cost+"枚必要）");sfx("hit");return}}
  else if(!spendCrystal(b.cost)){gachaMsg("💎が足りません（"+b.cost+"必要）");sfx("hit");return}
