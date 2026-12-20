@@ -1911,7 +1911,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
    ここは測る前の仮の大きさ：横幅いっぱい・カード比率 */
 .dstage{flex:0 0 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;
  padding:30px 0 22px;box-sizing:border-box}
-.dc:has(.newRibbon) .dstage{padding-top:48px}
+.dc:has(.newRibbon) .dstage{padding-top:64px}   /* NEW!!の帯が名前に重ならないように */
 /* 絵とちょうど同じ大きさの入れ物。コスト・レア度・ATK/DEF はここに合わせて置く */
 .dwrap{position:relative;width:100%;height:auto;aspect-ratio:.72/1;max-width:100%}
 .dtop{position:absolute;top:-22px;left:-6px;right:-6px;height:44px;display:flex;align-items:center;
@@ -2409,7 +2409,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.66.0</div>
+ <div class="tVer" id="tVer">ver.5.66.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3091,7 +3091,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.66.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.66.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5199,7 +5199,7 @@ const FREE10={start:"2026-12-17",end:"2027-01-03",use:"2027-01-07",key:"cmFree10
 function free10N(){if(todayStr()>FREE10.use)return 0;return Math.max(0,parseInt(store.get(FREE10.key)||"0",10)||0)}
 function setFree10(n){store.set(FREE10.key,String(Math.max(0,n)))}
 function free10Daily(){const t=todayStr();if(t<FREE10.start||t>FREE10.end||!player)return false;if(store.get(FREE10.day)===t)return false;
- store.set(FREE10.day,t);setFree10(free10N()+1);log2Toast("🎟️ 選べる無料10連チケット +1　今"+free10N()+"枚（常設パックで使える）");return true}
+ store.set(FREE10.day,t);setFree10(free10N()+1);log2Toast("🎟️ 選べる無料10連チケット +1　今"+free10N()+"枚（ヒノモト以外の常設パックで使える）");return true}
 function useFree10(){const n=free10N();if(n<=0)return false;setFree10(n-1);return true}
 function free10Ok(G){return free10N()>0&&!!G&&!G.noFree&&!G.whenEvent&&!G.limit&&!G.pulls&&!isTicketPack(G.pack)}
 function askFree10(id){if(gachaBusy)return;const G=gachaById(id);if(!free10Ok(G))return;sfx("sel");
@@ -7322,7 +7322,7 @@ function flipGachaCard(i){const c=gachaBatch[i];
 function openGachaDetail(i){const c=gachaBatch[i];
  showD(c);
  const ribbon=document.createElement("div");ribbon.className="newRibbon";ribbon.textContent=gachaNew[i]?"NEW!!":"GET!";
- $("dc").appendChild(ribbon)}
+ $("dc").appendChild(ribbon);try{fitDetail()}catch(e){}}
 let gachaRareQueue=null;
 function showRareCard(entry){const{card,isNew}=entry;
  const flash=document.createElement("div");flash.className="flashOv "+card.rarity.toLowerCase();
@@ -7331,7 +7331,7 @@ function showRareCard(entry){const{card,isNew}=entry;
  setTimeout(()=>flash.remove(),card.rarity=="CR"?1150:650);
  showD(card);
  const ribbon=document.createElement("div");ribbon.className="newRibbon";ribbon.textContent=isNew?"NEW!!":"GET!";
- $("dc").appendChild(ribbon)}
+ $("dc").appendChild(ribbon);try{fitDetail()}catch(e){}}
 function advanceRareQueue(){
  gachaRareQueue.index++;
  if(gachaRareQueue.index>=gachaRareQueue.cards.length){gachaRareQueue=null;$("ov").classList.remove("show");return}
