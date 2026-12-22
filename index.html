@@ -2461,7 +2461,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.67.2</div>
+ <div class="tVer" id="tVer">ver.5.67.3</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3143,7 +3143,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.67.2</div>
+  <div class="aboutVer" id="aboutVer">ver.5.67.3</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -4977,7 +4977,7 @@ function nextStory(){
  return null;                                    // 全部クリア
 }
 function renderContinue(){
- const el=$("contPanel");if(!el)return;el.classList.add("hide");return;   // ホームにはストーリーの入口を出さない（ストーリーは下のタブから）
+ const el=$("contPanel");if(!el)return;if(isIntroDone()){el.classList.add("hide");return}   // ふだんはストーリーは下のタブから。序章の途中でやめた人は下のタブが出ないので、ホームに「つづきから」を出す
  const nx=nextStory();
  if(!player){el.classList.add("hide");return}
  el.classList.remove("hide");
