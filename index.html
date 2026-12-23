@@ -2451,6 +2451,22 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .auLg{display:flex;flex-direction:column;gap:6px;margin-top:8px}.auLgR{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:12px;background:#00000055;border:1px solid #ffffff22;font-size:13px;font-weight:800}
 .auLgR button{margin:0;padding:6px 14px;font-size:13px}.auLgR b.w{color:#7fe0a0}.auLgR b.l{color:#ff8a8a}
 .auTb{width:100%;border-collapse:collapse;font-size:12px}.auTb td,.auTb th{padding:5px 3px;text-align:center;border-bottom:1px solid #ffffff1a}.auTb .me td{color:#ffd76a;font-weight:900}
+.nyTop{display:flex;flex-direction:column;gap:10px;margin:4px 0 10px}
+.nyBox{border-radius:16px;padding:12px;background:linear-gradient(160deg,#3a0a10,#1a0608);border:1px solid #ffd86a55}
+.nyH{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}.nyH b{font-size:15px;color:#ffe08a}.nyH small{font-size:11px;color:#f3c9c9}
+.nyBoard{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.nyC{position:relative;aspect-ratio:1;border-radius:8px;background:#fff3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;color:#fff;line-height:1.1}
+.nyC i{font-style:normal;font-size:15px}.nyC.st{background:#ffffff22}.nyC.goal{grid-column:1/-1;aspect-ratio:auto;height:46px;flex-direction:row;gap:8px;font-size:14px;background:linear-gradient(#ffe08a,#e0a020);color:#3a1a00;font-weight:900}
+.nyC.on{box-shadow:0 0 0 2px #ffd86a,0 0 10px #ffd86a}.nyPin{position:absolute;top:-6px;right:-4px;font-size:16px;filter:drop-shadow(0 2px 2px #0008)}
+.nyRow{display:flex;align-items:center;gap:8px;margin-top:10px}.nyDie{width:44px;height:44px;border-radius:10px;background:#fff;color:#b0182a;font-size:34px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.nyDie.hit{animation:popin .3s}.nyInfo{flex:1;font-size:12px;color:#f3d9d9}.nyX2{display:block;color:#ffe08a;font-weight:800}
+.nyRoll{flex:0 0 auto;min-height:44px;padding:0 12px;font-size:14px}.nyBossBtn{margin-top:8px;width:100%}
+.nyOmiRow{display:flex;align-items:center;gap:12px;margin-bottom:8px}.nyOmiRes{width:72px;height:72px;border-radius:12px;background:#fff;color:#7a1a1a;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto;writing-mode:vertical-rl}
+.nyOmiRes.r大吉{background:linear-gradient(#ffe08a,#f0b43a);color:#8a1010;box-shadow:0 0 16px #ffd86a}.nyOmiRes.shake{animation:nyShake .25s infinite}
+@keyframes nyShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.nyOmiTx{font-size:12px;color:#f3d9d9;line-height:1.6}
+.nyFukuBn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:14px;background:linear-gradient(120deg,#b0182a,#e0a020);color:#fff;font:inherit;text-align:left;position:relative}
+.nyFukuBn b{font-size:16px}.nyFukuBn small{font-size:11px;opacity:.9}.nyFukuBn span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2461,7 +2477,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.67.4</div>
+ <div class="tVer" id="tVer">ver.5.68.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3143,7 +3159,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.67.4</div>
+  <div class="aboutVer" id="aboutVer">ver.5.68.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3252,6 +3268,7 @@ const TREE_BASE_URL="https://raw.githubusercontent.com/Kanasama0809/COREMONSTERP
 ["lk01", "lk01cr", "lk02", "lk02cr", "lk03", "lk03cr", "lk04", "lk05", "lk06", "lk07", "lk08", "lk09", "lk10", "lk11", "lk12", "lk13", "lk14", "lk15", "lk16", "lk17", "lk18", "lk19", "lk20", "lk21", "lk22", "lk23", "lk24", "lk25", "lk26", "lk27", "lk28", "lk29", "lk30", "lk31", "lk32", "lk33", "lk34", "lk35", "lk36", "lk37", "lk38", "lk39", "lk40", "lk41", "lk42", "lk43", "lk44", "lk45", "lk46", "lk47", "lk48", "lk49", "lk50"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});
 ["xm01", "xm02", "xm03", "xm04", "xm05", "xm06", "xm07", "xm08", "xm09", "xm10", "xm11", "xm12", "xm13", "xm14", "xm15", "xm16", "xm17", "xm18", "xm19", "xm20", "xm01cr", "xm11cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.xm01_pr=TREE_BASE_URL+"pr-santa.webp";
 ["s3a1", "s3a2", "s3a3", "s3a4", "s3a5", "s3d1", "s3d2", "s3d3", "s3d4", "s3d5", "tm01", "tm02", "tm03", "tm04", "tm05", "tm06", "tm07", "tm08", "tm09", "tm10", "tm11", "tm12", "tm13", "tm14", "tm15", "tm16", "tm17", "tm18", "tm19", "tm20", "tm10cr", "tm20cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 天魔（12/1）
+["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
 CARD_IMAGES.s3a5_pr=TREE_BASE_URL+"pr-michael.webp";CARD_IMAGES.s3d5_pr=TREE_BASE_URL+"pr-satan.webp";   // 天魔のプレミアム
 CARD_IMAGES.xm11_pr=TREE_BASE_URL+"pr-mackrose.webp";   // クリスマスパック（11/25）・プレミアム
 const TREE_IMAGES={base:TREE_BASE_URL+"tree_base.webp",N:TREE_BASE_URL+"tree_n.webp",R:TREE_BASE_URL+"tree_r.webp",SR:TREE_BASE_URL+"tree_sr.webp",UR:TREE_BASE_URL+"tree_ur.webp",CR:TREE_BASE_URL+"tree_cr.webp"};
@@ -3367,6 +3384,30 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "tm20cr", "name": "傲慢のルシファー", "sortName": "ごうまんのるしふぁー", "cost": 8, "atk": 6000, "def": 5000, "text": "二回攻撃。このモンスターが場にいる間、自分のモンスターや呪文の効果で自分のHPが減るたび、相手プレイヤーにも同じだけダメージ", "rarity": "CR", "tribe": ["悪魔"], "pack": 102, "promo": 1, "event": 1, "tm": 1, "baseId": "tm20", "lore": "「堕ちたのではない。――天のほうが、わたしに追いつけなかっただけだ」", "double": 1, "payBack": 1},
 {"type": "item", "id": "tm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 102, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
 {"type": "item", "id": "tm_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 102, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
+{"type": "monster", "id": "ny01", "name": "メェ〜ジン", "sortName": "めぇーじん", "cost": 7, "atk": 4000, "def": 5500, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターンの初めに、自分のHPを+1000する", "rarity": "UR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny02", "name": "獅子舞 シシマイオー", "sortName": "ししまいししまいおー", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1000", "rarity": "UR", "charge": 1, "onActs": [{"a": "buffAll", "atk": 1000, "others": 1}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny03", "name": "除夜の王 ボンノーン", "sortName": "じょやのおうぼんのーん", "cost": 8, "atk": 5500, "def": 6000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる。自分のHPを+1000する", "rarity": "UR", "onActs": [{"a": "discardEnemy", "n": 2}, {"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny04", "name": "七福丸", "sortName": "しちふくまる", "cost": 6, "atk": 4000, "def": 4000, "text": "登場時、【博打】表：自分の山札を3枚ドローする／裏：1枚ドローする", "rarity": "SR", "onActs": [{"a": "gamble", "h": [{"a": "draw", "n": 3}], "t": [{"a": "draw", "n": 1}]}], "gamble": 1, "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny05", "name": "羊飼いの少女 メリー", "sortName": "ひつじかいのしょうじょめりー", "cost": 4, "atk": 2000, "def": 3500, "text": "登場時、自分の山札から「メェ〜ジン」を1枚手札に加える。【リンク「メェ〜ジン」】：自分のほかのモンスター全てのDEF+1000", "rarity": "SR", "onActs": [{"a": "search", "name": "メェ〜ジン"}], "link": ["メェ〜ジン"], "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "spell", "id": "ny06", "name": "ご来光", "sortName": "ごらいこう", "cost": 5, "atk": 0, "def": 0, "text": "自分のHPを+1500する。その後、自分の山札を2枚ドローする。さらに、次の自分のターンの開始まで、自分のモンスター全てのATKとDEFを+1000する", "rarity": "SR", "eff": "acts", "acts": [{"a": "heal", "x": 1500}, {"a": "draw", "n": 2}, {"a": "buffAll", "atk": 1000, "def": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny07", "name": "かぞえひつじ", "sortName": "かぞえひつじ", "cost": 4, "atk": 1500, "def": 3500, "text": "守護。登場時、相手のモンスター1体を【凍結】する", "rarity": "R", "guard": 1, "onActs": [{"a": "freeze", "t": "one"}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny08", "name": "ダルマッチョ", "sortName": "だるまっちょ", "cost": 4, "atk": 2500, "def": 3000, "text": "守護。破壊された時、自分のHPを+1000する", "rarity": "R", "guard": 1, "deathActs": [{"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny09", "name": "ひょっとこ丸", "sortName": "ひょっとこまる", "cost": 3, "atk": 2000, "def": 2000, "text": "登場時、相手の手札を1枚ランダムに捨てさせる", "rarity": "R", "onActs": [{"a": "discardEnemy", "n": 1}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "spell", "id": "ny10", "name": "墨ぬりの刑", "sortName": "すみぬりのけい", "cost": 3, "atk": 0, "def": 0, "text": "【博打】表：相手のモンスター1体を破壊する／裏：相手プレイヤーに500ダメージ", "rarity": "R", "eff": "acts", "acts": [{"a": "gamble", "h": [{"a": "kill"}], "t": [{"a": "dmg", "x": 500}]}], "gamble": 1, "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "spell", "id": "ny11", "name": "もこもこウール", "sortName": "もこもこうーる", "cost": 2, "atk": 0, "def": 0, "text": "自分のモンスター1体のDEFをずっと+1000する", "rarity": "R", "eff": "acts", "acts": [{"a": "buffOne", "def": 1000, "perm": 1}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "spell", "id": "ny12", "name": "福笑い", "sortName": "ふくわらい", "cost": 2, "atk": 0, "def": 0, "text": "【博打】表：相手プレイヤーに2000ダメージ／裏：自分のHPを+1000する", "rarity": "R", "eff": "acts", "acts": [{"a": "gamble", "h": [{"a": "dmg", "x": 2000}], "t": [{"a": "heal", "x": 1000}]}], "gamble": 1, "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny13", "name": "メェメェ", "sortName": "めぇめぇ", "cost": 1, "atk": 1000, "def": 1000, "text": "【リンク「メェ〜ジン」】：ATK+1000・DEF+1000", "rarity": "N", "link": ["メェ〜ジン"], "pas": [{"if": "link", "atk": 1000, "def": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny14", "name": "ひつじぐも", "sortName": "ひつじぐも", "cost": 2, "atk": 1000, "def": 1000, "text": "登場時、相手のモンスター1体を【凍結】する", "rarity": "N", "onActs": [{"a": "freeze", "t": "one"}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny15", "name": "カドマツ丸", "sortName": "かどまつまる", "cost": 2, "atk": 1500, "def": 1500, "text": "登場時、自分のHPを+500する", "rarity": "N", "onActs": [{"a": "heal", "x": 500}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny16", "name": "かがみもっちー", "sortName": "かがみもっちー", "cost": 3, "atk": 1000, "def": 3500, "text": "守護", "rarity": "N", "guard": 1, "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "spell", "id": "ny17", "name": "おみくじ", "sortName": "おみくじ", "cost": 1, "atk": 0, "def": 0, "text": "自分の山札を1枚ドローする。【博打】表：さらに自分のHPを+500する", "rarity": "N", "eff": "acts", "acts": [{"a": "draw", "n": 1}, {"a": "gamble", "h": [{"a": "heal", "x": 500}], "t": []}], "gamble": 1, "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "spell", "id": "ny18", "name": "ポチ袋", "sortName": "ぽちぶくろ", "cost": 1, "atk": 0, "def": 0, "text": "自分の山札を1枚ドローする。自分のHPを+300する", "rarity": "N", "eff": "acts", "acts": [{"a": "draw", "n": 1}, {"a": "heal", "x": 300}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"type": "monster", "id": "ny01cr", "name": "メェ〜ジン", "sortName": "めぇーじん", "cost": 7, "atk": 4000, "def": 5500, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターンの初めに、自分のHPを+1000する", "rarity": "CR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny01", "lore": "「よい夢を見た者には、よい一年が来る。……さあ、目を閉じてごらん」"},
+{"type": "monster", "id": "ny02cr", "name": "獅子舞 シシマイオー", "sortName": "ししまいししまいおー", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1000", "rarity": "CR", "charge": 1, "onActs": [{"a": "buffAll", "atk": 1000, "others": 1}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny02", "lore": "「ガブッとかまれりゃ、厄も逃げる！ 今年いちばんの福、持っていきな！」"},
+{"type": "monster", "id": "ny03cr", "name": "除夜の王 ボンノーン", "sortName": "じょやのおうぼんのーん", "cost": 8, "atk": 5500, "def": 6000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる。自分のHPを+1000する", "rarity": "CR", "onActs": [{"a": "discardEnemy", "n": 2}, {"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny03", "lore": "「百八つの煩悩、ひとつ残らず鳴らしてやろう。――おまえの分も、な」"},
+{"type": "item", "id": "ny_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 104, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
+{"type": "item", "id": "ny_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 104, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
+{"id": "hn01_pr", "type": "monster", "cost": 7, "name": "桜の勇者 ハヤテ", "rarity": "CR", "atk": 4500, "def": 4000, "text": "突撃。【連撃2】ATK+1000／【連撃3】ATK+2000にする／【連撃4】さらに二回攻撃を得る", "charge": 1, "pas": [{"if": "ren2", "atk": 1000}, {"if": "ren3", "atk": 1000}, {"if": "ren4", "renDbl": 1}], "pack": 0, "b5": 1, "sortName": "さくらのゆうしゃはやて", "promo": 1, "baseId": "hn01", "premium": 1, "lore": "「この刀は、だれかを斬るためじゃない。――桜を、明日も咲かせるためだ」"},
 {"type": "item", "id": "xm_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 101, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
 {"type": "item", "id": "xm_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 101, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
 {"id": "lk02", "type": "monster", "cost": 5, "name": "ディーラー ルーレ", "rarity": "UR", "atk": 3000, "def": 4000, "text": "登場時、次の自分の【博打】は必ず表になる。自分の【博打】で表が出るたび、自分の山札を1枚ドローする", "onActs": [{"a": "sureNext"}], "onHeads": {"draw": 1}, "gamble": 1, "pack": 100, "b4": 1, "sortName": "でぃーらーるーれ"},
@@ -3871,6 +3912,8 @@ const BOSS_CARDS=[
  // ===== サンタイベント（11/26〜）：覚醒ボス。絵はCRと同じ =====
  {"type": "monster", "id": "tm_mi_a", "name": "覚醒 大天使長 ミカエル", "sortName": "かくせいだいてんしちょうみかえる", "cost": 8, "atk": 5500, "def": 7000, "text": "守護。登場時、次の自分のターンの開始まで、自分のモンスター全てのDEFを+3000する。その後、自分のHPを+4000する", "rarity": "UR", "guard": 1, "onActs": [{"a": "buffAll", "def": 3000}, {"a": "heal", "x": 4000}], "imgOf": "s3a5", "tribe": ["天使"]},
  {"type": "monster", "id": "tm_sa_a", "name": "覚醒 憤怒の魔王 サタン", "sortName": "かくせいふんぬのまおうさたん", "cost": 8, "atk": 7000, "def": 5500, "text": "登場時、相手のDEF3500以下のモンスターを全て破壊する。その後、相手の手札を1枚ランダムに捨てさせる", "rarity": "UR", "onActs": [{"a": "killAll", "maxDef": 3500}, {"a": "discardEnemy", "n": 1}], "imgOf": "s3d5", "tribe": ["悪魔"]},
+ {"type": "monster", "id": "ny_me_a", "name": "覚醒 メェ〜ジン", "sortName": "かくせいめぇーじん", "cost": 8, "atk": 5000, "def": 7000, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターンの初めに、自分のHPを+2000する", "rarity": "UR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 2000}], "imgOf": "ny01cr"},
+ {"type": "monster", "id": "ny_sm_a", "name": "覚醒 獅子舞 シシマイオー", "sortName": "かくせいししまいししまいおー", "cost": 8, "atk": 6000, "def": 5000, "text": "突撃。二回攻撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1500", "rarity": "UR", "charge": 1, "double": 1, "onActs": [{"a": "buffAll", "atk": 1500, "others": 1}], "imgOf": "ny02cr"},
  {"type": "monster", "id": "xm_santa_a", "name": "覚醒 サンタ・クロース", "sortName": "かくせいさんたくろーす", "cost": 8, "atk": 5500, "def": 5500, "text": "突撃。登場時、相手のモンスター全てを【凍結】する", "charge": 1, "onActs": [{"a": "freeze", "t": "all"}], "rarity": "UR", "imgOf": "xm01cr"},
  {"type": "monster", "id": "xm_mac_a", "name": "覚醒 サンタ・マックロース", "sortName": "かくせいさんたまっくろーす", "cost": 8, "atk": 5500, "def": 5000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる", "onActs": [{"a": "discardEnemy", "n": 2}], "rarity": "UR", "imgOf": "xm11cr"},
  /* 11/11 協力バトルの特別ボス「禁断の召喚士 ゾロ目」だけが使うカード */
@@ -4443,6 +4486,8 @@ const PACKS=[
  {id:98,name:"発明録パック",sub:"若き王子マキナと機巧島の発明",open:!EVENTS_LOCKED,cost:"ticket",ticket:"gear",noStep:true},
  {id:101,name:"クリスマスパック",sub:"サンタ・クロースと闇の組織",open:!EVENTS_LOCKED,cost:"ticket",ticket:"bell",noStep:true},
  {id:102,name:"天魔パック",sub:"天使と悪魔",open:!EVENTS_LOCKED,cost:"ticket",ticket:"tenma",noStep:true},
+ {id:104,name:"新春開運パック",sub:"干支と縁起物",open:!EVENTS_LOCKED,cost:"ticket",ticket:"otoshi",noStep:true},
+ {id:105,name:"福袋",sub:"常設パックの福袋",open:true,noStep:true,fuku:1},   // 福袋（12/31〜1/10）：常設パックのカードから
  {id:94,name:"伝説の龍パック",sub:"龍騎士と龍の秘宝",open:!EVENTS_LOCKED,cost:"ticket",ticket:"dragon",noStep:true,table:[["N",52],["R",30],["SR",11],["UR",3.5],["CR",3.5]]},
  {id:92,name:"ボルテアパック-02a",sub:"雷の勇者ライカと雷鳴の獣たち",open:true},
  {id:93,name:"フロスティアパック-02b",sub:"雪の勇者セツと白銀の仲間たち",open:true},
@@ -4506,7 +4551,12 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
   limit:1, pulls:[{label:"10回引く",count:10,cost:100,guarantee:["SR"]}]},
  {id:"promo",pack:90,title:"時の王パック",sub:"時の王の従者たち",whenEvent:true,whenEventId:"chronoga",pity:{n:50,r:"CR"},theme:["#8a2d6e","#2a0c2a"],accent:"#ff9ad8"},
  {id:"dragon",pack:94,bg:"bg_volt.webp",title:"伝説の龍パック",sub:"龍騎士と龍の秘宝",whenEvent:true,whenEventId:"dragon",pity:{n:50,r:"CR",unowned:true},theme:["#3a2a6a","#0a1030"],accent:"#bfe9ff"},
+ {id:"newyear",pack:104,bg:"bgnewyear.webp",title:"新春開運パック",sub:"干支と縁起物",whenEvent:true,whenEventId:"newyear",pity:{n:50,r:"CR",unowned:true},theme:["#b0182a","#2a0608"],accent:"#ffd86a"},
  {id:"tenma",pack:102,bg:"bgtenma.webp",title:"天魔パック",sub:"天使と悪魔",whenEvent:true,whenEventId:"tenma",pity:{n:50,r:"CR",unowned:true},theme:["#3a2a5a","#0a0614"],accent:"#ffe9a8"},
+ // 福袋 松竹梅（12/31〜1/10）。常設パックのカードから出る。梅は1日1回、竹・松は1回だけ
+ {id:"fuku_ume",pack:105,bg:"bgnewyear.webp",title:"福袋 梅",sub:"5枚・UR以上1枚確定（1日1回）",period:"1/10まで",start:"2026-12-31",end:"2027-01-10",dailyLimit:1,theme:["#c2335a","#2a0a16"],accent:"#ffc0d8",pulls:[{label:"5枚引く",count:5,cost:500,guarantee:["UR"]}]},
+ {id:"fuku_take",pack:105,bg:"bgnewyear.webp",title:"福袋 竹",sub:"10枚・UR以上1枚確定（1回だけ）",period:"1/10まで",start:"2026-12-31",end:"2027-01-10",limit:1,theme:["#2a8a4a","#0a2010"],accent:"#bff0c8",pulls:[{label:"10枚引く",count:10,cost:1500,guarantee:["UR"]}]},
+ {id:"fuku_matsu",pack:105,bg:"bgnewyear.webp",title:"福袋 松",sub:"10枚・CR1枚確定（1回だけ）",period:"1/10まで",start:"2026-12-31",end:"2027-01-10",limit:1,theme:["#b08a1a","#201806"],accent:"#ffe08a",pulls:[{label:"10枚引く",count:10,cost:3000,guarantee:["CR"]}]},
  {id:"xmas",pack:101,bg:"bgxmas.webp",title:"クリスマスパック",sub:"サンタ・クロースと闇の組織",whenEvent:true,whenEventId:"xmas",pity:{n:50,r:"CR",unowned:true},theme:["#7a1a2a","#140a10"],accent:"#ffe27a"},
  {id:"makina",pack:98,art:"bnmakina.webp",title:"発明録パック",sub:"若き王子マキナと機巧島の発明",whenEvent:true,whenEventId:"makina",pity:{n:50,r:"CR",unowned:true},theme:["#8a5a1e","#1e140a"],accent:"#ffc15a"},
  {id:"shokuju",pack:95,title:"蝕樹パック",sub:"蝕樹のコモクと闇の森",whenEvent:true,whenEventId:"shokuju",pity:{n:50,r:"CR"},theme:["#4a1a6a","#100818"],accent:"#c29bff"},
@@ -4517,10 +4567,11 @@ function visibleGachas(){return GACHAS.filter(g=>{const p=PACKS.find(x=>x.id==g.
 // ガチャごとの使用回数 {ガチャID:回数}
 function gachaUseMap(){try{const v=JSON.parse(store.get("cmGachaUse")||"{}");return (v&&typeof v=="object")?v:{}}catch(e){return{}}}
 function gachaUsed(id){return gachaUseMap()[id]||0}
-function addGachaUse(id){const m=gachaUseMap();m[id]=(m[id]||0)+1;store.set("cmGachaUse",JSON.stringify(m))}
-function gachaLeft(G){return G.limit?Math.max(0,G.limit-gachaUsed(G.id)):Infinity}
+function addGachaUse(id){const m=gachaUseMap();m[id]=(m[id]||0)+1;const dk=id+"@"+todayStr();m[dk]=(m[dk]||0)+1;store.set("cmGachaUse",JSON.stringify(m))}
+function gachaLeft(G){if(G.dailyLimit)return Math.max(0,G.dailyLimit-(gachaUseMap()[G.id+"@"+todayStr()]||0));return G.limit?Math.max(0,G.limit-gachaUsed(G.id)):Infinity}
 function gachaInPeriod(G,day){day=day||todayStr();return (!G.start||day>=G.start)&&(!G.end||day<=G.end)}
 function gachaPeriodText(G){if(G.period)return G.period;
+ if(G.whenEventId){const e=eventsActive().find(x=>x.id==G.whenEventId);if(e&&e.end){const a=e.end.split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}}
  if(G.whenEvent){const ends=eventsActive().map(e=>e.end).filter(Boolean).sort();   // イベント連動：開催中イベントの一番遅い終了日
   if(!ends.length)return "イベント開催中";const a=ends[ends.length-1].split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}
  if(G.end){const a=G.end.split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}
@@ -5011,6 +5062,40 @@ function renderMenuLock(){try{titleCheck(!isIntroDone())}catch(e){}renderWheel()
      start:"2026-10-01", end:"2026-10-31" … 期間外は一覧に出ない・挑戦できない
      period を書くとその文字を出す。省略すると「〜10/31まで」か「常設」を自動で出す */
 const EVENTS=[
+ // ===== お正月（12/31〜1/10）=====
+ {id:"newyear",kind:"boss",open:true,icon:"🎍",tag:"お正月",ticket:"otoshi",gachaPack:104,art:"bgnewyear.webp",
+  name:"謹賀新年 福来たる",title:"謹賀新年 福来たる",sub:"ボスバトル・すごろく・おみくじ",
+  theme:["#b0182a","#2a0608"],accent:"#ffd86a",start:"2026-12-31",end:"2027-01-10",
+  desc:"新しい年がやってきた！ 干支のひつじの神さまメェ〜ジンと、縁起物の王シシマイオーが、福をかけて勝負をいどんでくる。勝つとお年玉袋とすごろくのサイコロがもらえる。お年玉袋で新春開運パックが引ける。",
+  missions:[
+   {id:"win1", label:"イベントのボスに1回勝利する",type:"win",goal:1,tk:3},
+   {id:"win5", label:"イベントのボスに5回勝利する",type:"win",goal:5,tk:5},
+   {id:"win10",label:"イベントのボスに10回勝利する",type:"win",goal:10,tk:10},
+   {id:"meA",  label:"覚醒 メェ〜ジンに勝利する",type:"flag",key:"meA",goal:1,tk:5},
+   {id:"smA",  label:"覚醒 獅子舞 シシマイオーに勝利する",type:"flag",key:"smA",goal:1,tk:5},
+   {id:"sugo1",label:"すごろくで1回ゴールする",type:"cnt",key:"goal",goal:1,tk:5},
+   {id:"omi3", label:"おみくじを3回引く",type:"cnt",key:"omi",goal:3,tk:3},
+   {id:"pull10",label:"新春開運パックを10回引く",type:"cnt",key:"pull",goal:10,reward:300},
+   {id:"fast5",label:"自分の5ターン目までにイベントのボスに勝利する",type:"fastWin",turns:5,goal:1,reward:300},
+   {id:"streak5",label:"イベントのボスに5連勝する",type:"streak",goal:5,reward:300}],
+  boss:{card:"ny01",line:"「よく来たのう。福がほしければ、まずは眠気に勝ってみせよ」",name:"メェ〜ジン",ico:"🐑",tagline:"ひつじの神さま",smart:1,
+   story:"新しい年の朝。\n干支のひつじの神さまメェ〜ジンと、縁起物の王シシマイオーが、町にやってきた。\n「今年の福は、強い者に配ろうぞ」――どちらに挑んでも、勝てばお年玉袋がもらえる。",
+   aggro:1.1,deck:["ny01", "ny01", "ny05", "ny05", "ny07", "ny07", "ny13", "ny13", "ny14", "ny14", "ny11", "ny11", "ny16", "ny16", "ny06", "ny06", "tm15", "tm15", "xm09", "xm09", "xm03", "xm03", "tm05", "tm05", "tm08", "tm08", "xm05", "xm05", "hn27", "hn27"]},
+  stages:[
+   {id:"me",label:"干支",name:"メェ〜ジン",card:"ny01",ticket:1,hp:10000,theme:["#c9a24a","#201806"],accent:"#fff3c0",
+    sub:"ねむらせて守る、ひつじデッキ",line:"「よく来たのう。福がほしければ、まずは眠気に勝ってみせよ」",deck:["ny01", "ny01", "ny05", "ny05", "ny07", "ny07", "ny13", "ny13", "ny14", "ny14", "ny11", "ny11", "ny16", "ny16", "ny06", "ny06", "tm15", "tm15", "xm09", "xm09", "xm03", "xm03", "tm05", "tm05", "tm08", "tm08", "xm05", "xm05", "hn27", "hn27"]},
+   {id:"meA",label:"覚醒",name:"覚醒 メェ〜ジン",card:"ny_me_a",ticket:2,hp:18000,theme:["#e0c060","#2a2008"],accent:"#fffbe0",needWin:"me",
+    sub:"本気のメェ〜ジン・とても手ごわい",line:"「さあ、目を閉じよ。……目覚めるころには、勝負はついておる」",deck:["ny_me_a", "ny_me_a", "ny05", "ny05", "ny07", "ny07", "ny01cr", "xm03", "ny14", "ny14", "ny11", "ny11", "ny16", "ny16", "ny06", "ny06", "tm15", "tm15", "xm09", "xm09", "xm03", "xm03", "tm05", "tm05", "tm08", "tm08", "xm05", "xm05", "hn27", "hn27"]},
+   {id:"sm",label:"縁起物",name:"獅子舞 シシマイオー",card:"ny02",ticket:1,hp:10000,theme:["#b0182a","#200608"],accent:"#ffb3bd",
+    sub:"にぎやかに攻める、縁起物デッキ",line:"「ガブッといくぞ！ かまれたやつから、福が来る！」",deck:["ny02", "ny02", "ny08", "ny08", "ny09", "ny09", "ny15", "ny15", "ny04", "ny04", "ny10", "ny10", "ny12", "ny12", "ny16", "ny16", "xm08", "xm08", "xm04", "xm04", "hn25", "hn25", "hn17", "hn17", "xm06", "xm06", "hn21", "hn21", "ny18", "ny18"]},
+   {id:"smA",label:"覚醒",name:"覚醒 獅子舞 シシマイオー",card:"ny_sm_a",ticket:2,hp:12000,theme:["#d02a2a","#2a0606"],accent:"#ffd86a",needWin:"sm",
+    sub:"本気のシシマイオー・とても手ごわい",line:"「お祭りはここからだ！ 太鼓を鳴らせぇ！」",deck:["ny_sm_a", "ny_sm_a", "ny08", "ny08", "ny09", "ny09", "ny15", "ny15", "ny04", "ny04", "ny10", "ny10", "ny12", "ny12", "ny16", "ny16", "xm08", "xm08", "xm04", "xm04", "hn25", "hn25", "hn17", "hn17", "xm06", "xm06", "hn21", "hn21", "ny18", "ny18"]}],
+  reward:{ticket:1,dailyCap:20}},
+ {id:"bonnoon",kind:"bonnoon",open:true,icon:"🔔",tag:"大晦日",
+  name:"除夜の王 ボンノーン",title:"除夜の王 ボンノーン",sub:"12/31だけの特別ボス",
+  theme:["#3a1a5a","#0a0614"],accent:"#d8b0ff",start:"2026-12-31",end:"2026-12-31",period:"12/31だけ",
+  desc:"大晦日の夜にだけ現れる、除夜の鐘の王。百八つの煩悩をまとって、手札をうばってくる。はじめて勝つと💎1080。",
+  boss:{name:"除夜の王 ボンノーン",card:"ny03cr",line:"「百八つの煩悩、ひとつ残らず鳴らしてやろう」",tagline:"百八つの煩悩",aggro:1.2,deck:["ny03", "ny03", "ny03cr", "ny04", "ny04", "ny06", "ny06", "ny08", "ny08", "ny09", "ny09", "ny10", "ny10", "ny12", "ny12", "ny16", "ny16", "ny07", "ny07", "ny02", "ny02", "hn25", "hn25", "hn09", "hn09", "hn22", "hn22", "hn17", "hn17", "ny01"]}},
  // ===== クリスマス（11/26〜12/25）=====
  {id:"xmlogin",kind:"advent",open:true,icon:"🎄",tag:"ログボ",   // サムネはサンタ・クロース（xm01）の絵
   name:"クリスマスログボ",title:"クリスマスログボ",sub:"30日間、1日1マス。最後の日はサンタのCRアイコン＋💎1000",
@@ -5203,7 +5288,7 @@ function eventsActive(){return EVENTS.filter(e=>e.open&&eventInPeriod(e)&&e.kind
 function eventPeriodText(e){if(!e.open)return"準備中";if(e.period)return e.period;
  if(e.end){const a=e.end.split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}
  return "開催中"}
-function openEvents(){hideAll();$("events").classList.remove("hide");$("app").scrollTop=0;renderEvents();guideOnce("events")}
+function openEvents(){try{nyOtoshiDaily()}catch(e){}hideAll();$("events").classList.remove("hide");$("app").scrollTop=0;renderEvents();guideOnce("events")}
 function tryEvents(){
  if(EVENTS_LOCKED){sfx("sel");log2Toast("イベントは近日公開です");return}
  if(!isIntroDone()){sfx("sel");log2Toast("序章をクリアすると解放されます");return}
@@ -5239,10 +5324,11 @@ const TICKETS={
  tree:{name:"樹の券",icon:"🌿",key:"cmTicketTr",day:"cmTicketDayTr"},
  gear:{name:"発明の歯車",icon:"⚙️",key:"cmTicketGe",day:"cmTicketDayGe"},
  bell:{name:"ベルの券",icon:"🔔",key:"cmTicketBe",day:"cmTicketDayBe"},
- tenma:{name:"聖魔の券",icon:"🪽",key:"cmTicketTm",day:"cmTicketDayTm"}};
+ tenma:{name:"聖魔の券",icon:"🪽",key:"cmTicketTm",day:"cmTicketDayTm"},
+ otoshi:{name:"お年玉袋",icon:"🧧",key:"cmTicketNy",day:"cmTicketDayNy"}};
 function tkOf(k){return TICKETS[k]||TICKETS.promo}
 // イベントが終わったあとに残った券は、🔹かけらに交換する（1枚＝🔹30）
-const TK_END={promo:"2026-10-31",hw:"2026-10-31",dragon:"2026-11-30",tree:"2026-11-30",gear:"2026-12-31",bell:"2026-12-31",tenma:"2027-01-07"},TK_SHARD=30;
+const TK_END={promo:"2026-10-31",hw:"2026-10-31",dragon:"2026-11-30",tree:"2026-11-30",gear:"2026-12-31",bell:"2026-12-31",tenma:"2027-01-07",otoshi:"2027-01-17"},TK_SHARD=30;
 function tkExpire(){const t=todayStr(),got=[];let sum=0;
  for(const k in TK_END){if(t<=TK_END[k])continue;const n=tickets(k);if(n<=0)continue;setTickets(0,k);sum+=n*TK_SHARD;got.push(tkOf(k).icon+tkOf(k).name+n+"枚")}
  if(sum>0){addShard(sum,"イベントの券の交換");setTimeout(()=>log2Toast("期間が終わった "+got.join("・")+" を 🔹"+sum+" に交換しました"),1500)}return sum}
@@ -5349,6 +5435,7 @@ function renderEventDetail(){
  if(e.kind=="raid")return renderRaidDetail(e);
  if(e.kind=="coop")return renderCoopDetail(e);
  if(e.kind=="zsolo")return renderZsoloDetail(e);
+ if(e.kind=="bonnoon")return renderBonDetail(e);
  const tk=eventTicket(e),got=ticketToday(tk),cap=(e.reward&&e.reward.dailyCap)||0;
  const capOver=cap&&got>=cap;
  const misN=evMisVis(e).length,misReady=evMisVis(e).filter(m=>!evMisGot(e,m)&&evMisProg(e,m)>=m.goal).length;
@@ -5370,7 +5457,7 @@ function renderEventDetail(){
   +'<div><div class="sK">今日もらった券</div><div class="sV">'+got+' / '+cap+'</div></div>'
   +'</div>'
   +(capOver?'<div class="evNote">今日の券はもらいきりました。挑戦はできますが、券は増えません。</div>':"")
-  +stageHtml+(e.dark?xmDarkHtml(e):"")
+  +stageHtml+(e.id=="newyear"?nyTopHtml():"")+(e.dark?xmDarkHtml(e):"")
   +'<div class="evSubBtns">'
   +(e.gachaPack||!e.ticket?'<button type="button" class="evSubBtn" onclick="openPromoGacha('+(e.gachaPack||90)+')"><span class="esIco">'+tkOf(tk).icon+'</span><span>'+((packById(e.gachaPack||90)||{}).name||"時の王パック")+'</span></button>'
     :'<button type="button" class="evSubBtn" disabled style="opacity:.6"><span class="esIco">'+tkOf(tk).icon+'</span><span>クリスマスパック<small>近日公開・券はためておけます</small></span></button>')
@@ -5379,7 +5466,7 @@ function renderEventDetail(){
 }
 // イベントの画面から、プロモ弾のガチャへ直接行く
 function openPromoGacha(pack){pack=pack||90;setGachaPack(pack);
- const G=GACHAS.find(x=>x.pack==pack);if(G)gachaPickId=G.id;   // そのイベントのガチャを選んだ状態で開く
+ const G=visibleGachas().find(x=>x.pack==pack)||GACHAS.find(x=>x.pack==pack);if(G)gachaPickId=G.id;   // そのイベントのガチャを選んだ状態で開く
  openGacha();
  setTimeout(()=>{const el=G&&document.getElementById("gb_"+G.id);if(!el)return;
   // 上に固定された見出しの下に、ちょうどブロックの頭が来るようにする（見出しに隠れて次のガチャが目立つのを防ぐ）
@@ -5534,7 +5621,7 @@ function mkOnResult(won){if(!S)return;const id=(S.opp&&S.opp.id)||"",o=ttStats()
  if(won&&S.mkCh2){o.mkCh2W=1;ch=true}
  if(won&&id=="ev_makina_normal"){o.mkN=1;ch=true;mkMis("winN")}
  if(won&&id=="ev_xmas_normal"){o.xmN=1;ch=true}
- if(won){const tmk={ev_tenma_mi:"tmMi",ev_tenma_miA:"tmMiA",ev_tenma_sa:"tmSa",ev_tenma_saA:"tmSaA"}[id];if(tmk){o[tmk]=1;ch=true}}
+ if(won){const tmk={ev_tenma_mi:"tmMi",ev_tenma_miA:"tmMiA",ev_tenma_sa:"tmSa",ev_tenma_saA:"tmSaA",ev_newyear_me:"nyMe",ev_newyear_meA:"nyMeA",ev_newyear_sm:"nySm",ev_newyear_smA:"nySmA"}[id];if(tmk){o[tmk]=1;ch=true}}
  if(won&&id=="ev_makina_awake"){mkMis("winA");if(!S.pHurt){o.mkNoDmg=1;ch=true;mkMis("noDmgA")}}
  if(ch){store.set("cmStats",JSON.stringify(o));try{titleCheck()}catch(e){}}
  if(won&&/^ev_makina_/.test(id)){const q=id.endsWith("awake")?"「……トルカにも、見せてやりたかったのう」":"「やるのう！ 若い頃のわしも、そんな顔で笑っておったわ」";
@@ -5575,6 +5662,7 @@ function onEventWin(){
  {const ms=evMisOf(e.id);ms.stWin=ms.stWin||{};if(!ms.stWin[eventStageId]){ms.stWin[eventStageId]=1;evMisSave(e.id,ms)}}   // 覚醒のロック解除用
  if(e.dark&&eventStageId=="awake"){xmMisSet("aw",1);store.set("cmXmEver","1");const o=xmDarkSt();if(!o.open){o.open=1;xmDarkSave(o);setTimeout(()=>log2Toast("🌑 闇の組織が姿を見せた……！（イベントの画面）"),1200)}}
  if(e.id=="tenma"){const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f[eventStageId]=1;evMisSave("tenma",ms)}
+ if(e.id=="newyear"){const ms=evMisOf("newyear");ms.f=ms.f||{};ms.f[eventStageId]=1;evMisSave("newyear",ms);try{nyOnWin()}catch(x){}}
  evMisOnWin(e);
  const st=eventStage(e,eventStageId);
  const want=st.ticket||(e.reward&&e.reward.ticket)||0;if(!want)return;
@@ -6178,7 +6266,8 @@ const PREMIUM=[{id:"pm_komoku",card:"komoku_pr",price:3000,name:"木の勇者 �
  {id:"pm_santa",card:"xm01_pr",price:3000,name:"サンタ・クロース",title:"t_xmpr_santa"},        // クリスマス：プロモCR×2＋アイコン＋起動画面
  {id:"pm_mackrose",card:"xm11_pr",price:3000,name:"サンタ・マックロース",title:"t_xmpr_mac"},
  {id:"pm_michael",card:"s3a5_pr",price:3000,name:"大天使長 ミカエル",title:"t_tmpr_mi",need:()=>!!(T().tmMiA&&T().tmSaA)},   // 天魔：プロモCR×2＋アイコン＋起動画面。覚醒ミカエルと覚醒サタンの両方に勝つと並ぶ
- {id:"pm_satan",card:"s3d5_pr",price:3000,name:"憤怒の魔王 サタン",title:"t_tmpr_sa",need:()=>!!(T().tmMiA&&T().tmSaA)}];
+ {id:"pm_satan",card:"s3d5_pr",price:3000,name:"憤怒の魔王 サタン",title:"t_tmpr_sa",need:()=>!!(T().tmMiA&&T().tmSaA)},
+ {id:"pm_hayate",card:"hn01_pr",price:3000,name:"桜の勇者 ハヤテ",title:"t_hnpr_hayate",need:()=>storyChDone(15)}];   // ストーリー第15章をクリアすると並ぶ
 function premiumGot(){try{return JSON.parse(store.get("cmPremium")||"[]")||[]}catch(e){return[]}}
 function premiumList(){return PREMIUM.filter(x=>!x.need||x.need())}
 function buyPremium(pid){const x=PREMIUM.find(q=>q.id==pid);if(!x||premiumGot().includes(pid))return;if(crystal<x.price){sfx("no");log2Toast("💎が足りません（"+x.price.toLocaleString()+"必要）");return}
@@ -6196,7 +6285,10 @@ const KISE_SETS=[
  {id:"set_xm01cr",name:"サンタ・クロース セット",c:"#ff5a6e",mat:{id:"m_xm01cr",name:"聖夜の町",bg:"mat-xm01cr.webp"},slv:{id:"s_xm01cr",name:"赤いプレゼント",img:"slv-xm01cr.webp"},icon:"xm01cr",cr:1500,sd:3000,pos:"center 6%"},
  {id:"set_xm11cr",name:"サンタ・マックロース セット",c:"#9a5cff",mat:{id:"m_xm11cr",name:"闇の組織の城",bg:"mat-xm11cr.webp"},slv:{id:"s_xm11cr",name:"鎖のプレゼント",img:"slv-xm11cr.webp"},icon:"xm11cr",cr:1500,sd:3000,pos:"center 8%"},
  {id:"set_xm01pr",name:"プレミアム サンタ・クロース セット",c:"#ff3a3a",mat:{id:"m_xm01pr",name:"真紅の聖夜",bg:"mat-xm01pr.webp"},slv:{id:"s_xm01pr",name:"サンタの袋",img:"slv-xm01pr.webp"},icon:"xm01_pr",cr:1500,sd:3000},
- {id:"set_xm11pr",name:"プレミアム サンタ・マックロース セット",c:"#d04aff",mat:{id:"m_xm11pr",name:"紫電の夜",bg:"mat-xm11pr.webp"},slv:{id:"s_xm11pr",name:"稲妻のプレゼント",img:"slv-xm11pr.webp"},icon:"xm11_pr",cr:1500,sd:3000}];
+ {id:"set_xm11pr",name:"プレミアム サンタ・マックロース セット",c:"#d04aff",mat:{id:"m_xm11pr",name:"紫電の夜",bg:"mat-xm11pr.webp"},slv:{id:"s_xm11pr",name:"稲妻のプレゼント",img:"slv-xm11pr.webp"},icon:"xm11_pr",cr:1500,sd:3000},
+ // ヒノモト（12/31）：ハヤテ・オボロのCR版
+ {id:"set_hayate",name:"桜の勇者 ハヤテ セット",c:"#ff8ab0",mat:{id:"m_hayate",name:"桜の城下町",bg:"mat-hayate.webp"},slv:{id:"s_hayate",name:"桜と二本の刀",img:"slv-hayate.webp"},icon:"hn01cr",cr:1500,sd:3000},
+ {id:"set_oboro",name:"将軍 オボロ セット",c:"#f0c040",mat:{id:"m_oboro",name:"黄金の城",bg:"mat-oboro.webp"},slv:{id:"s_oboro",name:"金の扇",img:"slv-oboro.webp"},icon:"hn02cr",cr:1500,sd:3000}];
 const SLEEVES=[{id:"std",name:"いつもの",free:1}].concat(KISE_SETS.map(x=>({...x.slv,c:x.c})));
 const KISE_MATS=[{id:"none",name:"なし",free:1}].concat(KISE_SETS.map(x=>x.mat));
 // 絵のスリーブの色（ふちの色・絵）を用意する
@@ -6231,7 +6323,8 @@ const TITLE_SKINS=[{id:"std",name:"いつもの",free:1}].concat(Object.entries(
  .concat([{id:"t_xmpr_santa",name:"プレミアム サンタ・クロース",img:CARD_IMAGES.xm01_pr||"",color:"#ff5a6e",fx:["dn","#ffffff",5,26],x:50},     // プレミアムパックの起動画面
           {id:"t_xmpr_mac",name:"プレミアム サンタ・マックロース",img:CARD_IMAGES.xm11_pr||"",color:"#b45cff",fx:["blink","#e08aff",3,22],x:50},
           {id:"t_tmpr_mi",name:"プレミアム 大天使長 ミカエル",img:CARD_IMAGES.s3a5_pr||"",color:"#ffe27a",fx:["dn","#ffffff",5,26],x:50},
-          {id:"t_tmpr_sa",name:"プレミアム 憤怒の魔王 サタン",img:CARD_IMAGES.s3d5_pr||"",color:"#ff4a4a",fx:["blink","#ff6a4a",3,22],x:50}]);
+          {id:"t_tmpr_sa",name:"プレミアム 憤怒の魔王 サタン",img:CARD_IMAGES.s3d5_pr||"",color:"#ff4a4a",fx:["blink","#ff6a4a",3,22],x:50},
+          {id:"t_hnpr_hayate",name:"プレミアム 桜の勇者 ハヤテ",img:CARD_IMAGES.hn01_pr||"",color:"#ff8ab0",fx:["dn","#ffc0d8",5,26],x:50}]);
 function titleSetGot(x){return kiseHas(x.a,TITLE_SKINS)&&kiseHas(x.b,TITLE_SKINS)}
 function buyTitleSet(id,k){const x=TITLE_SETS.find(q=>q.id==id);if(!x||titleSetGot(x))return;const cr=k=="cr",p=cr?x.cr:x.sd;
  if((cr?crystal:shard)<p){sfx("no");log2Toast((cr?"💎":"🔹かけら")+"が足りません（"+p.toLocaleString()+"必要）");return}
@@ -6316,7 +6409,7 @@ setInterval(()=>{try{const b=$("spBan");if(!b||!b.offsetParent)return;const n=b.
  b.querySelectorAll(".spSlide").forEach((e,i)=>e.classList.toggle("on",i==shopBi));b.querySelectorAll(".spDots i").forEach((e,i)=>e.classList.toggle("on",i==shopBi))}catch(e){}},3500);
 function renderShop(){const own=extraIcons(),pg=premiumGot();let h='';
  const tabs='<div class="spTabs">'+SHOP_TABS.map((t,i)=>'<button type="button" class="'+(shopTab==i?'on':'')+'" onclick="shopGo('+i+')">'+t+'</button>').join("")+'</div>';
- if(shopTab==0){h=shopBanHtml()+'<div class="spQuick"><button type="button" onclick="shopGo(1)"><i>👕</i>きせかえ</button><button type="button" onclick="shopGo(2)"><i>💠</i>プレミアム</button><button type="button" onclick="shopGo(5)"><i>🔁</i>かけら交換所</button></div>'
+ if(shopTab==0){h=shopBanHtml()+(nyFukuOn()?'<button type="button" class="nyFukuBn" onclick="nyOpenFuku()"><b>🎍 福袋 松・竹・梅</b><small>常設パックのカードが入った福袋（1/10まで）</small><span>見る ▶</span></button>':'')+'<div class="spQuick"><button type="button" onclick="shopGo(1)"><i>👕</i>きせかえ</button><button type="button" onclick="shopGo(2)"><i>💠</i>プレミアム</button><button type="button" onclick="shopGo(5)"><i>🔁</i>かけら交換所</button></div>'
    +shopTitleHtml()+'<div class="spH"><b>きせかえセット</b><small>プレイマット・スリーブ・アイコン</small></div>'+KISE_SETS.map(shopSetCard).join("")}
  else if(shopTab==1){h=shopTitleHtml()+'<div class="spH"><b>きせかえセット</b><small>💎でも🔹でも買えます</small></div>'+KISE_SETS.map(shopSetCard).join("")
    +'<div class="spNote c">買ったプレイマット・スリーブは、メニューの「👕 きせかえ」で入れかえられます（スリーブはデッキごと）。アイコンは「戦績」→「アイコン」から選べます。</div>'}
@@ -6810,7 +6903,7 @@ function onBattleEnd(won,oppId){ensureTaskState();addXp(won?XP_WIN:XP_LOSE,won?"
  completeWelcome("battle1");bumpDaily("battle",1);
  if(oppId)bumpWeeklyPersona(oppId);
  if(won){completeWelcome("win1");bumpDaily("win",1);bumpWeekly("win10",1)}}
-function onGachaPull(){ensureTaskState();if(typeof curPack!=="undefined"&&curPack==101)xmMisSet("pull",1,true);if(typeof curPack!=="undefined"&&curPack==102){try{const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("tenma",ms)}catch(e){}}ttAdd("gacha");completeWelcome("gacha1");bumpWeekly("gacha5",1);addXp(XP_GACHA,"ガチャ")}
+function onGachaPull(){ensureTaskState();if(typeof curPack!=="undefined"&&curPack==101)xmMisSet("pull",1,true);if(typeof curPack!=="undefined"&&curPack==102){try{const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("tenma",ms)}catch(e){}}if(typeof curPack!=="undefined"&&curPack==104){try{const ms=evMisOf("newyear");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("newyear",ms)}catch(e){}}ttAdd("gacha");completeWelcome("gacha1");bumpWeekly("gacha5",1);addXp(XP_GACHA,"ガチャ")}
 
 const TASK_TABS=[
  {id:"daily",label:"デイリー",title:"デイリーミッション",sub:"毎日0時にリセット"},
@@ -7038,7 +7131,7 @@ function openList(keepScroll){hideAll();$("list").classList.remove("hide");if(!k
 function detailCard(id){showD(by(id))}
 
 /* ================= 図鑑 ================= */
-const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
+const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔",104:"新春"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
 function packLabel(p){return PACK_LABELS[p]||("第"+p+"弾")}
 let codexPackKeys=[];
 function codexPacks(){
@@ -7222,7 +7315,8 @@ function rollRarity(){const T=packTable(),total=T.reduce((s,x)=>s+x.w,0);let rol
 // 弾で分けているので、promo かどうかではなく pack だけで絞る
 // （スターターのプロモは pack 0 なので、選べる弾には入らない）
 // unreleased:1 のカードはデータだけあって配っていない（ガチャにも図鑑にも出ない）
-function packPool(rarity){return P.filter(c=>c.rarity==rarity&&(packOf(c)==curPack||(c.packs&&c.packs.includes(curPack)))&&!c.unreleased&&!c.bossOnly)}
+const FUKU_SRC=[1,92,93,96,97,100,103];   // 福袋に入る常設パック
+function packPool(rarity){const PK=packById(curPack);if(PK&&PK.fuku)return P.filter(c=>c.rarity==rarity&&FUKU_SRC.includes(packOf(c))&&!c.unreleased&&!c.bossOnly&&!c.gItem);return P.filter(c=>c.rarity==rarity&&(packOf(c)==curPack||(c.packs&&c.packs.includes(curPack)))&&!c.unreleased&&!c.bossOnly)}
 // その弾で実際に出るレア度に直した排出表。無いレア度は1段下へ、下に無ければ上へ寄せる
 // （プロモ弾はNが無いので、Nの分はRになる）
 function packRarityOf(r){const order=["CR","UR","SR","R","N"],i=order.indexOf(r);
@@ -7549,7 +7643,7 @@ function gachaFeatured(G){const RO=RARITY_ORDER,used=new Set();
  return gachaPool(G).filter(c=>c.rarity!="CR"&&CARD_IMAGES[c.id]).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0))
   .filter(c=>{const k=c.baseId||c.id;if(used.has(k))return false;used.add(k);return true}).slice(0,6)}
 function gachaGroups(){const L=visibleGachas();
- return {ev:[...L.filter(G=>G.whenEvent),...L.filter(G=>!G.whenEvent&&G.limit)],st:L.filter(G=>!G.whenEvent&&!G.limit).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
+ return {ev:[...L.filter(G=>G.whenEvent),...L.filter(G=>!G.whenEvent&&(G.limit||G.dailyLimit))],st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
 function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPool(G),own=pool.filter(c=>ownedCount(c.id)>0).length;
  const cnt={};pool.forEach(c=>cnt[c.rarity]=(cnt[c.rarity]||0)+1);const ev=!!(G.whenEvent||G.limit);
  const feat=gachaFeatured(G);
@@ -7563,7 +7657,7 @@ function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPoo
   +gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div>'
   +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
     :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
-  +'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>'
+  +(!pool.length?'':'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>')
   +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
   +'</div></section>'}
 function renderGachaList(){
@@ -8750,6 +8844,13 @@ const TITLES=[
  {id:"t_tm2",name:"悪魔の契約",c:"silver",cond:"憤怒の魔王 サタンに勝つ",ok:()=>!!T().tmSa},
  {id:"t_tm3",name:"審判を越えし者",c:"rainbow",cond:"覚醒 ミカエルと覚醒 サタンの両方に勝つ",ok:()=>!!(T().tmMiA&&T().tmSaA)},
  {id:"t_tm4",name:"天魔の収集家",c:"gold",cond:"天魔パックのカードを全部集める（CRはのぞく）",ok:()=>ttAll(c=>c.tm&&c.pack===102&&c.rarity!="CR")},
+ {id:"t_ny1",name:"ひつじの夢",c:"silver",cond:"覚醒 メェ〜ジンに勝つ",ok:()=>!!T().nyMeA},
+ {id:"t_ny2",name:"獅子舞の福",c:"silver",cond:"覚醒 獅子舞 シシマイオーに勝つ",ok:()=>!!T().nySmA},
+ {id:"t_ny3",name:"福来たる",c:"gold",cond:"覚醒 メェ〜ジンと覚醒 シシマイオーの両方に勝つ",ok:()=>!!(T().nyMeA&&T().nySmA)},
+ {id:"t_ny_bon",name:"煩悩を祓う者",c:"rainbow",cond:"除夜の王 ボンノーンに勝つ（12/31だけ）",ok:()=>!!T().nyBon},
+ {id:"t_ny_sugo",name:"すごろく名人",c:"gold",cond:"お正月のすごろくで3回ゴールする",ok:()=>(T().nySugoGoal||0)>=3},
+ {id:"t_ny_kichi",name:"大吉",c:"rainbow",cond:"お正月のおみくじで大吉を引く",ok:()=>!!T().nyDaikichi},
+ {id:"t_ny_all",name:"新春の収集家",c:"gold",cond:"新春開運パックのカードを全部集める（CRはのぞく）",ok:()=>ttAll(c=>c.ny&&c.pack===104&&c.rarity!="CR")},
  {id:"t_xm1",name:"サンタの弟子",c:"bronze",cond:"ふつうのサンタ・クロースに勝つ",ok:()=>!!T().xmN},
  {id:"t_xm2",name:"聖夜を越えし者",c:"gold",cond:"覚醒 サンタ・クロースに勝つ",ok:()=>(T().awake_xmas||0)>=1},
  {id:"t_xm3",xmdark:1,name:"プレゼント奪還",c:"rainbow",cond:"闇の組織の連戦を越える",ok:()=>!!T().xmDark},
@@ -11077,6 +11178,92 @@ function bigCut(c){if(!c)return;const f=$("bossFlash"),bc=$("bossCut");if(!f||!b
  clearTimeout(bigCut._t);bigCut._t=setTimeout(()=>bc.classList.remove("on"),1400)}
 function zrSay(n){if(!zrOn())return;S.zrSaid=S.zrSaid||{};if(S.zrSaid[n]&&!ZR_LINES[n].again)return;S.zrSaid[n]=1;
  bossSayShow(n);if(FM.on&&FM.role=="host")fmFx("say",[n])}
+
+/* ===== お正月「謹賀新年 福来たる」（12/31〜1/10） =====
+   ・ボス：メェ〜ジン／シシマイオー（ふつう・覚醒）。勝つと🧧お年玉袋と🎲サイコロ（サイコロは1日5個まで）
+   ・すごろく：30マス。止まったマスの報酬。ゴールで新春開運パックのCR（全部持っていれば💎500）。何周でもできる
+   ・おみくじ：1日1回無料。大吉＝新春開運パックのCR／中吉＝🧧3／小吉＝💎100
+   ・お年玉：期間中ログインで毎日💎100（1/1だけ💎1000）
+   保存：cmNySugo {pos,dice,dDay,dGot,x2,boss,goals}／cmNyOmi {day,res}／cmNyOtoshi＝最後にもらった日 */
+const NY={start:"2026-12-31",end:"2027-01-10",diceCap:5,crs:["ny01cr","ny02cr","ny03cr"]};
+function nyOn(){const t=todayStr();return t>=NY.start&&t<=NY.end}
+function nyFukuOn(){const t=todayStr();return t>=NY.start&&t<=NY.end}
+function nyOpenFuku(){sfx("sel");try{setGachaMode(false)}catch(e){}openPromoGacha(105)}
+// すごろくのマス（1〜30）。c=💎 s=🔹 t=🧧 x2=次の報酬2倍 boss=ボス戦 back=戻る start=ふりだし goal=ゴール
+const NY_SUGO=[null,["c",50],["s",30],["t",1],["x2"],["c",100],["boss"],["s",50],["back",3],["t",2],["c",100],["x2"],["s",50],["boss"],["c",150],["t",2],["back",3],["s",80],["x2"],["c",200],["boss"],["t",3],["s",100],["start"],["c",200],["x2"],["t",3],["boss"],["c",300],["back",5],["goal"]];
+function nySq(q){if(!q)return{ic:"🏁",tx:"スタート"};const k=q[0],n=q[1];
+ return k=="c"?{ic:"💎",tx:String(n)}:k=="s"?{ic:"🔹",tx:String(n)}:k=="t"?{ic:"🧧",tx:"×"+n}:k=="x2"?{ic:"✨",tx:"2倍"}:k=="boss"?{ic:"⚔️",tx:"ボス"}:k=="back"?{ic:"↩️",tx:n+"戻る"}:k=="start"?{ic:"🌀",tx:"ふりだし"}:{ic:"🎁",tx:"ゴール：新春開運パックのCR"}}
+function nySt(){try{const o=JSON.parse(store.get("cmNySugo")||"{}");return o&&typeof o=="object"?o:{}}catch(e){return{}}}
+function nySave(o){store.set("cmNySugo",JSON.stringify(o))}
+let nySugoFight=false,nyRolling=false;
+function nyOnWin(){const o=nySt(),t=todayStr();if(o.dDay!==t){o.dDay=t;o.dGot=0}
+ if(nySugoFight){nySugoFight=false;setTimeout(()=>{addTicket(3,"すごろくのボス戦マス","otoshi");addCrystal(100,"すごろくのボス戦マス")},900)}
+ if((o.dGot||0)<NY.diceCap){o.dGot=(o.dGot||0)+1;o.dice=(o.dice||0)+1;nySave(o);setTimeout(()=>log2Toast("🎲 すごろくのサイコロ +1（今日 "+o.dGot+" / "+NY.diceCap+"）"),2200)}else nySave(o)}
+function nyResultHook(won){if(!won)nySugoFight=false;
+ if(S&&S.opp&&S.opp.id==="ev_bonnoon"&&won&&!T().nyBon){ttSet("nyBon",1);setTimeout(()=>addCrystal(1080,"除夜の王 ボンノーンに勝利"),600);try{titleCheck()}catch(e){}}}
+function nyGiveCr(why){const m=ownedMap(),un=NY.crs.filter(id=>!(m[id]>0));let id=un.length?un[Math.random()*un.length|0]:null;
+ if(!id){const two=NY.crs.filter(x=>(m[x]||0)<2);if(two.length)id=two[Math.random()*two.length|0]}
+ if(!id){addCrystal(500,why+"（CRはそろっているので💎）");return null}
+ m[id]=(m[id]||0)+1;store.set("cmOwned",JSON.stringify(m));const c=by(id);log2Toast("🎁 "+why+"："+(c?c.name:"")+"（CR）を手に入れた！");sfx("jackpot");return id}
+function nyMisCnt(k,n){try{const ms=evMisOf("newyear");ms.f=ms.f||{};ms.f[k]=(ms.f[k]||0)+n;evMisSave("newyear",ms)}catch(e){}}
+function nyTopHtml(){return '<div class="nyTop">'+nySugoHtml()+nyOmiHtml()+'</div>'}
+function nySugoHtml(){const o=nySt(),pos=o.pos||0,t=todayStr(),got=o.dDay===t?(o.dGot||0):0;
+ let cells='';for(let i=0;i<=30;i++){const q=nySq(NY_SUGO[i]);cells+='<div class="nyC'+(i==pos?' on':'')+(i==30?' goal':'')+(i==0?' st':'')+'" id="nyC'+i+'"><i>'+q.ic+'</i><span>'+q.tx+'</span>'+(i==pos?'<b class="nyPin">🐑</b>':'')+'</div>'}
+ return '<section class="nyBox"><div class="nyH"><b>🎲 すごろく</b><small>ボスに勝つとサイコロ（1日'+NY.diceCap+'個まで・今日 '+got+'）</small></div>'
+  +'<div class="nyBoard">'+cells+'</div>'
+  +'<div class="nyRow"><div class="nyDie" id="nyDie">🎲</div><div class="nyInfo">'+(o.x2?'<span class="nyX2">✨ 次の報酬2倍</span>':'')+'ゴール '+(o.goals||0)+'回</div>'
+  +'<button type="button" class="gold nyRoll" onclick="nyRoll()"'+((o.dice||0)>0?'':' disabled')+'>サイコロをふる（'+(o.dice||0)+'個）</button></div>'
+  +(o.boss?'<button type="button" class="gold evGoBtn nyBossBtn" onclick="nyBossGo()">⚔ ボス戦マスに挑む（勝つと🧧3＋💎100）</button>':'')
+  +'</section>'}
+function nyRoll(){if(nyRolling)return;const o=nySt();if((o.dice||0)<=0){log2Toast("サイコロがありません。ボスに勝つともらえます");return}
+ nyRolling=true;o.dice--;nySave(o);const r=1+(Math.random()*6|0),d=$("nyDie");sfx("sel");let k=0;
+ const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+ const spin=setInterval(()=>{if(d)d.textContent=faces[Math.random()*6|0];if(++k>=8){clearInterval(spin);if(d){d.textContent=faces[r-1];d.classList.add("hit")}nyMove(r)}},70)}
+function nyMove(r){const o=nySt();let pos=o.pos||0;const to=Math.min(30,pos+r);
+ const step=()=>{if(pos>=to){nyLand(to);return}pos++;document.querySelectorAll(".nyPin").forEach(x=>x.remove());const c=$("nyC"+pos);if(c){c.insertAdjacentHTML("beforeend",'<b class="nyPin">🐑</b>');document.querySelectorAll(".nyC.on").forEach(x=>x.classList.remove("on"));c.classList.add("on")}sfx("draw");setTimeout(step,200)};
+ setTimeout(step,250)}
+function nyLand(pos){const o=nySt();o.pos=pos;const q=NY_SUGO[pos]||[];const k=q[0],n=q[1];let mul=1;
+ if(k=="c"||k=="s"||k=="t"){if(o.x2){mul=2;o.x2=0}nySave(o);
+  if(k=="c")addCrystal(n*mul,"すごろく"+(mul>1?"（2倍）":""));else if(k=="s")addShard(n*mul,"すごろく"+(mul>1?"（2倍）":""));else addTicket(n*mul,"すごろく"+(mul>1?"（2倍）":""),"otoshi")}
+ else if(k=="x2"){o.x2=1;nySave(o);log2Toast("✨ 次に止まった報酬マスが2倍！")}
+ else if(k=="boss"){o.boss=1;nySave(o);log2Toast("⚔️ ボス戦マス！ 勝つと🧧3＋💎100")}
+ else if(k=="back"){o.pos=Math.max(0,pos-n);nySave(o);log2Toast("↩️ "+n+"マス戻る……")}
+ else if(k=="start"){o.pos=0;nySave(o);log2Toast("🌀 ふりだしに戻る！")}
+ else if(k=="goal"){o.pos=0;o.x2=0;o.goals=(o.goals||0)+1;nySave(o);nyMisCnt("goal",1);const t=ttStats();t.nySugoGoal=(t.nySugoGoal||0)+1;ttSave(t);try{titleCheck()}catch(e){}nyGiveCr("すごろくのゴール")}
+ else nySave(o);
+ setTimeout(()=>{nyRolling=false;try{if(curEvent&&curEvent.id=="newyear")renderEventDetail()}catch(e){nyRolling=false}},k=="back"||k=="start"?700:500)}
+function nyBossGo(){const o=nySt();if(!o.boss)return;o.boss=0;nySave(o);nySugoFight=true;startEventBattle(Math.random()<.5?"me":"sm")}
+// おみくじ
+function nyOmi(){try{const o=JSON.parse(store.get("cmNyOmi")||"{}");return o&&typeof o=="object"?o:{}}catch(e){return{}}}
+function nyOmiHtml(){const o=nyOmi(),done=o.day===todayStr();
+ return '<section class="nyBox nyOmi"><div class="nyH"><b>🎋 おみくじ</b><small>1日1回・大吉ならCR</small></div>'
+  +'<div class="nyOmiRow"><div class="nyOmiRes'+(done?' r'+o.res:'')+'" id="nyOmiRes">'+(done?escH(o.res):'？')+'</div><div class="nyOmiTx">大吉：新春開運パックのCR<br>中吉：🧧お年玉袋×3<br>小吉：💎100</div></div>'
+  +'<button type="button" class="gold evGoBtn" onclick="nyOmiDraw()"'+(done?' disabled':'')+'>'+(done?'今日はもう引きました（また明日）':'おみくじを引く')+'</button></section>'}
+function nyOmiDraw(){if(!nyOn())return;const o=nyOmi(),t=todayStr();if(o.day===t)return;
+ const x=Math.random(),res=x<0.05?"大吉":x<0.40?"中吉":"小吉";o.day=t;o.res=res;store.set("cmNyOmi",JSON.stringify(o));nyMisCnt("omi",1);
+ const el=$("nyOmiRes");if(el){el.className="nyOmiRes shake";el.textContent="…"}sfx("sel");
+ setTimeout(()=>{if(el){el.className="nyOmiRes r"+res;el.textContent=res}
+  if(res=="大吉"){ttSet("nyDaikichi",1);try{titleCheck()}catch(e){}nyGiveCr("おみくじ 大吉")}
+  else if(res=="中吉")addTicket(3,"おみくじ 中吉","otoshi");else addCrystal(100,"おみくじ 小吉");
+  setTimeout(()=>{try{if(curEvent&&curEvent.id=="newyear")renderEventDetail()}catch(e){}},1400)},1100)}
+// お年玉
+function nyOtoshiDaily(){const t=todayStr();if(!nyOn()||!player||store.get("cmNyOtoshi")===t)return;store.set("cmNyOtoshi",t);
+ const n=t=="2027-01-01"?1000:100;addCrystal(n,"🧧 お年玉"+(n>=1000?"（元日）":""))}
+// 大晦日の特別ボス
+const BON_HP=10800;
+function renderBonDetail(e){const b=e.boss,got=!!T().nyBon;
+ $("evdBody").innerHTML='<p class="cpEye">NEW YEAR\'S EVE SPECIAL BOSS</p><p class="cpIntro">'+escH(e.desc)+'</p>'
+  +'<section class="cpCard"><div class="cpHero"><div class="cpArt" style="background-image:url('+(CARD_IMAGES[b.card]||"")+')"></div>'
+  +'<div class="cpCopy"><span class="cpTag">🔔 12/31だけ</span><h2>'+escH(b.name)+'</h2><div class="cpHp">HP '+BON_HP.toLocaleString()+'</div></div></div>'
+  +'<div class="cpStats"><div class="cpStat"><span class="cpIc">❤️</span><div><div class="cpL">自分のHP</div><div class="cpV">10,000</div></div></div>'
+  +'<div class="cpStat"><span class="cpIc">💎</span><div><div class="cpL">はじめて勝つと</div><div class="cpV" style="font-size:14px">'+(got?'獲得ずみ':'💎1,080')+'</div></div></div></div>'
+  +'<div class="cpRules"><b>手札に注意</b>　登場すると、こちらの手札を2枚捨てさせてくる<br>手札をためこみすぎないようにしよう</div>'
+  +'<div class="cpActs"><button type="button" class="cpAct cpGold cpDeck" onclick="bonStart()">⚔　挑戦する</button></div>'
+  +'<div class="cpReward">🏅 勝つと称号「煩悩を祓う者」</div></section>'}
+function bonStart(){const e=eventById("bonnoon");if(!e||!eventInPeriod(e)){log2Toast("開催期間ではありません");return}
+ eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;raidCtx=null;rankCtx=null;
+ const b=e.boss,line=String(b.line||"");
+ prematch({...b,id:"ev_bonnoon",hp:BON_HP,deck:[...b.deck],tagline:line.replace(/[「」]/g,""),bossCard:b.card,bossLine:line})}
 /* ===== 11/11 特別ボス「禁断の召喚士 ゾロ目」1人版（ひとりで → イベント、11:11〜23:59）
    ボスHP11,111・自分のHP10,000。デッキとセリフは協力版と同じ。勝つと称号「ゾロ目の覇者」（💎はなし） */
 const ZSOLO_HP=11111;
@@ -11232,6 +11419,7 @@ function result(w){if(!S||S.over)return;S.over=true;pending=null;render();
  try{raidOnResult(w)}catch(e){}
  try{rankOnResult(w===true)}catch(e){}
  if(S.opp&&S.opp.id==="ev_zorome_solo"){zsoloResult(w===true);return}
+ try{nyResultHook(w===true)}catch(e){}
  if(storyContext){
   const ctx=storyContext;
   if(w===true){
@@ -11309,6 +11497,7 @@ function titleGo(){
  setTimeout(()=>{t.style.display="none";try{maybeShowImportantNews()}catch(e){}},500);
  setTimeout(()=>{try{if(player&&advCanToday())log2Toast("🎄 クリスマスログボ：今日のマスが開けられます（イベント）")}catch(e){}},2600);
  setTimeout(()=>{try{if(player){free10Daily();renderMenuBadge()}}catch(e){}},4200);
+ setTimeout(()=>{try{if(player)nyOtoshiDaily()}catch(e){}},5600);
  if(!player)bootIntro();else menu();
 }
 /* タイトル画面：持っているカードを画面いっぱいに散らす（奥のものはぼかして小さく、手前は大きく）
