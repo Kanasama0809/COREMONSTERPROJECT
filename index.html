@@ -2509,7 +2509,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.68.8</div>
+ <div class="tVer" id="tVer">ver.5.68.9</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3191,7 +3191,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.68.8</div>
+  <div class="aboutVer" id="aboutVer">ver.5.68.9</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -7802,24 +7802,30 @@ const PRESENT_URL="presents.json";
 let presentList=[],presentLoaded=false,presentErr=false;
 function presentGot(){try{const v=JSON.parse(store.get("cmPresentGot")||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
 function setPresentGot(a){store.set("cmPresentGot",JSON.stringify(a))}
+// ゲームの中で届くプレゼント（イベントの報酬など）。cmPresentLocal に保存。受け取り済みは cmPresentGot で判定
+function presentLocal(){try{const v=JSON.parse(store.get("cmPresentLocal")||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function presentSend(p){const L=presentLocal();if(L.some(x=>x.id==p.id)||presentGot().includes(p.id))return;L.push({date:todayStr(),...p});store.set("cmPresentLocal",JSON.stringify(L));try{renderPresentBadge()}catch(e){}}
 function presentValid(p){return !!(p&&p.id&&Array.isArray(p.items)&&p.items.length)}
 function presentsActive(day){day=day||todayStr();const got=presentGot();
  const me=playerId();
- return presentList.filter(p=>presentValid(p)&&(!p.start||day>=p.start)&&(!p.end||day<=p.end)&&!got.includes(p.id)&&!beforeStart(p.date||p.start)
-  &&(!p.to||(Array.isArray(p.to)&&p.to.map(x=>String(x).toUpperCase()).includes(me))))}   // to：個別に送る相手のID
+const loc=presentLocal().filter(p=>presentValid(p)&&!got.includes(p.id));
+ return loc.concat(presentList.filter(p=>presentValid(p)&&(!p.start||day>=p.start)&&(!p.end||day<=p.end)&&!got.includes(p.id)&&!beforeStart(p.date||p.start)
+  &&(!p.to||(Array.isArray(p.to)&&p.to.map(x=>String(x).toUpperCase()).includes(me)))))}   // to：個別に送る相手のID
 function escH(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function presentItemText(it){const n=+it.n||1;
  if(it.type=="crystal")return "💎"+n;
  if(it.type=="shard")return "🔹かけら"+n;
  if(it.type=="ticket")return tkLabel(it.kind)+n+"枚";
  if(it.type=="card"){const c=by(it.id);return "🃏"+(c?c.name:"？")+(n>1?"×"+n:"")}
+ if(it.type=="icon"){const c=by(it.id);return "🖼️アイコン「"+(c?c.name:"？")+"」"}
  return ""}
 function presentIcon(p){const t=p.items[0].type;return t=="crystal"?"💎":t=="shard"?"🔹":t=="ticket"?tkOf(p.items[0].kind).icon:t=="card"?"🃏":"🎁"}
 function grantPresentItem(it){const n=Math.max(1,+it.n||1);
  if(it.type=="crystal"){crystal+=n;saveCrystal()}
  else if(it.type=="shard"){shard+=n;saveShard()}
  else if(it.type=="ticket"){setTickets(tickets(it.kind)+n,it.kind)}
- else if(it.type=="card"&&by(it.id)){for(let k=0;k<n;k++)unlockCard(it.id)}}
+ else if(it.type=="card"&&by(it.id)){for(let k=0;k<n;k++)unlockCard(it.id)}
+ else if(it.type=="icon"&&it.id)unlockIcon(it.id)}
 function receivePresent(p){p.items.forEach(grantPresentItem);const g=presentGot();g.push(p.id);setPresentGot(g)}
 function claimPresent(id){const p=presentsActive().find(x=>x.id==id);if(!p)return;
  receivePresent(p);
@@ -11257,15 +11263,15 @@ function renderXmDayDetail(e){const b=e.boss,got=!!T().xmDay;
   +'<div class="cpCopy"><span class="cpTag">👑 12/31まで</span><h2>'+escH(b.name)+'</h2><div class="cpHp">HP '+b.hp.toLocaleString()+'</div></div></div>'
   
   +'<div class="cpActs"><button type="button" class="cpAct cpGold cpDeck" onclick="xmDayStart()">⚔　挑戦する</button></div>'
-  +'<div class="xdRew"><b>🎁 はじめて勝つと</b>聖夜の帝王 ホーリーナイト（CR）×2・神狂鐘（UR）×2<br>💎2,512・🔔ベル券×30・称号「聖夜の覇者」・ホーリーナイトのアイコン'+(got?'<br><span>✅ 獲得ずみ</span>':'')+'</div></section>'}
+  +'<div class="xdRew"><b>🎁 はじめて勝つと（プレゼントボックスに届く）</b>聖夜の帝王 ホーリーナイト（CR）×2・神狂鐘（UR）×2<br>💎2,512・🔔ベル券×30・称号「聖夜の覇者」・ホーリーナイトのアイコン'+(got?'<br><span>✅ 獲得ずみ</span>':'')+'</div></section>'}
 function xmDayStart(){const e=eventById("xmday");if(!e||!eventInPeriod(e)){log2Toast("開催期間ではありません");return}
  eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;raidCtx=null;rankCtx=null;
  const b=e.boss,line=String(b.line||"");
  prematch({...b,id:"ev_xmday",deck:[...b.deck],tagline:line.replace(/[「」]/g,""),bossCard:b.card,bossLine:line})}
 function xmDayResult(won){if(!(S&&S.opp&&S.opp.id==="ev_xmday"))return;xmCutEnd();if(!won||T().xmDay)return;
- const r=eventById("xmday").reward;ttSet("xmDay",1);
- setTimeout(()=>{const m=ownedMap();Object.entries(r.cards).forEach(([id,n])=>m[id]=(m[id]||0)+n);store.set("cmOwned",JSON.stringify(m));
-  log2Toast("👑 聖夜の帝王 ホーリーナイト×2・神狂鐘×2を手に入れた！");addCrystal(r.crystal,"聖夜の最強ボス戦");addTicket(r.bell,"聖夜の最強ボス戦","bell");unlockIcon(r.icon);try{titleCheck()}catch(x){}},700)}
+ const r=eventById("xmday").reward;ttSet("xmDay",1);try{titleCheck()}catch(x){}
+ presentSend({id:"xmday_win",title:"聖夜の最強ボス戦 クリア報酬",msg:"聖夜の帝王 ホーリーナイトに勝利！",items:[{type:"card",id:"xm_hk",n:2},{type:"card",id:"xm_jb",n:2},{type:"crystal",n:r.crystal},{type:"ticket",kind:"bell",n:r.bell},{type:"icon",id:r.icon}]});
+ setTimeout(()=>log2Toast("🎁 クリア報酬をプレゼントボックスに送りました"),900)}
 /* ===== お正月「謹賀新年 福来たる」（12/31〜1/10） =====
    ・ボス：メェ〜ジン／シシマイオー（ふつう・覚醒）。勝つと🧧お年玉袋と🎲サイコロ（サイコロは1日5個まで）
    ・すごろく：30マス。止まったマスの報酬。ゴールで新春開運パックのCR（全部持っていれば💎500）。何周でもできる
