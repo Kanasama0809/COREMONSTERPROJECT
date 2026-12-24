@@ -2477,7 +2477,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.68.1</div>
+ <div class="tVer" id="tVer">ver.5.68.2</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3159,7 +3159,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.68.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.68.2</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -6291,16 +6291,17 @@ const KISE_SETS=[
  {id:"set_xm01pr",name:"プレミアム サンタ・クロース セット",c:"#ff3a3a",mat:{id:"m_xm01pr",name:"真紅の聖夜",bg:"mat-xm01pr.webp"},slv:{id:"s_xm01pr",name:"サンタの袋",img:"slv-xm01pr.webp"},icon:"xm01_pr",cr:1500,sd:3000},
  {id:"set_xm11pr",name:"プレミアム サンタ・マックロース セット",c:"#d04aff",mat:{id:"m_xm11pr",name:"紫電の夜",bg:"mat-xm11pr.webp"},slv:{id:"s_xm11pr",name:"稲妻のプレゼント",img:"slv-xm11pr.webp"},icon:"xm11_pr",cr:1500,sd:3000},
  // ヒノモト（12/31）：ハヤテ・オボロのCR版
- {id:"set_hayate",name:"桜の勇者 ハヤテ セット",c:"#ff8ab0",mat:{id:"m_hayate",name:"桜の城下町",bg:"mat-hayate.webp"},slv:{id:"s_hayate",name:"桜と二本の刀",img:"slv-hayate.webp"},icon:"hn01cr",cr:1500,sd:3000},
- {id:"set_oboro",name:"将軍 オボロ セット",c:"#f0c040",mat:{id:"m_oboro",name:"黄金の城",bg:"mat-oboro.webp"},slv:{id:"s_oboro",name:"金の扇",img:"slv-oboro.webp"},icon:"hn02cr",cr:1500,sd:3000},
- {id:"set_newyear",name:"お正月 セット",c:"#e0302a",mat:{id:"m_newyear",name:"初日の出",bg:"mat-newyear.webp"},slv:{id:"s_newyear",name:"門松",img:"slv-newyear.webp"},icon:"ny01cr",cr:1500,sd:3000}];
+ {id:"set_hayate",start:"2026-12-31",name:"桜の勇者 ハヤテ セット",c:"#ff8ab0",mat:{id:"m_hayate",name:"桜の城下町",bg:"mat-hayate.webp"},slv:{id:"s_hayate",name:"桜と二本の刀",img:"slv-hayate.webp"},icon:"hn01cr",cr:1500,sd:3000},
+ {id:"set_oboro",start:"2026-12-31",name:"将軍 オボロ セット",c:"#f0c040",mat:{id:"m_oboro",name:"黄金の城",bg:"mat-oboro.webp"},slv:{id:"s_oboro",name:"金の扇",img:"slv-oboro.webp"},icon:"hn02cr",cr:1500,sd:3000},
+ {id:"set_newyear",start:"2026-12-31",name:"お正月 セット",c:"#e0302a",mat:{id:"m_newyear",name:"初日の出",bg:"mat-newyear.webp"},slv:{id:"s_newyear",name:"門松",img:"slv-newyear.webp"},icon:"ny01cr",cr:1500,sd:3000}];
 const SLEEVES=[{id:"std",name:"いつもの",free:1}].concat(KISE_SETS.map(x=>({...x.slv,c:x.c})));
 const KISE_MATS=[{id:"none",name:"なし",free:1}].concat(KISE_SETS.map(x=>x.mat));
 // 絵のスリーブの色（ふちの色・絵）を用意する
 (function slvCss(){try{const st=document.createElement("style");st.textContent=SLEEVES.filter(x=>x.img).map(x=>{const u=x.img.indexOf("http")==0?x.img:TREE_BASE_URL+x.img;
  return '.sv-'+x.id+'{--sb:url("'+u+'") center/cover;--sc:'+(x.c||"#fff")+'}.sv-'+x.id+'.kiCb:after{content:""}'}).join("");document.head.appendChild(st)}catch(e){}})();
 function kiseSetGot(x){return kiseHas(x.mat.id,KISE_MATS)&&kiseHas(x.slv.id,SLEEVES)&&extraIcons().includes(x.icon)}
-function buyKiseSet(id,k){const x=KISE_SETS.find(q=>q.id==id);if(!x||kiseSetGot(x))return;const cr=k=="cr",p=cr?x.cr:x.sd;
+function kiseSetOpen(x){return !x.start||todayStr()>=x.start||kiseSetGot(x)}   // start がある セットは、その日から売る
+function buyKiseSet(id,k){const x=KISE_SETS.find(q=>q.id==id);if(!x||kiseSetGot(x)||!kiseSetOpen(x))return;const cr=k=="cr",p=cr?x.cr:x.sd;
  if((cr?crystal:shard)<p){sfx("no");log2Toast((cr?"💎":"🔹かけら")+"が足りません（"+p.toLocaleString()+"必要）");return}
  askYesNo("「"+x.name+"」を、"+(cr?"💎":"🔹かけら")+p.toLocaleString()+"で"+(cr?"買いますか？":"交換しますか？")+"（プレイマット・スリーブ・アイコン）",()=>{
   if(!(cr?spendCrystal(p):spendShard(p)))return;kiseGive(x.mat.id);kiseGive(x.slv.id);unlockIcon(x.icon);
@@ -6407,7 +6408,7 @@ function shopSetPop(id){const x=KISE_SETS.find(q=>q.id==id);if(!x)return;const g
   +'<div class="spPr"><div class="spSlB" style="background-image:url('+TREE_BASE_URL+x.slv.img+')"></div><div class="spLbl">スリーブ「'+escH(x.slv.name)+'」</div><div class="spIcB"><i style="background-image:url('+(CARD_IMAGES[x.icon]||"")+')"></i><span>アイコン<br>「'+escH((by(x.icon)||{}).name||"")+'」</span></div></div></div>'
   +(got?'<div class="spBuy2"><button type="button" class="spBt got">✓ 持っています</button></div>':'<div class="spBuy2"><button type="button" class="spBt cr" onclick="buyKiseSet(\''+x.id+'\',\'cr\')">💎 '+x.cr.toLocaleString()+' で買う</button><button type="button" class="spBt sd" onclick="buyKiseSet(\''+x.id+'\',\'sd\')">🔹 '+x.sd.toLocaleString()+' で交換</button></div>');
  $("spSetPop").classList.add("show")}
-function shopBanners(){return TITLE_SETS.filter(x=>!titleSetGot(x)).slice(0,1).map(x=>({img:CARD_IMAGES[TS_HERO[x.a].card]||"",tag:"NEW",b:"起動画面セット",s:"対になる勇者2人ぶん（5種）",go:1})).concat(KISE_SETS.map(x=>({img:matUrl(x.mat),pos:x.pos,tag:"NEW",b:escH(x.name.replace(/ セット$/,""))+'<br>きせかえセット',s:"プレイマット・スリーブ・アイコン",go:1}))
+function shopBanners(){return TITLE_SETS.filter(x=>!titleSetGot(x)).slice(0,1).map(x=>({img:CARD_IMAGES[TS_HERO[x.a].card]||"",tag:"NEW",b:"起動画面セット",s:"対になる勇者2人ぶん（5種）",go:1})).concat(KISE_SETS.filter(kiseSetOpen).map(x=>({img:matUrl(x.mat),pos:x.pos,tag:"NEW",b:escH(x.name.replace(/ セット$/,""))+'<br>きせかえセット',s:"プレイマット・スリーブ・アイコン",go:1}))
  .concat(premiumList().filter(x=>!premiumGot().includes(x.id)).map(x=>({img:CARD_IMAGES[x.card]||"",tag:"PREMIUM",b:escH(x.name),s:"限定イラストのプロモCR×2",go:2}))))}
 function shopBanHtml(){const B=shopBanners();if(!B.length)return"";shopBi%=B.length;
  return '<div class="spBan" id="spBan">'+B.map((x,i)=>'<div class="spSlide'+(i==shopBi?' on':'')+'" style="background-image:url('+x.img+')'+(x.pos?';background-position:'+x.pos:'')+'" onclick="shopGo('+x.go+')"><div class="spTx"><span class="spTag">'+x.tag+'</span><b>'+x.b+'</b><small>'+x.s+'</small></div></div>').join("")
@@ -6417,8 +6418,8 @@ setInterval(()=>{try{const b=$("spBan");if(!b||!b.offsetParent)return;const n=b.
 function renderShop(){const own=extraIcons(),pg=premiumGot();let h='';
  const tabs='<div class="spTabs">'+SHOP_TABS.map((t,i)=>'<button type="button" class="'+(shopTab==i?'on':'')+'" onclick="shopGo('+i+')">'+t+'</button>').join("")+'</div>';
  if(shopTab==0){h=shopBanHtml()+(nyFukuOn()?'<button type="button" class="nyFukuBn" onclick="nyOpenFuku()"><b>🎍 福袋 松・竹・梅</b><small>常設パックのカードが入った福袋（1/10まで）</small><span>見る ▶</span></button>':'')+'<div class="spQuick"><button type="button" onclick="shopGo(1)"><i>👕</i>きせかえ</button><button type="button" onclick="shopGo(2)"><i>💠</i>プレミアム</button><button type="button" onclick="shopGo(5)"><i>🔁</i>かけら交換所</button></div>'
-   +shopTitleHtml()+'<div class="spH"><b>きせかえセット</b><small>プレイマット・スリーブ・アイコン</small></div>'+KISE_SETS.map(shopSetCard).join("")}
- else if(shopTab==1){h=shopTitleHtml()+'<div class="spH"><b>きせかえセット</b><small>💎でも🔹でも買えます</small></div>'+KISE_SETS.map(shopSetCard).join("")
+   +shopTitleHtml()+'<div class="spH"><b>きせかえセット</b><small>プレイマット・スリーブ・アイコン</small></div>'+KISE_SETS.filter(kiseSetOpen).map(shopSetCard).join("")}
+ else if(shopTab==1){h=shopTitleHtml()+'<div class="spH"><b>きせかえセット</b><small>💎でも🔹でも買えます</small></div>'+KISE_SETS.filter(kiseSetOpen).map(shopSetCard).join("")
    +'<div class="spNote c">買ったプレイマット・スリーブは、メニューの「👕 きせかえ」で入れかえられます（スリーブはデッキごと）。アイコンは「戦績」→「アイコン」から選べます。</div>'}
  else if(shopTab==2){h='<div class="spH"><b>プレミアムパック</b><small>限定イラストのプロモCR×2＋アイコン</small></div>'+premiumList().map(x=>{const got=pg.includes(x.id),im=CARD_IMAGES[x.card]||"";
    return '<div class="spPm'+(x.need?' dark':'')+'"><div class="spPmA" style="background-image:url('+im+')"></div><div class="spPmT"><b>'+escH(x.name)+'</b><small>プロモCR×2・アイコン'+(x.title?'・起動画面':'')+'</small>'
