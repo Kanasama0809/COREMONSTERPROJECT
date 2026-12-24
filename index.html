@@ -2499,6 +2499,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .xmCut .big{position:absolute;left:0;right:0;top:9%;text-align:center;font-size:44px;font-weight:900;letter-spacing:.15em;color:#ffe27a;text-shadow:0 0 20px #ffb400,0 4px 0 #6a4000;opacity:0;transform:scale(2.2)}
 .xmCut.boss.on .big{animation:big .45s .6s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes big{to{opacity:1;transform:scale(1)}}
 .xmCut .skip{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);font-size:11px;color:#fff9;opacity:0}.xmCut.on .skip{opacity:1}
+.xmCut.sec .art{box-shadow:0 0 0 4px #ff4a6a,0 0 70px #ff2a4a,0 0 140px #ff9aa8}.xmCut.sec .big{color:#ff6a80;text-shadow:0 0 20px #ff2a4a,0 4px 0 #5a0018}.xmCut.sec .rays{background:repeating-conic-gradient(from 0deg,#ff4a6a44 0 6deg,transparent 6deg 18deg)}.xmCut.sec .dim{background:#1a0008}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2509,7 +2510,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.69.1</div>
+ <div class="tVer" id="tVer">ver.5.69.2</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3191,7 +3192,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.69.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.69.2</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5105,7 +5106,8 @@ const EVENTS=[
   theme:["#5a0a1a","#0a0406"],accent:"#ffe27a",start:"2026-12-24",end:"2026-12-31",
   desc:"クリスマスの夜、覚醒サンタ・クロースと覚醒サンタ・マックロースが手を組み、聖夜の帝王ホーリーナイトを呼び出した。何回でも挑戦できる。",
   boss:{name:"聖夜の帝王 ホーリーナイト",card:"xm_hk",line:"「ひれ伏せ。今宵の主役は、この帝王だ」",tagline:"聖夜の最強ボス",hp:30000,aggro:1.3,smart:1,jbTurn:6,deck:["xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm_hk_b", "xm_hk_b", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "xm_hk_b", "b2f19", "xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm_jb", "xm_jb", "xm_jb", "xm18", "xm19", "xm19", "xm_hk_b", "xm_jb", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},
-  reward:{crystal:2512,bell:30,title:"t_xmday",icon:"xm_hk",cards:{xm_hk:2,xm_jb:2}}},
+  secret:{hp:40000,jbTurn:5},
+  reward:{crystal:2512,bell:30,title:"t_xmday",icon:"xm_hk"}},
  // ===== お正月（12/31〜1/10）=====
  {id:"newyear",kind:"boss",open:true,icon:"🎍",tag:"お正月",ticket:"otoshi",gachaPack:104,art:"bgnewyear.webp",
   name:"謹賀新年 福来たる",title:"謹賀新年 福来たる",sub:"ボスバトル・すごろく・おみくじ",
@@ -10354,7 +10356,7 @@ function storyIntroTip(){if(!S||!S.storyTerms||!S.storyTerms.length)return;const
  log("📖 この試合で覚えること："+S.storyTerms.map(t=>"【"+t+"】").join(""))}
 function storyTipMon(m){if(!m)return;if(m.guard)storyTip("守護");if(m.cantAttack)storyTip("攻撃できない");if(m.charge||m.permCharge)storyTip("突撃");
  if(m.double)storyTip("二回攻撃");if(m.lifesteal)storyTip("吸収");if(m.noPierce)storyTip("貫通されない")}
-function afterSummon(m,side){if(!S||!m)return;if(side=="c"&&S.opp&&S.opp.id==="ev_xmday"&&XM_CUT[m.id])try{xmCutIn(m)}catch(e){}
+function afterSummon(m,side){if(!S||!m)return;if(side=="c"&&S.opp&&String(S.opp.id||"").startsWith("ev_xmday")&&XM_CUT[m.id])try{xmCutIn(m)}catch(e){}
  if(side=="p"&&!FM.on)try{const B=S.pb,has=k=>B.some(x=>x&&linkNameHit(k,x));if(has("みざる")&&has("いわざる")&&has("きかざる"))ttSet("hnSaru",1);if(has("ハヤテ")&&has("トキマサ"))ttSet("hnToki",1)}catch(e){}
  try{storyTipMon(m)}catch(e){}
  if(S.sumTax&&S.sumTax[side])S.sumTax[side]=0;   // ノクスの+1は1回だけ
@@ -11248,32 +11250,39 @@ const XM_CUT={xm_santa_a:{img:"xm01_pr",tag:"召喚",ln:"「ほっほっほ…�
  xm_mac_a:{img:"xm11_pr",tag:"召喚",ln:"「聖夜ごと、まっくろに塗りつぶしてやる」",c:"#c070ff",b1:"linear-gradient(90deg,#3a1050,#120418)",b2:"#7a20a0"},
  xm_hk_b:{img:"xm_hk",tag:"最強ボス",ln:"「ひれ伏せ。今宵の主役は、この帝王だ」",c:"#ffe27a",b1:"linear-gradient(90deg,#c9962a,#fff3c0)",b2:"#ffffff",boss:1}};
 let xmCutT=null;
-function xmCutIn(m){const d=XM_CUT[m&&m.id];if(!d)return;let el=$("xmCut");
+function xmCutIn(m){let d=XM_CUT[m&&m.id];if(!d)return;const sec=S&&S.opp&&S.opp.id==="ev_xmday_s";if(sec&&d.boss)d={...d,tag:"シークレット",ln:"「遊びは終わりだ。……ここからが、本当の聖夜だ」",c:"#ff4a6a",b1:"linear-gradient(90deg,#5a0018,#ff4a6a)",b2:"#2a0010"};let el=$("xmCut");
  if(!el){el=document.createElement("div");el.id="xmCut";el.className="xmCut";el.innerHTML='<div class="dim"></div><div class="rays"></div><div class="band"></div><div class="band band2"></div><div class="art"></div><div class="flash"></div><div class="big">帝王降臨</div><div class="tx"><div class="tag"></div><div class="nm"></div><div class="ln"></div></div><div class="skip">タップでスキップ</div>';el.onclick=()=>xmCutEnd();document.body.appendChild(el)}
  el.style.setProperty("--c",d.c);el.style.setProperty("--b1",d.b1);el.style.setProperty("--b2",d.b2);
- el.querySelector(".art").style.backgroundImage="url("+(CARD_IMAGES[d.img]||CARD_IMAGES[m.id]||"")+")";el.querySelector(".tag").textContent=d.tag;el.querySelector(".nm").textContent=m.name;el.querySelector(".ln").textContent=d.ln;
- xmCutEnd();gWaitN++;el.className="xmCut"+(d.boss?" boss":"");void el.offsetWidth;el.classList.add("on");sfx(d.boss?"jackpot":"summon");
+ el.querySelector(".art").style.backgroundImage="url("+(CARD_IMAGES[d.img]||CARD_IMAGES[m.id]||"")+")";el.querySelector(".tag").textContent=d.tag;el.querySelector(".nm").textContent=m.name;el.querySelector(".ln").textContent=d.ln;el.querySelector(".big").textContent=sec&&d.boss?"真・帝王降臨":"帝王降臨";
+ xmCutEnd();gWaitN++;el.className="xmCut"+(d.boss?" boss":"")+(sec&&d.boss?" sec":"");void el.offsetWidth;el.classList.add("on");sfx(d.boss?"jackpot":"summon");
  xmCutT=setTimeout(xmCutEnd,d.boss?3400:2600)}
 async function xmForceJb(cc){   // ボスの6ターン目：神狂鐘を必ず使う（手札→山札→なければ新しく）
  let i=S.ch.findIndex(c=>c.id=="xm_jb");
  if(i<0){const j=S.cd.findIndex(c=>c&&c.id=="xm_jb");S.ch.push(j>=0?S.cd.splice(j,1)[0]:{...by("xm_jb"),uid:Math.random()});i=S.ch.length-1}
  const c=S.ch[i],cost=Math.min(cc,ec(c,"c"));castCpu({c,idx:i,cost});render();await sleep(900);return cc-cost}
 function xmCutEnd(){const el=$("xmCut");if(xmCutT){clearTimeout(xmCutT);xmCutT=null;gWaitN=Math.max(0,gWaitN-1)}if(el)el.className="xmCut"}
-function renderXmDayDetail(e){const b=e.boss,got=!!T().xmDay;
+function xmDayOld(){return !!T().xmDay&&!T().xmDayV}   // 12/24に公開したとき（2枚ずつ）に受け取った人
+function renderXmDayDetail(e){const b=e.boss,got=!!T().xmDay,gotS=!!T().xmDayS;
  $("evdBody").innerHTML='<p class="cpEye">クリスマス限定の最強ボス</p><p class="cpIntro">'+escH(e.desc)+'</p>'
   +'<section class="cpCard"><div class="cpHero"><div class="cpArt" style="background-image:url('+(CARD_IMAGES[b.card]||"")+')"></div>'
   +'<div class="cpCopy"><span class="cpTag">👑 12/31まで</span><h2>'+escH(b.name)+'</h2><div class="cpHp">HP '+b.hp.toLocaleString()+'</div></div></div>'
-  
   +'<div class="cpActs"><button type="button" class="cpAct cpGold cpDeck" onclick="xmDayStart()">⚔　挑戦する</button></div>'
-  +'<div class="xdRew"><b>🎁 はじめて勝つと（プレゼントボックスに届く）</b>聖夜の帝王 ホーリーナイト（CR）×2・神狂鐘（UR）×2<br>💎2,512・🔔ベル券×30・称号「聖夜の覇者」・ホーリーナイトのアイコン'+(got?'<br><span>✅ 獲得ずみ</span>':'')+'</div></section>'}
-function xmDayStart(){const e=eventById("xmday");if(!e||!eventInPeriod(e)){log2Toast("開催期間ではありません");return}
+  +'<div class="xdRew"><b>🎁 はじめて勝つと（プレゼントボックスに届く）</b>聖夜の帝王 ホーリーナイト（CR）・神狂鐘（UR）<br>💎2,512・🔔ベル券×30・称号「聖夜の覇者」・ホーリーナイトのアイコン'+(got?'<br><span>✅ 獲得ずみ</span>':'')+'</div></section>'
+  +(got?'<section class="cpCard xdSec"><div class="cpHero"><div class="cpArt" style="background-image:url('+(CARD_IMAGES[b.card]||"")+');filter:hue-rotate(-40deg) saturate(1.4) brightness(.8)"></div>'
+  +'<div class="cpCopy"><span class="cpTag">❓ シークレット</span><h2>？？？</h2><div class="cpHp">HP ？？？</div></div></div>'
+  +'<div class="cpActs"><button type="button" class="cpAct cpGold cpDeck" onclick="xmDayStart(1)">⚔　挑戦する</button></div>'
+  +'<div class="xdRew"><b>🎁 はじめて勝つと（プレゼントボックスに届く）</b>'+(xmDayOld()?'💎3,000':'聖夜の帝王 ホーリーナイト（CR）・神狂鐘（UR）')+'<br>💎2,512・🔔ベル券×30'+(gotS?'<br><span>✅ 獲得ずみ</span>':'')+'</div></section>':'')}
+function xmDayStart(sec){const e=eventById("xmday");if(sec&&!T().xmDay)return;if(!e||!eventInPeriod(e)){log2Toast("開催期間ではありません");return}
  eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;raidCtx=null;rankCtx=null;
- const b=e.boss,line=String(b.line||"");
- prematch({...b,id:"ev_xmday",deck:[...b.deck],tagline:line.replace(/[「」]/g,""),bossCard:b.card,bossLine:line})}
-function xmDayResult(won){if(!(S&&S.opp&&S.opp.id==="ev_xmday"))return;xmCutEnd();if(!won||T().xmDay)return;
- const r=eventById("xmday").reward;ttSet("xmDay",1);try{titleCheck()}catch(x){}
- presentSend({id:"xmday_win",title:"聖夜の最強ボス戦 クリア報酬",msg:"聖夜の帝王 ホーリーナイトに勝利！",items:[{type:"card",id:"xm_hk",n:2},{type:"card",id:"xm_jb",n:2},{type:"crystal",n:r.crystal},{type:"ticket",kind:"bell",n:r.bell},{type:"icon",id:r.icon}]});
- setTimeout(()=>log2Toast("🎁 クリア報酬をプレゼントボックスに送りました"),900)}
+ const b=e.boss,line=sec?"「遊びは終わりだ。……ここからが、本当の聖夜だ」":String(b.line||"");
+ prematch({...b,...(sec?e.secret:{}),id:sec?"ev_xmday_s":"ev_xmday",deck:[...b.deck],tagline:line.replace(/[「」]/g,""),bossCard:b.card,bossLine:line})}
+function xmDayResult(won){const id=S&&S.opp&&String(S.opp.id||"");if(id!=="ev_xmday"&&id!=="ev_xmday_s")return;xmCutEnd();if(!won)return;
+ const r=eventById("xmday").reward,bell={type:"ticket",kind:"bell",n:r.bell},cr={type:"crystal",n:r.crystal},cards=[{type:"card",id:"xm_hk",n:1},{type:"card",id:"xm_jb",n:1}];
+ if(id==="ev_xmday"){if(T().xmDay)return;ttSet("xmDay",1);ttSet("xmDayV",2);try{titleCheck()}catch(x){}
+  presentSend({id:"xmday_win2",title:"聖夜の最強ボス戦 クリア報酬",msg:"聖夜の帝王 ホーリーナイトに勝利！",items:[...cards,cr,bell,{type:"icon",id:r.icon}]})}
+ else{if(T().xmDayS)return;const old=xmDayOld();ttSet("xmDayS",1);
+  presentSend({id:"xmday_secret",title:"聖夜の最強ボス戦 シークレット報酬",msg:"本気のホーリーナイトに勝利！",items:[...(old?[{type:"crystal",n:3000}]:cards),cr,bell]})}
+ setTimeout(()=>log2Toast("🎁 報酬をプレゼントボックスに送りました"),900)}
 /* ===== お正月「謹賀新年 福来たる」（12/31〜1/10） =====
    ・ボス：メェ〜ジン／シシマイオー（ふつう・覚醒）。勝つと🧧お年玉袋と🎲サイコロ（サイコロは1日5個まで）
    ・すごろく：30マス。止まったマスの報酬。ゴールで新春開運パックのCR（全部持っていれば💎500）。何周でもできる
