@@ -2509,7 +2509,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.69.0</div>
+ <div class="tVer" id="tVer">ver.5.69.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3191,7 +3191,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.69.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.69.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5099,12 +5099,12 @@ function renderMenuLock(){try{titleCheck(!isIntroDone())}catch(e){}renderWheel()
      start:"2026-10-01", end:"2026-10-31" … 期間外は一覧に出ない・挑戦できない
      period を書くとその文字を出す。省略すると「〜10/31まで」か「常設」を自動で出す */
 const EVENTS=[
- // ===== 12/24〜12/31「聖夜の最強ボス戦」：単発。ボスはHP20000・デッキ60枚。6ターン目に必ず神狂鐘。3体の召喚でカットイン =====
+ // ===== 12/24〜12/31「聖夜の最強ボス戦」：単発。ボスはHP30000・デッキ60枚。6ターン目に必ず神狂鐘。3体の召喚でカットイン =====
  {id:"xmday",kind:"xmday",open:true,icon:"👑",tag:"12/31まで",art:"bgxmday.webp",
   name:"聖夜の最強ボス戦",title:"聖夜の最強ボス戦",sub:"クリスマスだけの最強ボス",period:"12/31まで",
   theme:["#5a0a1a","#0a0406"],accent:"#ffe27a",start:"2026-12-24",end:"2026-12-31",
   desc:"クリスマスの夜、覚醒サンタ・クロースと覚醒サンタ・マックロースが手を組み、聖夜の帝王ホーリーナイトを呼び出した。何回でも挑戦できる。",
-  boss:{name:"聖夜の帝王 ホーリーナイト",card:"xm_hk",line:"「ひれ伏せ。今宵の主役は、この帝王だ」",tagline:"聖夜の最強ボス",hp:20000,aggro:1.3,smart:1,jbTurn:6,deck:["xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm_hk_b", "xm_hk_b", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "xm_hk_b", "b2f19", "xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm_jb", "xm_jb", "xm_jb", "xm18", "xm19", "xm19", "xm_hk_b", "xm_jb", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},
+  boss:{name:"聖夜の帝王 ホーリーナイト",card:"xm_hk",line:"「ひれ伏せ。今宵の主役は、この帝王だ」",tagline:"聖夜の最強ボス",hp:30000,aggro:1.3,smart:1,jbTurn:6,deck:["xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm_hk_b", "xm_hk_b", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "xm_hk_b", "b2f19", "xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm_jb", "xm_jb", "xm_jb", "xm18", "xm19", "xm19", "xm_hk_b", "xm_jb", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},
   reward:{crystal:2512,bell:30,title:"t_xmday",icon:"xm_hk",cards:{xm_hk:2,xm_jb:2}}},
  // ===== お正月（12/31〜1/10）=====
  {id:"newyear",kind:"boss",open:true,icon:"🎍",tag:"お正月",ticket:"otoshi",gachaPack:104,art:"bgnewyear.webp",
@@ -8443,11 +8443,13 @@ function b3EffHtml(c,side){const t=String(c.text||"");if(!(c.link||c.chain)||!si
  if(c.chain){h=h.replace(/((?:ほかのチェインが)?1体：[^／。]*)/,m=>'<span class="b3cond c'+(n>=1?" on":"")+'">'+(n>=1?"⛓️ ":"")+m+'</span>');
   h=h.replace(/(2体：[^。]*)/,m=>'<span class="b3cond c'+(n>=2?" on":"")+'">'+(n>=2?"⛓️ ":"")+m+'</span>')}
  return h}
+// 凍結の相手えらび：このターンに自分のモンスターで倒せる相手は、凍結しても意味がないので後回し
+function frzKillable(m,sd,side){const mine=side=="p"?S.pb:S.cb;return mine.some(x=>x&&!isFrozen(x)&&x.uid!==m.uid&&at(x,side)>=df(m,sd))}
 function b2Best(B,side,f){let bi=-1,bv=-1e9;B.forEach((m,i)=>{if(m&&(!f||f(m))){const v=at(m,side)+df(m,side)*0.3+(m.cost||0)*200;if(v>bv){bv=v;bi=i}}});return bi}
 // 1体を選ぶ効果（凍結・感電・破壊・ATKを下げる・守護をなくす・味方の強化）。choose=true のときは pick で選ぶ（自分はタップ・CPUは自動・フレンドは相手が選ぶ）
 function b2Target(a,side,MB,EB,okKill){const os=b2Other(side);
  switch(a.a){
-  case"freeze":if(a.t=="all"||a.t=="rand")return null;return {kind:"enemy",n:a.t=="two"?2:1,valid:(m,sd)=>sd==os,score:(m,sd)=>(isFrozen(m)?-5000:0)+at(m,sd),apply:(sd,i)=>applyFreeze(sd,i,a._nm)};
+  case"freeze":if(a.t=="all"||a.t=="rand")return null;return {kind:"enemy",n:a.t=="two"?2:1,valid:(m,sd)=>sd==os,score:(m,sd)=>(isFrozen(m)?-5000:0)+at(m,sd)-(frzKillable(m,sd,side)?6000:0),apply:(sd,i)=>applyFreeze(sd,i,a._nm)};
   case"shock":if(a.t=="all")return null;return {kind:"enemy",n:1,valid:(m,sd)=>sd==os,score:(m,sd)=>((m.shock||0)>=a.x?-5000:0)+at(m,sd)+(m.cost||0)*200,apply:(sd,i)=>applyShock(sd,i,a.x,a._nm)};
   case"kill":return {kind:"enemy",n:1,valid:(m,sd)=>sd==os&&okKill(m),score:(m,sd)=>at(m,sd)+df(m,sd)*0.3+(m.cost||0)*200-(m.shock||0)*0.8,apply:(sd,i)=>{const m=b2B(sd)[i];if(m){log(a._nm+"：「"+m.name+"」を破壊");if(side=="p"&&a._src&&(a._src.baseId||a._src.id)=="hn14"&&!FM.on)try{ttSet("hnBatto",1)}catch(e){}boomKill(sd,i)}}};
   case"killHeal":return {kind:"enemy",n:1,valid:(m,sd)=>sd==os&&okKill(m),score:(m,sd)=>at(m,sd)*1.5+df(m,sd)*0.3,apply:(sd,i)=>{const m=b2B(sd)[i];if(m){const v=at(m,sd);log(a._nm+"：「"+m.name+"」を破壊してHP+"+v);boomKill(sd,i);healHero(side,v)}}};
@@ -11239,7 +11241,7 @@ function zrSay(n){if(!zrOn())return;S.zrSaid=S.zrSaid||{};if(S.zrSaid[n]&&!ZR_LI
 
 
 /* ===== 12/24〜12/31「聖夜の最強ボス戦」 =====
-   単発。何回でも挑戦できる。ボス：HP20000・デッキ60枚。ボスの6ターン目は必ず神狂鐘を使う（opp.jbTurn）。
+   単発。何回でも挑戦できる。ボス：HP30000・デッキ60枚。ボスの6ターン目は必ず神狂鐘を使う（opp.jbTurn）。
    ボスが 覚醒サンタ・クロース／覚醒サンタ・マックロース／ホーリーナイト を出すたびに全画面カットイン（xmCutIn）。
    はじめて勝つと：ホーリーナイト×2・神狂鐘×2・💎2512・🔔ベル券30・称号「聖夜の覇者」・アイコン。T().xmDay＝獲得ずみ */
 const XM_CUT={xm_santa_a:{img:"xm01_pr",tag:"召喚",ln:"「ほっほっほ……今夜のわしは、手加減せんぞ」",c:"#ffd24a",b1:"linear-gradient(90deg,#c0182a,#7a0a14)",b2:"#1f6a45"},
