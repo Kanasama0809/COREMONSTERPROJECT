@@ -2467,6 +2467,12 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .nyOmiTx{font-size:12px;color:#f3d9d9;line-height:1.6}
 .nyFukuBn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:14px;background:linear-gradient(120deg,#b0182a,#e0a020);color:#fff;font:inherit;text-align:left;position:relative}
 .nyFukuBn b{font-size:16px}.nyFukuBn small{font-size:11px;opacity:.9}.nyFukuBn span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800}
+.xdRule{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:#ffffff14;font-size:12.5px;color:#ffe9b0}.xdRule b{color:#ffe27a}
+.xdList{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.xdRow{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#ffffff10;opacity:.6}
+.xdRow.now{opacity:1;background:linear-gradient(90deg,#7a1a2a,#2a0a10);box-shadow:0 0 0 1.5px #ffe27a}.xdRow.done{opacity:.85}
+.xdArt{width:52px;height:52px;border-radius:10px;background:#000 center/cover;flex:0 0 auto}.xdTx{flex:1;display:flex;flex-direction:column}.xdTx small{font-size:11px;color:#f3c9c9}.xdTx b{font-size:14px}
+.xdMk{font-size:20px}.xdGo{width:100%;margin:4px 0 10px}.xdClear{text-align:center;font-weight:900;color:#ffe27a;font-size:17px;margin:8px 0 12px}
+.xdRew{padding:10px 12px;border-radius:12px;background:#ffffff10;font-size:12.5px;line-height:1.7}.xdRew b{display:block;color:#ffe27a}.xdRew span{color:#9fe8a8}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2477,7 +2483,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.68.2</div>
+ <div class="tVer" id="tVer">ver.5.68.3</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3159,7 +3165,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.68.2</div>
+  <div class="aboutVer" id="aboutVer">ver.5.68.3</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3918,6 +3924,7 @@ const BOSS_CARDS=[
  {"type": "monster", "id": "ny_sm_a", "name": "覚醒 獅子舞 シシマイオー", "sortName": "かくせいししまいししまいおー", "cost": 8, "atk": 6000, "def": 5000, "text": "突撃。二回攻撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1500", "rarity": "UR", "charge": 1, "double": 1, "onActs": [{"a": "buffAll", "atk": 1500, "others": 1}], "imgOf": "ny02cr"},
  {"type": "monster", "id": "xm_santa_a", "name": "覚醒 サンタ・クロース", "sortName": "かくせいさんたくろーす", "cost": 8, "atk": 5500, "def": 5500, "text": "突撃。登場時、相手のモンスター全てを【凍結】する", "charge": 1, "onActs": [{"a": "freeze", "t": "all"}], "rarity": "UR", "imgOf": "xm01cr"},
  {"type": "monster", "id": "xm_mac_a", "name": "覚醒 サンタ・マックロース", "sortName": "かくせいさんたまっくろーす", "cost": 8, "atk": 5500, "def": 5000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる", "onActs": [{"a": "discardEnemy", "n": 2}], "rarity": "UR", "imgOf": "xm11cr"},
+ {"type": "monster", "id": "xm_king", "name": "聖夜の王 ノエル", "sortName": "せいやのおうのえる", "cost": 8, "atk": 7000, "def": 7000, "text": "突撃。二回攻撃。登場時、相手のモンスター全てを【凍結】する", "charge": 1, "double": 1, "onActs": [{"a": "freeze", "t": "all"}], "rarity": "UR", "imgOf": "xm01_pr"},
  /* 11/11 協力バトルの特別ボス「禁断の召喚士 ゾロ目」だけが使うカード */
  {"type": "monster", "id": "zr_zorome", "codexSeen": 1, "name": "禁断の召喚士 ゾロ目", "sortName": "きんだんのしょうかんしぞろめ", "cost": 1, "atk": 1111, "def": 1111, "text": "登場時、このモンスター以外の自分のコスト1のモンスターを全て破壊する。その後、自分の山札からコスト11のカードを1枚ランダムに手札に加える", "onActs": [{"a": "zoromeTutor"}], "rarity": "UR"},
  {"type": "monster", "id": "zr_ichi", "codexSeen": 1, "name": "イチイチ兵", "sortName": "いちいちへい", "cost": 1, "atk": 1111, "def": 1111, "text": "破壊された時、自分の山札を1枚ドローする", "deathActs": [{"a": "draw", "n": 1}], "rarity": "R"},
@@ -5064,6 +5071,17 @@ function renderMenuLock(){try{titleCheck(!isIntroDone())}catch(e){}renderWheel()
      start:"2026-10-01", end:"2026-10-31" … 期間外は一覧に出ない・挑戦できない
      period を書くとその文字を出す。省略すると「〜10/31まで」か「常設」を自動で出す */
 const EVENTS=[
+ // ===== 12/25だけ「聖夜の最強決戦」：4連戦。ボスはHP30000・デッキ60枚・毎ターン2枚ドロー =====
+ {id:"xmday",kind:"xmday",open:true,icon:"👑",tag:"12/25だけ",art:"bgxmas.webp",
+  name:"聖夜の最強決戦",title:"聖夜の最強決戦",sub:"12/25だけの4連戦",period:"12/25だけ",
+  theme:["#5a0a1a","#0a0406"],accent:"#ffe27a",start:"2026-12-25",end:"2026-12-25",
+  desc:"クリスマスの夜、歴代のボスがよみがえった。覚醒サンタ・クロース、覚醒サンタ・マックロース、2人のタッグ、そして最後に現れる「聖夜の王」。ボスはみんなHP30000・デッキ60枚・毎ターン2枚ドロー。負けても、その戦いから何度でもやり直せる。",
+  stages:[
+   {name:"覚醒 サンタ・クロース",card:"xm_santa_a",img:"xm01_pr",line:"「今夜のわしは、手加減せんぞ」",deck:["xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm10", "xm10", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "b2f19", "b2f19", "xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm10", "xm10", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "b2f19", "b2f19"]},
+   {name:"覚醒 サンタ・マックロース",card:"xm_mac_a",img:"xm11_pr",line:"「聖夜ごと、まっくろに塗りつぶしてやる」",deck:["xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm17", "xm17", "xm18", "xm18", "xm19", "xm19", "xm20", "xm20", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther", "xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm17", "xm17", "xm18", "xm18", "xm19", "xm19", "xm20", "xm20", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},
+   {name:"サンタ・クロース＆マックロース",card:"xm_santa_a",img:"xm11_pr",line:"「「今夜だけは、手を組むとしよう」」",deck:["xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm10", "xm10", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "b2f19", "b2f19", "xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm17", "xm17", "xm18", "xm18", "xm19", "xm19", "xm20", "xm20", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},
+   {name:"聖夜の王 ノエル",card:"xm_king",img:"xm_king",line:"「よくぞここまで来た。――最後の贈り物は、敗北だ」",deck:["xm_king", "xm_king", "xm_king", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm10", "xm10", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "b2f19", "b2f19", "xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm17", "xm17", "xm18", "xm18", "xm19", "xm19", "xm20", "xm20", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]}],
+  hp:30000,reward:{crystal:2512,bell:30,title:"t_xmday",icon:"xm_king"}},
  // ===== お正月（12/31〜1/10）=====
  {id:"newyear",kind:"boss",open:true,icon:"🎍",tag:"お正月",ticket:"otoshi",gachaPack:104,art:"bgnewyear.webp",
   name:"謹賀新年 福来たる",title:"謹賀新年 福来たる",sub:"ボスバトル・すごろく・おみくじ",
@@ -5438,6 +5456,7 @@ function renderEventDetail(){
  if(e.kind=="coop")return renderCoopDetail(e);
  if(e.kind=="zsolo")return renderZsoloDetail(e);
  if(e.kind=="bonnoon")return renderBonDetail(e);
+ if(e.kind=="xmday")return renderXmDayDetail(e);
  const tk=eventTicket(e),got=ticketToday(tk),cap=(e.reward&&e.reward.dailyCap)||0;
  const capOver=cap&&got>=cap;
  const misN=evMisVis(e).length,misReady=evMisVis(e).filter(m=>!evMisGot(e,m)&&evMisProg(e,m)>=m.goal).length;
@@ -8026,7 +8045,7 @@ function fmPlayFx(list){(list||[]).forEach(f=>{if(f.id<=(FM.fxSeen||0))return;FM
 // 相手（ゲスト）のターン：届いた操作を順に実行する
 async function remoteTurn(){if(!S||S.over)return;
  S.active="c";S.cDef2=false;S.cDefBonus=0;S.cShield=false;S.pOnce=false;S.cOnce=false;
- resetBoard("c");draw("c");S.phase="main1";log("ターン"+turnTotal()+"　"+FM.oppName+"のターン");phaseCutIn("main1","c");S.ccost=S.max;render();
+ resetBoard("c");draw("c");if(S.opp&&S.opp.draw2)draw("c",true);S.phase="main1";log("ターン"+turnTotal()+"　"+FM.oppName+"のターン");phaseCutIn("main1","c");S.ccost=S.max;render();
  for(let k=0;k<200;k++){
   if(!S||S.over||!FM.on)return;
   const a=await fmNextAction();
@@ -8852,6 +8871,7 @@ const TITLES=[
  {id:"t_tm2",name:"悪魔の契約",c:"silver",cond:"憤怒の魔王 サタンに勝つ",ok:()=>!!T().tmSa},
  {id:"t_tm3",name:"審判を越えし者",c:"rainbow",cond:"覚醒 ミカエルと覚醒 サタンの両方に勝つ",ok:()=>!!(T().tmMiA&&T().tmSaA)},
  {id:"t_tm4",name:"天魔の収集家",c:"gold",cond:"天魔パックのカードを全部集める（CRはのぞく）",ok:()=>ttAll(c=>c.tm&&c.pack===102&&c.rarity!="CR")},
+ {id:"t_xmday",name:"聖夜の覇者",c:"rainbow",cond:"12/25だけの「聖夜の最強決戦」で、聖夜の王 ノエルに勝つ",ok:()=>!!T().xmDay},
  {id:"t_ny1",name:"ひつじの夢",c:"silver",cond:"覚醒 メェ〜ジンに勝つ",ok:()=>!!T().nyMeA},
  {id:"t_ny2",name:"獅子舞の福",c:"silver",cond:"覚醒 獅子舞 シシマイオーに勝つ",ok:()=>!!T().nySmA},
  {id:"t_ny3",name:"福来たる",c:"gold",cond:"覚醒 メェ〜ジンと覚醒 シシマイオーの両方に勝つ",ok:()=>!!(T().nyMeA&&T().nySmA)},
@@ -11187,6 +11207,35 @@ function bigCut(c){if(!c)return;const f=$("bossFlash"),bc=$("bossCut");if(!f||!b
 function zrSay(n){if(!zrOn())return;S.zrSaid=S.zrSaid||{};if(S.zrSaid[n]&&!ZR_LINES[n].again)return;S.zrSaid[n]=1;
  bossSayShow(n);if(FM.on&&FM.role=="host")fmFx("say",[n])}
 
+
+/* ===== 12/25だけ「聖夜の最強決戦」 =====
+   4連戦。勝つと次の戦いへ進む。負けたら同じ戦いからやり直し（何回でも）。
+   ボス：HP30000・デッキ60枚・毎ターン2枚ドロー（opp.draw2）。
+   最後の聖夜の王に、はじめて勝つと 💎2512・🔔ベル券30・称号「聖夜の覇者」・アイコン。
+   保存：cmXmDay {day,st}（st＝いま何戦目か 0〜4）／T().xmDay＝クリア済み */
+function xmDaySt(){try{const o=JSON.parse(store.get("cmXmDay")||"{}");if(o.day===todayStr())return o}catch(e){}return{day:todayStr(),st:0}}
+function xmDaySave(o){store.set("cmXmDay",JSON.stringify(o))}
+let xmDayFight=-1;
+function xmDayImg(st){return CARD_IMAGES[st.img]||CARD_IMAGES[st.card]||""}
+function renderXmDayDetail(e){const o=xmDaySt(),cl=!!T().xmDay,n=e.stages.length;
+ let list='';e.stages.forEach((st,i)=>{const done=i<o.st,now=i==o.st;
+  list+='<div class="xdRow'+(done?' done':'')+(now?' now':'')+'"><div class="xdArt" style="background-image:url('+xmDayImg(st)+')"></div><div class="xdTx"><small>'+(i+1)+'戦目'+(i==n-1?'・最後':'')+'</small><b>'+escH(st.name)+'</b></div><span class="xdMk">'+(done?'✅':now?'⚔️':'🔒')+'</span></div>'});
+ const all=o.st>=n;
+ $("evdBody").innerHTML='<p class="cpEye">CHRISTMAS DAY ONLY</p><p class="cpIntro">'+escH(e.desc)+'</p>'
+  +'<div class="xdRule"><b>ボスはみんな</b>　HP 30,000・デッキ60枚・毎ターン2枚ドロー</div>'
+  +'<div class="xdList">'+list+'</div>'
+  +(all?'<div class="xdClear">👑 4連戦クリア！ おめでとう！</div>':'<button type="button" class="gold evGoBtn xdGo" onclick="xmDayStart()">⚔ '+(o.st+1)+'戦目に挑む：'+escH(e.stages[o.st].name)+'</button>')
+  +'<div class="xdRew"><b>🎁 聖夜の王に勝つと（はじめての1回）</b>💎2,512・🔔ベル券×30<br>称号「聖夜の覇者」・聖夜の王のアイコン'+(cl?'<br><span>✅ 獲得ずみ</span>':'')+'</div>'}
+function xmDayStart(){const e=eventById("xmday");if(!e||!eventInPeriod(e)){log2Toast("開催期間ではありません");return}
+ const o=xmDaySt();if(o.st>=e.stages.length)return;const st=e.stages[o.st];
+ eventBattleId=null;storyContext=null;drCtx=null;draftCtx=null;towerCtx=null;aucCtx=null;raidCtx=null;rankCtx=null;xmDayFight=o.st;
+ const line=String(st.line||"");
+ prematch({id:"ev_xmday_"+o.st,name:st.name,hp:e.hp,deck:[...st.deck],draw2:1,aggro:1.3,smart:1,tagline:line.replace(/[「」]/g,""),bossCard:st.img&&CARD_IMAGES[st.img]?st.img:st.card,bossLine:line})}
+function xmDayResult(won){if(!(S&&S.opp&&String(S.opp.id||"").startsWith("ev_xmday_")))return;const i=xmDayFight;xmDayFight=-1;if(!won||i<0)return;
+ const e=eventById("xmday"),o=xmDaySt();if(o.st!==i)return;o.st=i+1;xmDaySave(o);
+ if(o.st>=e.stages.length&&!T().xmDay){ttSet("xmDay",1);const r=e.reward;
+  setTimeout(()=>{addCrystal(r.crystal,"聖夜の最強決戦 クリア");addTicket(r.bell,"聖夜の最強決戦 クリア","bell");unlockIcon(r.icon);try{titleCheck()}catch(x){}},700)}
+ else if(o.st<e.stages.length)setTimeout(()=>log2Toast("⚔️ "+o.st+"戦目クリア！ 次は「"+e.stages[o.st].name+"」"),900)}
 /* ===== お正月「謹賀新年 福来たる」（12/31〜1/10） =====
    ・ボス：メェ〜ジン／シシマイオー（ふつう・覚醒）。勝つと🧧お年玉袋と🎲サイコロ（サイコロは1日5個まで）
    ・すごろく：30マス。止まったマスの報酬。ゴールで新春開運パックのCR（全部持っていれば💎500）。何周でもできる
@@ -11376,7 +11425,7 @@ function cpuPlan(cc){S.cpuCC=cc;
  return best.sort((a,b)=>(a.mon-b.mon)||(b.v-a.v))}   // 呪文（除去など）→ 強いモンスターの順
 async function cpuTurn(){if(!S||S.over)return;
  S.active="c";S.cDef2=false;S.cDefBonus=0;S.cShield=false;S.pOnce=false;S.cOnce=false;
- log("ターン"+turnTotal()+"　"+((S.opp&&S.opp.name)?fillText(S.opp.name):"相手")+"のターン");resetBoard("c");draw("c");S.phase="main1";phaseCutIn("main1","c");render();await sleep(phaseOn()?1100:800);
+ log("ターン"+turnTotal()+"　"+((S.opp&&S.opp.name)?fillText(S.opp.name):"相手")+"のターン");resetBoard("c");draw("c");if(S.opp&&S.opp.draw2)draw("c",true);S.phase="main1";phaseCutIn("main1","c");render();await sleep(phaseOn()?1100:800);
  await jpTurn("c");if(!S||S.over)return;
  let cc=S.max;
  if(S.opp&&S.opp.zorome){cc=await zoromeAI(cc);if(!S||S.over)return;
@@ -11428,6 +11477,7 @@ function result(w){if(!S||S.over)return;S.over=true;pending=null;render();
  try{rankOnResult(w===true)}catch(e){}
  if(S.opp&&S.opp.id==="ev_zorome_solo"){zsoloResult(w===true);return}
  try{nyResultHook(w===true)}catch(e){}
+ try{xmDayResult(w===true)}catch(e){}
  if(storyContext){
   const ctx=storyContext;
   if(w===true){
