@@ -2509,7 +2509,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.68.7</div>
+ <div class="tVer" id="tVer">ver.5.68.8</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3191,7 +3191,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.68.7</div>
+  <div class="aboutVer" id="aboutVer">ver.5.68.8</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -11252,7 +11252,7 @@ async function xmForceJb(cc){   // ボスの6ターン目：神狂鐘を必ず�
  const c=S.ch[i],cost=Math.min(cc,ec(c,"c"));castCpu({c,idx:i,cost});render();await sleep(900);return cc-cost}
 function xmCutEnd(){const el=$("xmCut");if(xmCutT){clearTimeout(xmCutT);xmCutT=null;gWaitN=Math.max(0,gWaitN-1)}if(el)el.className="xmCut"}
 function renderXmDayDetail(e){const b=e.boss,got=!!T().xmDay;
- $("evdBody").innerHTML='<p class="cpEye">CHRISTMAS DAY ONLY</p><p class="cpIntro">'+escH(e.desc)+'</p>'
+ $("evdBody").innerHTML='<p class="cpEye">クリスマス限定の最強ボス</p><p class="cpIntro">'+escH(e.desc)+'</p>'
   +'<section class="cpCard"><div class="cpHero"><div class="cpArt" style="background-image:url('+(CARD_IMAGES[b.card]||"")+')"></div>'
   +'<div class="cpCopy"><span class="cpTag">👑 12/31まで</span><h2>'+escH(b.name)+'</h2><div class="cpHp">HP '+b.hp.toLocaleString()+'</div></div></div>'
   
