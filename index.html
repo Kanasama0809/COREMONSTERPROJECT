@@ -2477,7 +2477,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.68.0</div>
+ <div class="tVer" id="tVer">ver.5.68.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3159,7 +3159,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.68.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.68.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3268,7 +3268,7 @@ const TREE_BASE_URL="https://raw.githubusercontent.com/Kanasama0809/COREMONSTERP
 ["lk01", "lk01cr", "lk02", "lk02cr", "lk03", "lk03cr", "lk04", "lk05", "lk06", "lk07", "lk08", "lk09", "lk10", "lk11", "lk12", "lk13", "lk14", "lk15", "lk16", "lk17", "lk18", "lk19", "lk20", "lk21", "lk22", "lk23", "lk24", "lk25", "lk26", "lk27", "lk28", "lk29", "lk30", "lk31", "lk32", "lk33", "lk34", "lk35", "lk36", "lk37", "lk38", "lk39", "lk40", "lk41", "lk42", "lk43", "lk44", "lk45", "lk46", "lk47", "lk48", "lk49", "lk50"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});
 ["xm01", "xm02", "xm03", "xm04", "xm05", "xm06", "xm07", "xm08", "xm09", "xm10", "xm11", "xm12", "xm13", "xm14", "xm15", "xm16", "xm17", "xm18", "xm19", "xm20", "xm01cr", "xm11cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.xm01_pr=TREE_BASE_URL+"pr-santa.webp";
 ["s3a1", "s3a2", "s3a3", "s3a4", "s3a5", "s3d1", "s3d2", "s3d3", "s3d4", "s3d5", "tm01", "tm02", "tm03", "tm04", "tm05", "tm06", "tm07", "tm08", "tm09", "tm10", "tm11", "tm12", "tm13", "tm14", "tm15", "tm16", "tm17", "tm18", "tm19", "tm20", "tm10cr", "tm20cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 天魔（12/1）
-["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
+["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";CARD_IMAGES.ny01_pr=TREE_BASE_URL+"pr-meejin.webp";CARD_IMAGES.ny02_pr=TREE_BASE_URL+"pr-shishimai.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
 CARD_IMAGES.s3a5_pr=TREE_BASE_URL+"pr-michael.webp";CARD_IMAGES.s3d5_pr=TREE_BASE_URL+"pr-satan.webp";   // 天魔のプレミアム
 CARD_IMAGES.xm11_pr=TREE_BASE_URL+"pr-mackrose.webp";   // クリスマスパック（11/25）・プレミアム
 const TREE_IMAGES={base:TREE_BASE_URL+"tree_base.webp",N:TREE_BASE_URL+"tree_n.webp",R:TREE_BASE_URL+"tree_r.webp",SR:TREE_BASE_URL+"tree_sr.webp",UR:TREE_BASE_URL+"tree_ur.webp",CR:TREE_BASE_URL+"tree_cr.webp"};
@@ -3405,6 +3405,8 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "ny01cr", "name": "メェ〜ジン", "sortName": "めぇーじん", "cost": 7, "atk": 4000, "def": 5500, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターンの初めに、自分のHPを+1000する", "rarity": "CR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny01", "lore": "「よい夢を見た者には、よい一年が来る。……さあ、目を閉じてごらん」"},
 {"type": "monster", "id": "ny02cr", "name": "獅子舞 シシマイオー", "sortName": "ししまいししまいおー", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1000", "rarity": "CR", "charge": 1, "onActs": [{"a": "buffAll", "atk": 1000, "others": 1}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny02", "lore": "「ガブッとかまれりゃ、厄も逃げる！ 今年いちばんの福、持っていきな！」"},
 {"type": "monster", "id": "ny03cr", "name": "除夜の王 ボンノーン", "sortName": "じょやのおうぼんのーん", "cost": 8, "atk": 5500, "def": 6000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる。自分のHPを+1000する", "rarity": "CR", "onActs": [{"a": "discardEnemy", "n": 2}, {"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny03", "lore": "「百八つの煩悩、ひとつ残らず鳴らしてやろう。――おまえの分も、な」"},
+{"type": "monster", "id": "ny01_pr", "name": "メェ〜ジン", "sortName": "めぇーじん", "cost": 7, "atk": 4000, "def": 5500, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターンの初めに、自分のHPを+1000する", "rarity": "CR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 1000}], "pack": 0, "promo": 1, "baseId": "ny01", "lore": "「眠りは、いちばんやさしい加護じゃ。――今年も、よい夢を」", "premium": 1},
+{"type": "monster", "id": "ny02_pr", "name": "獅子舞 シシマイオー", "sortName": "ししまいししまいおー", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1000", "rarity": "CR", "charge": 1, "onActs": [{"a": "buffAll", "atk": 1000, "others": 1}], "pack": 0, "promo": 1, "baseId": "ny02", "lore": "「お祭りは終わらねえ！ 福がほしけりゃ、ついてきな！」", "premium": 1},
 {"type": "item", "id": "ny_it_shard", "name": "かけら×30", "sortName": "かけら", "cost": 0, "rarity": "N", "text": "かけらが30もらえる", "pack": 104, "gItem": {"shard": 30}, "w": 37, "itemTag": "かけら"},
 {"type": "item", "id": "ny_it_crys", "name": "クリスタル×50", "sortName": "くりすたる", "cost": 0, "rarity": "N", "text": "クリスタルが50もらえる", "pack": 104, "gItem": {"crystal": 50}, "w": 15, "itemTag": "クリスタル"},
 {"id": "hn01_pr", "type": "monster", "cost": 7, "name": "桜の勇者 ハヤテ", "rarity": "CR", "atk": 4500, "def": 4000, "text": "突撃。【連撃2】ATK+1000／【連撃3】ATK+2000にする／【連撃4】さらに二回攻撃を得る", "charge": 1, "pas": [{"if": "ren2", "atk": 1000}, {"if": "ren3", "atk": 1000}, {"if": "ren4", "renDbl": 1}], "pack": 0, "b5": 1, "sortName": "さくらのゆうしゃはやて", "promo": 1, "baseId": "hn01", "premium": 1, "lore": "「この刀は、だれかを斬るためじゃない。――桜を、明日も咲かせるためだ」"},
@@ -6267,7 +6269,9 @@ const PREMIUM=[{id:"pm_komoku",card:"komoku_pr",price:3000,name:"木の勇者 �
  {id:"pm_mackrose",card:"xm11_pr",price:3000,name:"サンタ・マックロース",title:"t_xmpr_mac"},
  {id:"pm_michael",card:"s3a5_pr",price:3000,name:"大天使長 ミカエル",title:"t_tmpr_mi",need:()=>!!(T().tmMiA&&T().tmSaA)},   // 天魔：プロモCR×2＋アイコン＋起動画面。覚醒ミカエルと覚醒サタンの両方に勝つと並ぶ
  {id:"pm_satan",card:"s3d5_pr",price:3000,name:"憤怒の魔王 サタン",title:"t_tmpr_sa",need:()=>!!(T().tmMiA&&T().tmSaA)},
- {id:"pm_hayate",card:"hn01_pr",price:3000,name:"桜の勇者 ハヤテ",title:"t_hnpr_hayate",need:()=>storyChDone(15)}];   // ストーリー第15章をクリアすると並ぶ
+ {id:"pm_hayate",card:"hn01_pr",price:3000,name:"桜の勇者 ハヤテ",title:"t_hnpr_hayate",need:()=>storyChDone(15)},
+ {id:"pm_meejin",card:"ny01_pr",price:3000,name:"メェ〜ジン",title:"t_nypr_me",need:()=>!!(T().nyMeA&&T().nySmA)},   // お正月：覚醒ボス2体に勝つと並ぶ
+ {id:"pm_shishimai",card:"ny02_pr",price:3000,name:"獅子舞 シシマイオー",title:"t_nypr_sm",need:()=>!!(T().nyMeA&&T().nySmA)}];   // ストーリー第15章をクリアすると並ぶ
 function premiumGot(){try{return JSON.parse(store.get("cmPremium")||"[]")||[]}catch(e){return[]}}
 function premiumList(){return PREMIUM.filter(x=>!x.need||x.need())}
 function buyPremium(pid){const x=PREMIUM.find(q=>q.id==pid);if(!x||premiumGot().includes(pid))return;if(crystal<x.price){sfx("no");log2Toast("💎が足りません（"+x.price.toLocaleString()+"必要）");return}
@@ -6288,7 +6292,8 @@ const KISE_SETS=[
  {id:"set_xm11pr",name:"プレミアム サンタ・マックロース セット",c:"#d04aff",mat:{id:"m_xm11pr",name:"紫電の夜",bg:"mat-xm11pr.webp"},slv:{id:"s_xm11pr",name:"稲妻のプレゼント",img:"slv-xm11pr.webp"},icon:"xm11_pr",cr:1500,sd:3000},
  // ヒノモト（12/31）：ハヤテ・オボロのCR版
  {id:"set_hayate",name:"桜の勇者 ハヤテ セット",c:"#ff8ab0",mat:{id:"m_hayate",name:"桜の城下町",bg:"mat-hayate.webp"},slv:{id:"s_hayate",name:"桜と二本の刀",img:"slv-hayate.webp"},icon:"hn01cr",cr:1500,sd:3000},
- {id:"set_oboro",name:"将軍 オボロ セット",c:"#f0c040",mat:{id:"m_oboro",name:"黄金の城",bg:"mat-oboro.webp"},slv:{id:"s_oboro",name:"金の扇",img:"slv-oboro.webp"},icon:"hn02cr",cr:1500,sd:3000}];
+ {id:"set_oboro",name:"将軍 オボロ セット",c:"#f0c040",mat:{id:"m_oboro",name:"黄金の城",bg:"mat-oboro.webp"},slv:{id:"s_oboro",name:"金の扇",img:"slv-oboro.webp"},icon:"hn02cr",cr:1500,sd:3000},
+ {id:"set_newyear",name:"お正月 セット",c:"#e0302a",mat:{id:"m_newyear",name:"初日の出",bg:"mat-newyear.webp"},slv:{id:"s_newyear",name:"門松",img:"slv-newyear.webp"},icon:"ny01cr",cr:1500,sd:3000}];
 const SLEEVES=[{id:"std",name:"いつもの",free:1}].concat(KISE_SETS.map(x=>({...x.slv,c:x.c})));
 const KISE_MATS=[{id:"none",name:"なし",free:1}].concat(KISE_SETS.map(x=>x.mat));
 // 絵のスリーブの色（ふちの色・絵）を用意する
@@ -6324,7 +6329,9 @@ const TITLE_SKINS=[{id:"std",name:"いつもの",free:1}].concat(Object.entries(
           {id:"t_xmpr_mac",name:"プレミアム サンタ・マックロース",img:CARD_IMAGES.xm11_pr||"",color:"#b45cff",fx:["blink","#e08aff",3,22],x:50},
           {id:"t_tmpr_mi",name:"プレミアム 大天使長 ミカエル",img:CARD_IMAGES.s3a5_pr||"",color:"#ffe27a",fx:["dn","#ffffff",5,26],x:50},
           {id:"t_tmpr_sa",name:"プレミアム 憤怒の魔王 サタン",img:CARD_IMAGES.s3d5_pr||"",color:"#ff4a4a",fx:["blink","#ff6a4a",3,22],x:50},
-          {id:"t_hnpr_hayate",name:"プレミアム 桜の勇者 ハヤテ",img:CARD_IMAGES.hn01_pr||"",color:"#ff8ab0",fx:["dn","#ffc0d8",5,26],x:50}]);
+          {id:"t_hnpr_hayate",name:"プレミアム 桜の勇者 ハヤテ",img:CARD_IMAGES.hn01_pr||"",color:"#ff8ab0",fx:["dn","#ffc0d8",5,26],x:50},
+          {id:"t_nypr_me",name:"プレミアム メェ〜ジン",img:CARD_IMAGES.ny01_pr||"",color:"#ffe08a",fx:["dn","#ffffff",5,26],x:50},
+          {id:"t_nypr_sm",name:"プレミアム 獅子舞 シシマイオー",img:CARD_IMAGES.ny02_pr||"",color:"#ff5a4a",fx:["blink","#ffd86a",3,22],x:50}]);
 function titleSetGot(x){return kiseHas(x.a,TITLE_SKINS)&&kiseHas(x.b,TITLE_SKINS)}
 function buyTitleSet(id,k){const x=TITLE_SETS.find(q=>q.id==id);if(!x||titleSetGot(x))return;const cr=k=="cr",p=cr?x.cr:x.sd;
  if((cr?crystal:shard)<p){sfx("no");log2Toast((cr?"💎":"🔹かけら")+"が足りません（"+p.toLocaleString()+"必要）");return}
