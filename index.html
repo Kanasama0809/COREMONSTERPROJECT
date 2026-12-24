@@ -2509,7 +2509,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.68.9</div>
+ <div class="tVer" id="tVer">ver.5.69.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3191,7 +3191,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.68.9</div>
+  <div class="aboutVer" id="aboutVer">ver.5.69.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -4594,13 +4594,13 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
  {id:"fuku_ume",pack:105,bg:"bgnewyear.webp",title:"福袋 梅",sub:"5枚・UR以上1枚確定（1日1回）",period:"1/10まで",start:"2026-12-31",end:"2027-01-10",dailyLimit:1,theme:["#c2335a","#2a0a16"],accent:"#ffc0d8",pulls:[{label:"5枚引く",count:5,cost:500,guarantee:["UR"]}]},
  {id:"fuku_take",pack:105,bg:"bgnewyear.webp",title:"福袋 竹",sub:"10枚・UR以上1枚確定（1回だけ）",period:"1/10まで",start:"2026-12-31",end:"2027-01-10",limit:1,theme:["#2a8a4a","#0a2010"],accent:"#bff0c8",pulls:[{label:"10枚引く",count:10,cost:1500,guarantee:["UR"]}]},
  {id:"fuku_matsu",pack:105,bg:"bgnewyear.webp",title:"福袋 松",sub:"10枚・CR1枚確定（1回だけ）",period:"1/10まで",start:"2026-12-31",end:"2027-01-10",limit:1,theme:["#b08a1a","#201806"],accent:"#ffe08a",pulls:[{label:"10枚引く",count:10,cost:3000,guarantee:["CR"]}]},
- {id:"xmas",pack:101,bg:"bgxmas.webp",title:"クリスマスパック",sub:"サンタ・クロースと闇の組織",whenEvent:true,whenEventId:"xmas",pity:{n:50,r:"CR",unowned:true},theme:["#7a1a2a","#140a10"],accent:"#ffe27a"},
+ {id:"xmas",pack:101,bg:"bgxmas.webp",title:"クリスマスパック",sub:"サンタ・クロースと闇の組織",whenEvent:true,whenEventId:["xmas","xmday"],pity:{n:50,r:"CR",unowned:true},theme:["#7a1a2a","#140a10"],accent:"#ffe27a"},
  {id:"makina",pack:98,art:"bnmakina.webp",title:"発明録パック",sub:"若き王子マキナと機巧島の発明",whenEvent:true,whenEventId:"makina",pity:{n:50,r:"CR",unowned:true},theme:["#8a5a1e","#1e140a"],accent:"#ffc15a"},
  {id:"shokuju",pack:95,title:"蝕樹パック",sub:"蝕樹のコモクと闇の森",whenEvent:true,whenEventId:"shokuju",pity:{n:50,r:"CR"},theme:["#4a1a6a","#100818"],accent:"#c29bff"},
  {id:"halloween",pack:91,title:"ハロウィンパック",sub:"パンプキングと仲間たち",whenEvent:true,whenEventId:"halloween",pity:{n:50,r:"CR"},theme:["#c2561a","#2a0c2a"],accent:"#ffb347"}
 ];
 function gachaById(id){return GACHAS.find(g=>g.id==id)||GACHAS[0]}
-function visibleGachas(){return GACHAS.filter(g=>{const p=PACKS.find(x=>x.id==g.pack);return p&&p.open&&gachaInPeriod(g)&&gachaLeft(g)>0&&(!g.whenEvent||eventsActive().length>0)&&(!g.whenEventId||eventsActive().some(e=>e.id==g.whenEventId))})}
+function visibleGachas(){return GACHAS.filter(g=>{const p=PACKS.find(x=>x.id==g.pack);return p&&p.open&&gachaInPeriod(g)&&gachaLeft(g)>0&&(!g.whenEvent||eventsActive().length>0)&&(!g.whenEventId||eventsActive().some(e=>[].concat(g.whenEventId).includes(e.id)))})}
 // ガチャごとの使用回数 {ガチャID:回数}
 function gachaUseMap(){try{const v=JSON.parse(store.get("cmGachaUse")||"{}");return (v&&typeof v=="object")?v:{}}catch(e){return{}}}
 function gachaUsed(id){return gachaUseMap()[id]||0}
@@ -4608,7 +4608,7 @@ function addGachaUse(id){const m=gachaUseMap();m[id]=(m[id]||0)+1;const dk=id+"@
 function gachaLeft(G){if(G.dailyLimit)return Math.max(0,G.dailyLimit-(gachaUseMap()[G.id+"@"+todayStr()]||0));return G.limit?Math.max(0,G.limit-gachaUsed(G.id)):Infinity}
 function gachaInPeriod(G,day){day=day||todayStr();return (!G.start||day>=G.start)&&(!G.end||day<=G.end)}
 function gachaPeriodText(G){if(G.period)return G.period;
- if(G.whenEventId){const e=eventsActive().find(x=>x.id==G.whenEventId);if(e&&e.end){const a=e.end.split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}}
+ if(G.whenEventId){const e=eventsActive().filter(x=>[].concat(G.whenEventId).includes(x.id)).sort((a,b)=>(b.end||"").localeCompare(a.end||""))[0];if(e&&e.end){const a=e.end.split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}}
  if(G.whenEvent){const ends=eventsActive().map(e=>e.end).filter(Boolean).sort();   // イベント連動：開催中イベントの一番遅い終了日
   if(!ends.length)return "イベント開催中";const a=ends[ends.length-1].split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}
  if(G.end){const a=G.end.split("-");return "〜"+(+a[1])+"/"+(+a[2])+"まで"}
