@@ -1955,6 +1955,16 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .dc.spellface .dart{box-shadow:0 0 0 3px var(--rc,#3aa682) inset,0 0 22px #3aa68255}
 .dc.cr .dart{box-shadow:0 0 0 3px #8ff0ff inset,0 0 30px 5px #4ee3ffbb,0 0 60px 14px #4ee3ff55;
  animation:crCardGlow 1.8s ease-in-out infinite}
+/* 節目パックのCR：金のわく＋キラキラ＋虹色の光 */
+.fsx .art,.fsx .cart,.dc.fsx .dart{position:relative;overflow:hidden}
+.fsx .art::after,.fsx .cart::after,.dc.fsx .dart::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:linear-gradient(115deg,transparent 28%,#ff7ad855 38%,#ffe96a66 45%,#7affc855 52%,#7ab8ff55 59%,transparent 70%);background-size:260% 100%;mix-blend-mode:screen;animation:fsShine 2.8s linear infinite}
+.fsx .art::before,.fsx .cart::before,.dc.fsx .dart::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+ background:radial-gradient(circle at 18% 22%,#fff 0 1.5px,transparent 3px),radial-gradient(circle at 78% 30%,#fff6c0 0 1.5px,transparent 3.5px),radial-gradient(circle at 60% 78%,#fff 0 1.2px,transparent 3px),radial-gradient(circle at 30% 70%,#ffe9a0 0 1.4px,transparent 3px),radial-gradient(circle at 88% 82%,#fff 0 1px,transparent 2.6px);animation:fsTw 1.6s ease-in-out infinite}
+.card.fsx,.ctile.fsx{box-shadow:0 0 0 2px #ffd24a,0 0 10px #ffd24aaa}
+.dc.fsx .dart{box-shadow:0 0 0 4px #ffd24a inset,0 0 30px 6px #ffd24acc,0 0 64px 14px #ff7ad855!important;animation:none!important}
+@keyframes fsShine{0%{background-position:130% 0}100%{background-position:-130% 0}}
+@keyframes fsTw{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes crCardGlow{0%,100%{box-shadow:0 0 0 4px var(--gold) inset,0 0 28px 5px #4ee3ff99,0 0 46px 10px #4ee3ff55}50%{box-shadow:0 0 0 4px var(--gold) inset,0 0 44px 10px #4ee3ffdd,0 0 74px 20px #4ee3ff88}}
 .bigShake{animation:bigShake .55s}
 @keyframes bigShake{0%,100%{transform:translate(0)}15%{transform:translate(-10px,6px) rotate(-1.5deg)}30%{transform:translate(9px,-7px) rotate(1.5deg)}45%{transform:translate(-8px,5px) rotate(-1deg)}60%{transform:translate(7px,-4px) rotate(1deg)}75%{transform:translate(-4px,3px)}90%{transform:translate(3px,-2px)}}
@@ -2513,7 +2523,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.69.5</div>
+ <div class="tVer" id="tVer">ver.5.70.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3195,7 +3205,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.69.5</div>
+  <div class="aboutVer" id="aboutVer">ver.5.70.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3305,7 +3315,7 @@ const TREE_BASE_URL="https://raw.githubusercontent.com/Kanasama0809/COREMONSTERP
 ["lk01", "lk01cr", "lk02", "lk02cr", "lk03", "lk03cr", "lk04", "lk05", "lk06", "lk07", "lk08", "lk09", "lk10", "lk11", "lk12", "lk13", "lk14", "lk15", "lk16", "lk17", "lk18", "lk19", "lk20", "lk21", "lk22", "lk23", "lk24", "lk25", "lk26", "lk27", "lk28", "lk29", "lk30", "lk31", "lk32", "lk33", "lk34", "lk35", "lk36", "lk37", "lk38", "lk39", "lk40", "lk41", "lk42", "lk43", "lk44", "lk45", "lk46", "lk47", "lk48", "lk49", "lk50"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});
 ["xm01", "xm02", "xm03", "xm04", "xm05", "xm06", "xm07", "xm08", "xm09", "xm10", "xm11", "xm12", "xm13", "xm14", "xm15", "xm16", "xm17", "xm18", "xm19", "xm20", "xm01cr", "xm11cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.xm01_pr=TREE_BASE_URL+"pr-santa.webp";
 ["s3a1", "s3a2", "s3a3", "s3a4", "s3a5", "s3d1", "s3d2", "s3d3", "s3d4", "s3d5", "tm01", "tm02", "tm03", "tm04", "tm05", "tm06", "tm07", "tm08", "tm09", "tm10", "tm11", "tm12", "tm13", "tm14", "tm15", "tm16", "tm17", "tm18", "tm19", "tm20", "tm10cr", "tm20cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 天魔（12/1）
-["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";CARD_IMAGES.ny01_pr=TREE_BASE_URL+"pr-meejin.webp";CARD_IMAGES.ny02_pr=TREE_BASE_URL+"pr-shishimai.webp";CARD_IMAGES.xm_hk=TREE_BASE_URL+"holyknight.webp";CARD_IMAGES.xm_jb=TREE_BASE_URL+"jinglebell.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
+["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr", "mrkcr", "b2f08cr", "b3l22cr", "b3m39cr", "lk07cr", "hn09cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";CARD_IMAGES.ny01_pr=TREE_BASE_URL+"pr-meejin.webp";CARD_IMAGES.ny02_pr=TREE_BASE_URL+"pr-shishimai.webp";CARD_IMAGES.xm_hk=TREE_BASE_URL+"holyknight.webp";CARD_IMAGES.xm_jb=TREE_BASE_URL+"jinglebell.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
 CARD_IMAGES.s3a5_pr=TREE_BASE_URL+"pr-michael.webp";CARD_IMAGES.s3d5_pr=TREE_BASE_URL+"pr-satan.webp";   // 天魔のプレミアム
 CARD_IMAGES.xm11_pr=TREE_BASE_URL+"pr-mackrose.webp";   // クリスマスパック（11/25）・プレミアム
 const TREE_IMAGES={base:TREE_BASE_URL+"tree_base.webp",N:TREE_BASE_URL+"tree_n.webp",R:TREE_BASE_URL+"tree_r.webp",SR:TREE_BASE_URL+"tree_sr.webp",UR:TREE_BASE_URL+"tree_ur.webp",CR:TREE_BASE_URL+"tree_cr.webp"};
@@ -3439,6 +3449,12 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "ny16", "name": "かがみもっちー", "sortName": "かがみもっちー", "cost": 3, "atk": 1000, "def": 3500, "text": "守護", "rarity": "N", "guard": 1, "pack": 104, "promo": 1, "event": 1, "ny": 1},
 {"type": "spell", "id": "ny17", "name": "おみくじ", "sortName": "おみくじ", "cost": 1, "atk": 0, "def": 0, "text": "自分の山札を1枚ドローする。【博打】表：さらに自分のHPを+500する", "rarity": "N", "eff": "acts", "acts": [{"a": "draw", "n": 1}, {"a": "gamble", "h": [{"a": "heal", "x": 500}], "t": []}], "gamble": 1, "pack": 104, "promo": 1, "event": 1, "ny": 1},
 {"type": "spell", "id": "ny18", "name": "ポチ袋", "sortName": "ぽちぶくろ", "cost": 1, "atk": 0, "def": 0, "text": "自分の山札を1枚ドローする。自分のHPを+300する", "rarity": "N", "eff": "acts", "acts": [{"a": "draw", "n": 1}, {"a": "heal", "x": 300}], "pack": 104, "promo": 1, "event": 1, "ny": 1},
+{"id": "mrkcr", "name": "Mr.K", "sortName": "みすたーけー", "type": "monster", "cost": 3, "atk": 1000, "def": 1000, "text": "隣のモンスターのATKを+1500する", "aura": "adjacentPlus2000", "rarity": "CR", "pack": 106, "baseId": "mrk", "fs": 1},
+{"id": "b2f08cr", "type": "monster", "cost": 3, "name": "あられ姫", "rarity": "CR", "atk": 1500, "def": 2500, "text": "自分のターン終了時、相手モンスター1体をランダムに【凍結】する", "endActs": [{"a": "freeze", "t": "rand"}], "pack": 106, "sortName": "あられひめ", "baseId": "b2f08", "fs": 1},
+{"id": "b3l22cr", "type": "monster", "cost": 7, "name": "月蝕の女王", "rarity": "CR", "atk": 4500, "def": 4000, "text": "自分の奇数回目のターンなら、相手のモンスター全てのATK-500", "pas": [{"if": "odd", "eAtk": 500}], "pack": 106, "sortName": "げっしょくのじょおう", "baseId": "b3l22", "fs": 1},
+{"id": "b3m39cr", "type": "monster", "cost": 6, "name": "鋼鉄の守護騎士", "rarity": "CR", "atk": 3000, "def": 6000, "text": "守護。【リンク「マキナ」】：自分のほかのモンスター全てのDEF+1000", "link": ["マキナ"], "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}], "guard": 1, "pack": 106, "sortName": "こうてつのしゅごきし", "baseId": "b3m39", "fs": 1},
+{"id": "lk07cr", "type": "monster", "cost": 6, "name": "王の側近 ブラフ", "rarity": "CR", "atk": 4000, "def": 4000, "text": "登場時、【博打】表：相手のモンスター1体を破壊する／裏：次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "onActs": [{"a": "gamble", "h": [{"a": "kill"}], "t": [{"a": "debuffOne", "atk": 2000}]}], "gamble": 1, "pack": 106, "sortName": "おうのそっきんぶらふ", "baseId": "lk07", "fs": 1},
+{"id": "hn09cr", "type": "monster", "cost": 5, "name": "仮面の商人 ムッシュ・マスク", "rarity": "CR", "atk": 2500, "def": 3500, "text": "登場時、自分の山札を2枚ドローし、自分のHPを-1000する。さらに、相手の手札を1枚ランダムに捨てさせる", "onActs": [{"a": "draw", "n": 2}, {"a": "selfDmg", "x": 1000}, {"a": "discardEnemy", "n": 1}], "pack": 106, "sortName": "かめんのしょうにんむっしゅますく", "baseId": "hn09", "fs": 1},
 {"type": "monster", "id": "ny01cr", "name": "メェ〜ジン", "sortName": "めぇーじん", "cost": 7, "atk": 4000, "def": 5500, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターンの初めに、自分のHPを+1000する", "rarity": "CR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny01", "lore": "「よい夢を見た者には、よい一年が来る。……さあ、目を閉じてごらん」"},
 {"type": "monster", "id": "ny02cr", "name": "獅子舞 シシマイオー", "sortName": "ししまいししまいおー", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1000", "rarity": "CR", "charge": 1, "onActs": [{"a": "buffAll", "atk": 1000, "others": 1}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny02", "lore": "「ガブッとかまれりゃ、厄も逃げる！ 今年いちばんの福、持っていきな！」"},
 {"type": "monster", "id": "ny03cr", "name": "除夜の王 ボンノーン", "sortName": "じょやのおうぼんのーん", "cost": 8, "atk": 5500, "def": 6000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる。自分のHPを+1000する", "rarity": "CR", "onActs": [{"a": "discardEnemy", "n": 2}, {"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny03", "lore": "「百八つの煩悩、ひとつ残らず鳴らしてやろう。――おまえの分も、な」"},
@@ -4536,7 +4552,8 @@ const PACKS=[
  {id:96,name:"明暗の都パック-03a",sub:"光の国ソレイユと闇の地下街ルナール",open:true},
  {id:97,name:"機巧仕掛けの絆パック-03b",sub:"機械の王マキナと機巧島の仲間たち",open:true},
  {id:100,name:"ラッキーナパック-04",sub:"賭けの国ラッキーナと大当たり王",open:true},
- {id:103,name:"桜の国ヒノモトパック-05",sub:"桜の勇者ハヤテと将軍の国",open:true}
+ {id:103,name:"桜の国ヒノモトパック-05",sub:"桜の勇者ハヤテと将軍の国",open:true},
+ {id:106,name:"節目パック",sub:"レベルの節目のごほうび",open:true,cost:"ticket",ticket:"fushime",noStep:true,fushime:1}   // 節目チケットで引く。特別なCR1枚確定＋常設パックのカード（まだ持っていないカードが出やすい）
 ];
 function openPacks(){return PACKS.filter(p=>p.open)}
 function packById(id){return PACKS.find(p=>p.id==id)||PACKS[0]}
@@ -4589,6 +4606,8 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
  {id:"luckina",pack:100,bg:"bgluckina.webp",title:"ラッキーナパック-04",sub:"賭けの国ラッキーナと大当たり王",period:"メイン",theme:["#8a1040","#1a0410"],accent:"#ffd24a"},
  {id:"meian",pack:96,bg:"bgmeian.webp",title:"明暗の都パック-03a",sub:"光の国ソレイユと闇の地下街ルナール",period:"メイン",theme:["#c99a2e","#2a1640"],accent:"#ffe28a"},
  {id:"kikou",pack:97,bg:"bgkikou.webp",title:"機巧仕掛けの絆パック-03b",sub:"機械の王マキナと機巧島の仲間たち",period:"メイン",theme:["#b8722e","#1e1a14"],accent:"#ffc46a"},
+ {id:"fushime",pack:106,bg:"mrkcr.webp",title:"節目パック",sub:"10連・特別なCR1枚確定",period:"チケットがあるとき",needTicket:"fushime",theme:["#b08a1a","#1a1206"],accent:"#ffe08a",
+  pulls:[{label:"10回引く",count:10,cost:1,cur:"ticket",guarantee:["FS"]}]},
  {id:"start",pack:1, bg:"bg_p1.webp", title:"スタートダッシュ",sub:"10連・SR以上1枚確定",period:"初回限定",theme:["#b5541a","#3a1206"],accent:"#ffc36a",
   limit:1, pulls:[{label:"10回引く",count:10,cost:100,guarantee:["SR"]}]},
  {id:"promo",pack:90,title:"時の王パック",sub:"時の王の従者たち",whenEvent:true,whenEventId:"chronoga",pity:{n:50,r:"CR"},theme:["#8a2d6e","#2a0c2a"],accent:"#ff9ad8"},
@@ -4605,7 +4624,7 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
  {id:"halloween",pack:91,title:"ハロウィンパック",sub:"パンプキングと仲間たち",whenEvent:true,whenEventId:"halloween",pity:{n:50,r:"CR"},theme:["#c2561a","#2a0c2a"],accent:"#ffb347"}
 ];
 function gachaById(id){return GACHAS.find(g=>g.id==id)||GACHAS[0]}
-function visibleGachas(){return GACHAS.filter(g=>{const p=PACKS.find(x=>x.id==g.pack);return p&&p.open&&gachaInPeriod(g)&&gachaLeft(g)>0&&(!g.whenEvent||eventsActive().length>0)&&(!g.whenEventId||eventsActive().some(e=>[].concat(g.whenEventId).includes(e.id)))})}
+function visibleGachas(){return GACHAS.filter(g=>{const p=PACKS.find(x=>x.id==g.pack);return p&&p.open&&gachaInPeriod(g)&&gachaLeft(g)>0&&(!g.needTicket||tickets(g.needTicket)>0)&&(!g.whenEvent||eventsActive().length>0)&&(!g.whenEventId||eventsActive().some(e=>[].concat(g.whenEventId).includes(e.id)))})}
 // ガチャごとの使用回数 {ガチャID:回数}
 function gachaUseMap(){try{const v=JSON.parse(store.get("cmGachaUse")||"{}");return (v&&typeof v=="object")?v:{}}catch(e){return{}}}
 function gachaUsed(id){return gachaUseMap()[id]||0}
@@ -5375,7 +5394,17 @@ const TICKETS={
  gear:{name:"発明の歯車",icon:"⚙️",key:"cmTicketGe",day:"cmTicketDayGe"},
  bell:{name:"ベルの券",icon:"🔔",key:"cmTicketBe",day:"cmTicketDayBe"},
  tenma:{name:"聖魔の券",icon:"🪽",key:"cmTicketTm",day:"cmTicketDayTm"},
- otoshi:{name:"お年玉袋",icon:"🧧",key:"cmTicketNy",day:"cmTicketDayNy"}};
+ otoshi:{name:"お年玉袋",icon:"🧧",key:"cmTicketNy",day:"cmTicketDayNy"},
+ fushime:{name:"節目チケット",icon:"🎖️",key:"cmTicketFs",day:"cmTicketDayFs"}};   // 期限なし（かけらに換えない）
+// 上限アップで、ためていた経験値のぶんレベルが上がった人に、まとめて💎を渡す（ポップは1回だけ）
+function lvCatchUp(){const lv=playerLevel(),from=Math.max(lvGranted(),Math.min(lv,50));if(lv<=from)return 0;
+ let gems=0;for(let l=from+1;l<=lv;l++)gems+=lvCrystal(l);crystal+=gems;saveCrystal();store.set("cmLvGranted",String(lv));
+ lvupQueue.push({lv,gems,card:null});renderCrystalDisplays();setTimeout(showNextLevelUp,600);return gems}
+// すでにLv50以上の人にも、届いていない節目のぶんを渡す（1回だけ）
+function fsCatchUp(){const lv=playerLevel(),got=parseInt(store.get("cmFsGot")||"0",10)||0;let n=0,last=got;
+ FS_LVS.forEach(L=>{if(L<=lv&&L>got){n++;last=L}});if(!n)return 0;
+ setTickets(tickets("fushime")+n,"fushime");store.set("cmFsGot",String(last));
+ setTimeout(()=>log2Toast("🎖️ 節目チケット +"+n+"（レベル"+last+"の節目）"),1800);return n}
 function tkOf(k){return TICKETS[k]||TICKETS.promo}
 // イベントが終わったあとに残った券は、🔹かけらに交換する（1枚＝🔹30）
 const TK_END={promo:"2026-10-31",hw:"2026-10-31",dragon:"2026-11-30",tree:"2026-11-30",gear:"2026-12-31",bell:"2026-12-31",tenma:"2027-01-07",otoshi:"2027-01-17"},TK_SHARD=30;
@@ -6766,8 +6795,10 @@ function bootIntro(){introMode=true;openPlayerSetup()}
 
 /* ================= プレイヤーレベル =================
    必要経験値は上がるほど増える。LV_CARDS は5レベルごとの特別報酬。 */
-const LV_MAX=50;
-function levelNeed(lv){const d=lv-1;return 10*Math.round((150+15*d+1.2*d*d)/10)}
+const LV_MAX=200;   // 12/25 上限を50→200に。51からはゆるやかに増える（Lv100で約8000、Lv200で約15000）
+function levelNeed(lv){if(lv>100)return 8020+(lv-100)*70;if(lv>50)return 3770+(lv-50)*85;const d=lv-1;return 10*Math.round((150+15*d+1.2*d*d)/10)}
+// 節目チケット：Lv50から25レベルごと（50・75・100・125・150・175・200）に1枚。節目パックを引ける
+const FS_LVS=[50,75,100,125,150,175,200];
 /* 5レベルごとの特別なカード。★プロモカードが決まったら、ここにIDを入れる★
    例: const LV_CARDS={5:"p16",10:"p17",15:"p18",20:"p19",25:"p20"};
    IDを入れれば、そのレベルで自動的に配布＆図鑑に解禁される。
@@ -6802,7 +6833,8 @@ function queueLevelUps(from,to){
   const gems=lvCrystal(lv),card=LV_CARDS[lv]||null;
   crystal+=gems;
   if(card&&by(card)){unlockCard(card);encounterCard(card)}
-  lvupQueue.push({lv,gems,card});
+  const fs=FS_LVS.includes(lv);if(fs&&lv>(parseInt(store.get("cmFsGot")||"0",10)||0)){setTickets(tickets("fushime")+1,"fushime");store.set("cmFsGot",String(lv))}
+  lvupQueue.push({lv,gems,card,fs});
   store.set("cmLvGranted",String(lv));
  }
  saveCrystal();renderCrystalDisplays();
@@ -6814,7 +6846,8 @@ function showNextLevelUp(){
  $("lvupNo").textContent="Lv."+e.lv;
  const c=e.card&&by(e.card);
  $("lvupRw").innerHTML="💎 "+e.gems+" を獲得"
-  +(c?'<span class="lvupCard">✨ 「'+c.name+'」を獲得！</span>':"");
+  +(c?'<span class="lvupCard">✨ 「'+c.name+'」を獲得！</span>':"")
+  +(e.fs?'<span class="lvupCard">🎖️ 節目チケット 1枚を獲得！<br><small>ガチャの「節目パック」で、特別なCRが1枚確定の10連が引ける</small></span>':"");
  $("lvupPop").classList.add("show");sfx("win");try{treeBurst()}catch(e){}
 }
 function closeLvup(){
@@ -6833,7 +6866,7 @@ function renderLevelDisplays(){
  if($("xpBar"))$("xpBar").style.width=(li.max?100:Math.round(li.cur/li.need*100))+"%";
  if($("xpNext"))$("xpNext").textContent=li.max?"最大レベルに到達しました":
   ("次のレベルまで あと "+(li.need-li.cur)+" XP"
-   +(LV_CARDS[li.lv+1]?"　／ 次は特別なカード付き":(((li.lv+1)%5==0)?"　／ 次は💎ボーナス":"")));
+   +(FS_LVS.includes(li.lv+1)?"　／ 次は🎖️節目チケット付き":LV_CARDS[li.lv+1]?"　／ 次は特別なカード付き":(((li.lv+1)%5==0)?"　／ 次は💎ボーナス":"")));
 }
 
 const XP_WIN=100,XP_LOSE=30,XP_STORY=300,XP_NEWCARD=0,XP_GACHA=0;
@@ -7188,7 +7221,7 @@ function openList(keepScroll){hideAll();$("list").classList.remove("hide");if(!k
 function detailCard(id){showD(by(id))}
 
 /* ================= 図鑑 ================= */
-const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔",104:"新春"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
+const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔",104:"新春",106:"節目"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
 function packLabel(p){return PACK_LABELS[p]||("第"+p+"弾")}
 let codexPackKeys=[];
 function codexPacks(){
@@ -7323,6 +7356,7 @@ function renderStepGacha(){
 function buildBatch(count,guarantee){
  const a=Array.from({length:count},()=>rollGacha());
  (guarantee||[]).slice().reverse().forEach((r,k)=>{const idx=count-1-k;if(idx<0)return;
+  if(r=="FS"){const all=P.filter(c=>c.fs),un=all.filter(c=>ownedCount(c.id)<=0),pool=un.length?un:all;a[idx]=cp(pool[Math.random()*pool.length|0]);return}   // 節目パック：特別なCR（まだ持っていないものから）
   if(r=="CRx"){const pool=packPool("CR").filter(c=>!/^b2[vf]_(raika|setsu)_cr$/.test(c.id));a[idx]=pool.length?cp(pool[Math.random()*pool.length|0]):rollGachaMin("UR")}   // 勇者以外のCR
   else a[idx]=rollGachaMin(r)});
  applyPity(a);
@@ -7373,7 +7407,7 @@ function rollRarity(){const T=packTable(),total=T.reduce((s,x)=>s+x.w,0);let rol
 // （スターターのプロモは pack 0 なので、選べる弾には入らない）
 // unreleased:1 のカードはデータだけあって配っていない（ガチャにも図鑑にも出ない）
 const FUKU_SRC=[1,92,93,96,97,100,103];   // 福袋に入る常設パック
-function packPool(rarity){const PK=packById(curPack);if(PK&&PK.fuku)return P.filter(c=>c.rarity==rarity&&FUKU_SRC.includes(packOf(c))&&!c.unreleased&&!c.bossOnly&&!c.gItem);return P.filter(c=>c.rarity==rarity&&(packOf(c)==curPack||(c.packs&&c.packs.includes(curPack)))&&!c.unreleased&&!c.bossOnly)}
+function packPool(rarity){const PK=packById(curPack);if(PK&&(PK.fuku||PK.fushime))return P.filter(c=>c.rarity==rarity&&FUKU_SRC.includes(packOf(c))&&!c.unreleased&&!c.bossOnly&&!c.gItem);return P.filter(c=>c.rarity==rarity&&(packOf(c)==curPack||(c.packs&&c.packs.includes(curPack)))&&!c.unreleased&&!c.bossOnly)}
 // その弾で実際に出るレア度に直した排出表。無いレア度は1段下へ、下に無ければ上へ寄せる
 // （プロモ弾はNが無いので、Nの分はRになる）
 function packRarityOf(r){const order=["CR","UR","SR","R","N"],i=order.indexOf(r);
@@ -7384,11 +7418,13 @@ function packTable(){const PK=packById(curPack);if(PK&&PK.table)return PK.table.
  const m={};GACHA_TABLE.forEach(t=>{const r=packRarityOf(t.r);m[r]=(m[r]||0)+t.w});
  return GACHA_TABLE.map(t=>t.r).filter(r=>m[r]!=null).map(r=>({r,w:Math.round(m[r]*10)/10}))}
 function pickW(pool){if(!pool.some(c=>c.w))return pool[Math.random()*pool.length|0];const t=pool.reduce((a,c)=>a+(c.w||1),0);let r=Math.random()*t;for(const c of pool){r-=(c.w||1);if(r<0)return c}return pool[pool.length-1]}
+// 節目パック：まだ持っていないカードは3倍出やすい
+function pickUnowned(pool){const w=c=>ownedCount(c.id)>0?1:3,t=pool.reduce((a,c)=>a+w(c),0);let r=Math.random()*t;for(const c of pool){r-=w(c);if(r<0)return c}return pool[pool.length-1]}
 function pickFromPool(rarity){
- const order=["CR","UR","SR","R","N"];
+ const order=["CR","UR","SR","R","N"],fs=!!packById(curPack).fushime;
  for(let i=order.indexOf(rarity);i<order.length;i++){
   const pool=packPool(order[i]);
-  if(pool.length)return pickW(pool);
+  if(pool.length)return fs?pickUnowned(pool):pickW(pool);
  }
  const r2=packRarityOf(rarity),pool=packPool(r2);          // 下に無ければ上のレア度から（全カード均等にはしない）
  if(pool.length)return pool[Math.random()*pool.length|0];
@@ -7700,9 +7736,9 @@ function gachaFeatured(G){const RO=RARITY_ORDER,used=new Set();
  return gachaPool(G).filter(c=>c.rarity!="CR"&&CARD_IMAGES[c.id]).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0))
   .filter(c=>{const k=c.baseId||c.id;if(used.has(k))return false;used.add(k);return true}).slice(0,6)}
 function gachaGroups(){const L=visibleGachas();
- return {ev:[...L.filter(G=>G.whenEvent),...L.filter(G=>!G.whenEvent&&(G.limit||G.dailyLimit))],st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
+ return {ev:[...L.filter(G=>G.needTicket),...L.filter(G=>G.whenEvent),...L.filter(G=>!G.whenEvent&&!G.needTicket&&(G.limit||G.dailyLimit))],st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit&&!G.needTicket).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
 function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPool(G),own=pool.filter(c=>ownedCount(c.id)>0).length;
- const cnt={};pool.forEach(c=>cnt[c.rarity]=(cnt[c.rarity]||0)+1);const ev=!!(G.whenEvent||G.limit);
+ const cnt={};pool.forEach(c=>cnt[c.rarity]=(cnt[c.rarity]||0)+1);const ev=!!(G.whenEvent||G.limit||G.needTicket);
  const feat=gachaFeatured(G);
  return '<section class="gBlock gv" id="gb_'+G.id+'" style="--g1:'+G.theme[0]+';--g2:'+G.theme[1]+';--ga:'+G.accent+'">'
   +'<div class="gvBn" onclick="pickGacha(\''+G.id+'\')" style="'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'">'
@@ -7784,7 +7820,7 @@ async function pullCustom(G,b){if(gachaBusy||!b)return;gpLast={k:"custom",f:()=>
  showGachaResults();
  gachaBusy=false}
 function guaranteeText(g){const c={};(g||[]).forEach(r=>c[r]=(c[r]||0)+1);
- return Object.keys(c).map(r=>r=="CRx"?"CR（勇者以外） "+c[r]+"枚確定":r+"以上 "+c[r]+"枚確定").join("・")}
+ return Object.keys(c).map(r=>r=="FS"?"特別なCR "+c[r]+"枚確定（まだ持っていないものから）":r=="CRx"?"CR（勇者以外） "+c[r]+"枚確定":r+"以上 "+c[r]+"枚確定").join("・")}
 function gachaBackToList(){if(gachaBusy)return;
  gachaResetView();gachaMode("list");renderGachaList();$("app").scrollTop=0;renderGachaPick(true);sfx("sel")}
 function openGacha(){gThumbCache={};try{free10Daily()}catch(e){}hideAll();$("gacha").classList.remove("hide");$("app").scrollTop=0;
@@ -8989,7 +9025,10 @@ const TITLES=[
  {id:"t_lv10",name:"一人前",c:"white",cond:"レベル10になる",ok:()=>playerLevel()>=10},
  {id:"t_lv20",name:"熟練の勇者",c:"bronze",cond:"レベル20になる",ok:()=>playerLevel()>=20},
  {id:"t_lv30",name:"歴戦の猛者",c:"silver",cond:"レベル30になる",ok:()=>playerLevel()>=30},
- {id:"t_lv50",name:"生ける伝説",c:"gold",cond:"レベル50になる",ok:()=>playerLevel()>=50}];
+ {id:"t_lv50",name:"生ける伝説",c:"gold",cond:"レベル50になる",ok:()=>playerLevel()>=50},
+ {id:"t_lv100",name:"百戦錬磨",c:"gold",cond:"レベル100になる",ok:()=>playerLevel()>=100},
+ {id:"t_lv150",name:"歴戦の覇者",c:"rainbow",cond:"レベル150になる",ok:()=>playerLevel()>=150},
+ {id:"t_lv200",name:"レジェンド",c:"rainbow",cond:"レベル200になる",ok:()=>playerLevel()>=200}];
 TITLES.forEach(t=>{if(t.fin&&!t.ok)t.ok=()=>ttFin(t.fin)>=1});
 function titleById(id){return TITLES.find(t=>t.id==id)||null}
 function tState(){try{const o=JSON.parse(store.get("cmTitles")||"{}")||{};o.got=o.got||{};o.claimed=o.claimed||{};return o}catch(e){return{got:{},claimed:{}}}}
@@ -9886,7 +9925,7 @@ function dNameFit(){const el=document.querySelector("#dc .dname .dnm");if(!el)re
  while(f>11&&el.scrollWidth>box.clientWidth-14){f--;el.style.fontSize=f+"px"}}
 function rarityHex(c,cls){const r=(c.rarity||"N").toLowerCase();return `<div class="${cls} ${r}">${r.toUpperCase()}</div>`}
 // SR・UR だけ縁を光らせる。N/R は今までどおり、核心レアは専用の見た目を使う
-function rarityEdge(c){const r=c.rarity;return (r=="SR"||r=="UR")?" rr-"+r.toLowerCase():""}
+function rarityEdge(c){const r=c.rarity;return ((r=="SR"||r=="UR")?" rr-"+r.toLowerCase():"")+(c.fs?" fsx":"")}
 function htmlCard(c,side){
  const img=CARD_IMAGES[c.id];
  const art=img?`<div class=art><img src="${img}"></div>`
@@ -11647,7 +11686,7 @@ function titleShowReady(){
 }
 function titleGo(){
  if(!titleReady||titleGone)return;
- titleGone=true;gcEvent("start");try{tkExpire()}catch(e){}
+ titleGone=true;gcEvent("start");try{tkExpire()}catch(e){}try{lvCatchUp()}catch(e){}try{fsCatchUp()}catch(e){}
  try{sfx("sel");preloadSfx()}catch(e){}   // ここで音を有効にし、ファイルの先読みも始める
  const t=$("title");
  t.classList.add("fade");
