@@ -2336,6 +2336,44 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 #menu .m4pair .m4.big .m4nm,#menu .m4pair .m4.big .m4sub{position:relative;z-index:1;text-shadow:0 2px 8px #000}
 #menu .m4pair .m4.big .m4nm{font-size:21px}
 #menu .m4pair .m4.big .m4sub{font-size:10px;color:#fff;opacity:.9}
+/* ===== ホーム 案B（12/25）：好きなカードを画面いっぱいに。左に丸いボタン、右上にイベントのバナー1つ（自動で切りかえ） ===== */
+#menu.homeB .hmHero{position:absolute;inset:0;z-index:1;background:#0a1424 center 22%/cover no-repeat;cursor:pointer}
+#menu.homeB .hmHero:after{content:"";position:absolute;inset:0;background:linear-gradient(#050b18e6 0%,#050b1800 24%,#050b1800 52%,#050b18f2 84%);pointer-events:none}
+#menu.homeB.hasBg:before{display:none}
+#menu.homeB .menuTop,#menu.homeB .homeBanner,#menu.homeB .contPanel,#menu.homeB .menu4{position:relative;z-index:3}
+#menu.homeB .homeBanner{position:absolute;right:10px;top:var(--hmTop,112px);width:50%;margin:0;z-index:4}
+#menu.homeB .hbTrack{height:auto;aspect-ratio:2/1}
+#menu.homeB .hbTx{left:8px;right:8px;bottom:6px}
+#menu.homeB .hbTtl{font-size:13px}#menu.homeB .hbSub{font-size:9px}#menu.homeB .hbTag{font-size:8px}
+#menu.homeB .hbArrow{display:none}
+#menu.homeB .hbDots{top:5px;right:6px}
+#menu.homeB .passBanner{display:none!important}
+#menu.homeB .menu4{margin-top:auto;flex:0 0 auto;padding:6px 10px 10px;position:static;overflow:visible}
+#menu.homeB .m4pair{position:relative;z-index:3}
+#menu.homeB .m4pair{flex:0 0 auto;min-height:0;height:66px;max-height:none}
+#menu.homeB .m4pair .m4.big{justify-content:center;align-items:center;text-align:center;padding:4px 6px;border:0;border-radius:16px;background:linear-gradient(#ff6a4a,#c2241a);box-shadow:0 4px 0 #7a1008,0 6px 14px #0008}
+#menu.homeB .m4pair .m4.big.friendT{background:linear-gradient(#4aa0ff,#1a4ad0);box-shadow:0 4px 0 #0a2a7a,0 6px 14px #0008}
+#menu.homeB .m4pair .m4.big .m4art,#menu.homeB .m4pair .m4.big::after{display:none}
+#menu.homeB .m4pair .m4.big .m4em{display:inline;font-size:18px;position:relative;z-index:1}
+#menu.homeB .m4pair .m4.big{flex-direction:row;flex-wrap:wrap;gap:0 6px}
+#menu.homeB .m4pair .m4.big .m4nm{font-size:19px}
+#menu.homeB .m4pair .m4.big .m4sub{flex:0 0 100%;font-size:10px}
+#menu.homeB .hmSide{position:absolute;left:10px;top:var(--hmTop,112px);z-index:4;display:flex;flex-direction:column;gap:9px;width:auto}
+#menu.homeB .hmSide .m4{width:50px;height:50px;min-height:0;padding:0;border-radius:50%;border:1px solid #6aa0d8;background:#08131fcc;box-shadow:0 3px 8px #0009;gap:0}
+#menu.homeB .hmSide .m4 .m4em{font-size:20px;line-height:1}
+#menu.homeB .hmSide .m4 .m4nm{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:1px;font-size:9.5px;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+#menu.homeB .hmSide{gap:20px}
+#menu.homeB .hmSide .badgeN{top:-4px;right:-4px}
+#menu.homeB .hmSide .lockMark{font-size:12px}
+.hmSay{position:absolute;left:74px;right:16px;top:58%;z-index:4;font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:#000c;border:1px solid #fff5;border-radius:14px 14px 14px 3px;padding:8px 12px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;text-align:left}
+.hmSay.on{opacity:1;transform:none}
+.hmPickBtn{position:absolute;right:10px;top:calc(var(--hmTop,112px) + 25vw + 14px);z-index:4;font-size:11px;font-weight:800;color:#fff;background:#000a;border:1px solid #fff5;border-radius:99px;padding:4px 10px;font-family:inherit;min-height:0;box-shadow:none;margin:0}
+#menu:not(.homeB) .hmHero,#menu:not(.homeB) .hmSay,#menu:not(.homeB) .hmPickBtn{display:none}
+.hmPickBox{max-width:380px;width:92vw}.hmPickBox h3{margin:0 0 2px}.hmPkNote{font-size:11px;color:#9fc0dd;margin-bottom:8px}
+.hmPickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:56dvh;overflow-y:auto;padding:2px}
+.hmPickGrid button{position:relative;aspect-ratio:5/7;border-radius:8px;border:2px solid #2a4060;background:#0d1a2e center/cover;padding:0;margin:0;min-height:0;box-shadow:none;cursor:pointer}
+.hmPickGrid button.on{border-color:#ffd24a;box-shadow:0 0 10px #ffd24a}
+.hmPickGrid button.r-CR{border-color:#bff8ff}.hmPickGrid button.r-UR{border-color:#f0c76a}
 @media (max-height:620px){#menu .hbTrack{height:108px}.hmAv{width:42px;height:42px}#menu .homeName .hmNm{font-size:17px}}
 
 /* ===== ストーリー（デザインC） ===== */
@@ -2592,12 +2630,15 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.72.1</div>
+ <div class="tVer" id="tVer">ver.5.73.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
 
-<div id="menu">
+<div id="menu" class="homeB">
+ <div id="hmHero" class="hmHero" onclick="homeSay()"></div>
+ <div id="hmSay" class="hmSay"></div>
+ <button type="button" id="hmPickBtn" class="hmPickBtn" onclick="openHomePick()">⭐ 入れかえ</button>
  <svg id="menuScene" class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
    <radialGradient id="dawn" cx="50%" cy="86%" r="72%">
@@ -2697,13 +2738,20 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
    <button class="m4 big" id="m4_battle" onclick="sfx('sel');openSolo()"><span class="m4art" id="m4artSolo"></span><span class="m4em">⚔️</span><span class="m4nm">ひとりで</span><span class="m4sub">ランク戦・イベント</span></button>
    <button class="m4 big friendT" id="m4_friend" onclick="sfx('sel');openDare()"><span class="m4art" id="m4artDare"></span><span class="m4em">👥</span><span class="m4nm">だれかと</span><span class="m4sub">フレンド・協力バトル</span></button>
   </div>
-  <div class="m4grid3">
-   <button class="m4" id="m4_codex" onclick="menuGo(4)"><span class="m4em">📖</span><span class="m4nm">図鑑</span></button>
+  <div class="m4grid3 hmSide" id="hmSide">
    <button class="m4" id="m4_tasks" onclick="menuGo(7)"><span class="m4em">✅</span><span class="m4nm">タスク</span></button>
+   <button class="m4" id="m4_codex" onclick="menuGo(4)"><span class="m4em">📖</span><span class="m4nm">図鑑</span></button>
    <button class="m4" id="m4_deck" onclick="menuGo(3)"><span class="m4em">🃏</span><span class="m4nm">デッキ</span></button>
+   <button class="m4 hide" id="hmPassBtn" onclick="openPass()"><span class="m4em">🎫</span><span class="m4nm">パス</span><span id="hmPassBadge" class="badgeN hide">!</span></button>
   </div>
  </div>
 </div>
+
+<div id="hmPickPop" class="pov" onclick="hideP('hmPickPop')"><div class="confirmBox hmPickBox" onclick="event.stopPropagation()">
+ <h3>ホームに出すカード</h3><div class="hmPkNote">持っているカードから選べます</div>
+ <div id="hmPickGrid" class="hmPickGrid"></div>
+ <div class="confirmBtns"><button type="button" class="sec" onclick="hideP('hmPickPop')">閉じる</button></div>
+</div></div>
 
 <div id="deckList" class="hide">
  <div class="lhead"><h2>デッキ</h2><div class="lsub" id="dkCount"></div></div>
@@ -3277,7 +3325,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.72.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.73.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5143,6 +5191,25 @@ function hbSwipeInit(){const t=$("hbTrack");if(!t||t._sw)return;t._sw=1;let x0=n
 // ホームの対戦ボタンの絵：ひとりで＝炎の勇者ヒエン、だれかと＝今日の協力バトルのボス
 function renderHomeArt(){const a=$("m4artSolo"),b=$("m4artDare");if(a)a.style.backgroundImage="url("+(CARD_IMAGES.hien_cr||"")+")";
  if(b){let im="";try{im=CARD_IMAGES[coopBossToday().card]||""}catch(e){}b.style.backgroundImage="url("+(im||CARD_IMAGES.b2f02_cr||"")+")"}}
+// ホーム 案B：主役のカード（自分で選ぶ。保存：cmHomeCard）。押すとセリフ
+function homeCardId(){const id=store.get("cmHomeCard");if(id&&by(id)&&ownedCount(id)>0&&CARD_IMAGES[id])return id;
+ const RO=RARITY_ORDER,own=P.filter(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&!c.gItem).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0));
+ return own.length?own[0].id:"hien_cr"}
+function renderHomeHero(){const h=$("hmHero");if(!h)return;const id=homeCardId();h.style.backgroundImage=CARD_IMAGES[id]?"url("+CARD_IMAGES[id]+")":"";
+ const on=isIntroDone();const sd=$("hmSide"),pb=$("hmPickBtn");if(sd)sd.classList.toggle("hide",!on);if(pb)pb.classList.toggle("hide",!on);
+ try{const se=passSeason(),pbn=$("hmPassBtn");if(pbn){pbn.classList.toggle("hide",!(se&&on));const st=passState();$("hmPassBadge").classList.toggle("hide",!(se&&(passReady(st)||(passFreeLeft(se,st)&&!Object.values(st.open).some(Boolean)))))}}catch(e){}
+ // 左のボタンと右のバナーの高さを、上の名前の段のすぐ下にそろえる
+ try{const m=$("menu"),t=document.querySelector("#menu .menuTop");if(m&&t)m.style.setProperty("--hmTop",(t.offsetTop+t.offsetHeight+10)+"px")}catch(e){}}
+const HOME_LINES=["「いっしょに戦おう！」","「今日はどこへ行く？」","「デッキの準備はできてる？」","「次の勝負も、まかせて」","「新しいカード、もう見た？」"];
+let hmSayT=null;
+function homeSay(){const c=by(homeCardId()),el=$("hmSay");if(!el)return;
+ const line=(c&&c.lore)||((c&&c.baseId&&by(c.baseId)||{}).lore)||HOME_LINES[Math.random()*HOME_LINES.length|0];
+ el.textContent=line;el.classList.add("on");sfx("sel");clearTimeout(hmSayT);hmSayT=setTimeout(()=>el.classList.remove("on"),3200)}
+function openHomePick(){const RO=RARITY_ORDER,cur=homeCardId(),seen=new Set();
+ const L=P.filter(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&!c.gItem).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0)||kanaSort(a,b)).filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return true});
+ $("hmPickGrid").innerHTML=L.length?L.map(c=>'<button type="button" class="r-'+c.rarity+(c.id==cur?" on":"")+'" style="background-image:url('+CARD_IMAGES[c.id]+')" onclick="pickHomeCard(\''+c.id+'\')" aria-label="'+escH(c.name)+'"></button>').join(""):'<div class="hmPkNote">まだカードを持っていません</div>';
+ $("hmPickPop").classList.add("show");sfx("sel")}
+function pickHomeCard(id){store.set("cmHomeCard",id);hideP("hmPickPop");renderHomeHero();homeSay()}
 function homeBannerShow(i,manual){if(manual)hbHold=Date.now()+8000;hbIdx=i;const t=$("hbTrack"),d=$("hbDots");if(!t)return;
  [...t.children].forEach((el,j)=>el.classList.toggle("on",j==i));if(d)[...d.children].forEach((el,j)=>el.classList.toggle("on",j==i))}
 function homeBannerGo(i){if(Date.now()-hbSwiped<400)return;const x=hbList[i];if(x&&x.go)x.go()}
@@ -5181,7 +5248,7 @@ function continueStory(){
  if(nx)startStoryEpisode(nx.ci,nx.ei);else openStory();
 }
 
-function renderMenuLock(){try{titleCheck(!isIntroDone())}catch(e){}renderWheel();renderTreeGlow();renderContinue();try{renderPassBanner()}catch(e){}try{renderHomeBanner()}catch(e){}try{renderHomeArt()}catch(e){}try{renderHomeName()}catch(e){}}
+function renderMenuLock(){try{titleCheck(!isIntroDone())}catch(e){}renderWheel();renderTreeGlow();renderContinue();try{renderPassBanner()}catch(e){}try{renderHomeBanner()}catch(e){}try{renderHomeArt()}catch(e){}try{renderHomeName()}catch(e){}try{renderHomeHero()}catch(e){}}
 /* ===== イベント =====
    ★イベントを増やすときは EVENTS に1つ足すだけ★
    open:false にすると「準備中」として並びだけ出る。
