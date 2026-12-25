@@ -2447,7 +2447,8 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .gpHero .tg.ev{background:#ff5a7a}.gpHero .tg.sp{background:#c9962a;color:#2a1a00}
 .gpHd{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}.gpHd h2{margin:0;font-size:21px;line-height:1.2;text-shadow:0 2px 6px #000}.gpHd div{font-size:12px;color:#dfe8f5;margin-top:2px;text-shadow:0 1px 4px #000}
 .gPage .gBody{margin-top:10px;padding:12px;border-radius:16px;background:#0b1226d9;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.gpPull{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:4;margin-top:10px;padding:10px 10px 10px;border-radius:16px;background:#0a0f1ef2;border:1px solid #ffd76a66;box-shadow:0 -4px 18px #000a}
+.gPage{padding-bottom:190px}
+.gpPull{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100vw - 16px),540px);box-sizing:border-box;bottom:calc(var(--tabH,64px) + 8px);z-index:20;margin:0;padding:10px 10px 10px;border-radius:16px;background:#0a0f1ef2;border:1px solid #ffd76a66;box-shadow:0 -4px 18px #000a}
 .gHave{text-align:center;font-size:13px;font-weight:800;color:#dfe8f5;margin:0 0 8px}.gHave b{color:#ffd24a;font-size:17px}
 .gpPull .free10Row{margin-bottom:8px}
 /* 引いたあと：いつも画面いっぱい・まん中に出す */
@@ -2494,7 +2495,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .gvSec{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;margin:12px 2px 6px;color:#fff}
 .gvSec .rateLink{margin:0;padding:0;font-size:11px}
 .gvPick{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.gvPick::-webkit-scrollbar{display:none}
-.gvPc{flex:0 0 64px;text-align:center}.gvPc img{width:64px;aspect-ratio:5/7;object-fit:cover;border-radius:7px;border:2px solid #fff3;display:block}
+.gvPc{flex:0 0 64px;text-align:center;cursor:pointer}.gvPc img{width:64px;aspect-ratio:5/7;object-fit:cover;border-radius:7px;border:2px solid #fff3;display:block}
 .gvPc span{display:block;font-size:9px;margin-top:3px;line-height:1.2;max-height:2.4em;overflow:hidden;color:#dfe8f5}
 .gvR{display:inline-block;font-style:normal;font-size:8.5px;font-weight:900;padding:0 5px;border-radius:99px}
 .gvR.r-UR{background:#ffd76a;color:#2a1a00}.gvR.r-SR{background:#b48cff;color:#1a0a33}.gvR.r-R{background:#6ab8ff;color:#001a33}.gvR.r-N{background:#9aa6b8;color:#111}.gvR.r-Q{background:#e9dcff;color:#2a0a4a}
@@ -2591,7 +2592,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.72.0</div>
+ <div class="tVer" id="tVer">ver.5.72.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3276,7 +3277,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.72.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.72.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -4677,7 +4678,7 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
  {id:"luckina",pack:100,bg:"bgluckina.webp",title:"ラッキーナパック-04",sub:"賭けの国ラッキーナと大当たり王",period:"メイン",theme:["#8a1040","#1a0410"],accent:"#ffd24a"},
  {id:"meian",pack:96,bg:"bgmeian.webp",title:"明暗の都パック-03a",sub:"光の国ソレイユと闇の地下街ルナール",period:"メイン",theme:["#c99a2e","#2a1640"],accent:"#ffe28a"},
  {id:"kikou",pack:97,bg:"bgkikou.webp",title:"機巧仕掛けの絆パック-03b",sub:"機械の王マキナと機巧島の仲間たち",period:"メイン",theme:["#b8722e","#1e1a14"],accent:"#ffc46a"},
- {id:"fushime",pack:106,bg:"mrkcr.webp",title:"節目パック",sub:"10連・特別なCR1枚確定",period:"チケットがあるとき",needTicket:"fushime",theme:["#b08a1a","#1a1206"],accent:"#ffe08a",
+ {id:"fushime",pack:106,bg:"bgfushime.webp",title:"節目パック",sub:"10連・特別なCR1枚確定",period:"チケットがあるとき",needTicket:"fushime",theme:["#b08a1a","#1a1206"],accent:"#ffe08a",
   pulls:[{label:"10回引く",count:10,cost:1,cur:"ticket",guarantee:["FS"]}]},
  {id:"start",pack:1, bg:"bg_p1.webp", title:"スタートダッシュ",sub:"10連・SR以上1枚確定",period:"初回限定",theme:["#b5541a","#3a1206"],accent:"#ffc36a",
   limit:1, pulls:[{label:"10回引く",count:10,cost:100,guarantee:["SR"]}]},
@@ -7869,7 +7870,7 @@ function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPoo
   +(G.limit?'<div class="gLeft">残り <b>'+gachaLeft(G)+'</b> 回</div>':"")
   +(G.pity?'<div class="gvPity"><div><span>'+pityLabel(G)+'確定まで</span><span>あと <b>'+pityLeft(G)+'</b> 回</span></div><div class="gvBar"><i style="width:'+Math.max(0,Math.min(100,(G.pity.n-pityLeft(G))/G.pity.n*100))+'%"></i></div></div>':"")
   +gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div>'
-  +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
+  +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc" onclick="showD(by(\''+c.id+'\'),\'codex\')"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
     :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
   +(!pool.length?'':'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>')
   +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
@@ -7893,7 +7894,7 @@ function gachaSetBlur(G){const bl=$("gachaBlur");if(!(bl&&G&&bl.children&&bl.chi
  if(a.dataset.u!==u){b.style.backgroundImage=u?"url("+u+")":"";b.dataset.u=u;b.classList.add("on");a.classList.remove("on")}}
 function gachaPkHtml(G,big){const art=gachaArtUrl(G),tk=G.needTicket&&tickets(G.needTicket)>0;
  return '<button type="button" class="gPk'+(big?' big':'')+(tk?' hasTk':'')+'" onclick="pickGacha(\''+G.id+'\')"><span class="im" style="display:block;'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'"></span>'
-  +gachaTagHtml(G,"tg")+'<span class="tx"><b>'+escH(String(G.title).replace(/-\d+[a-z]?$/,""))+(tk?'<span class="tkOk">チケットあり</span>':'')+'</b><small>'+escH(G.sub||"")+'</small></span></button>'}
+  +gachaTagHtml(G,"tg")+'<span class="tx"><b>'+escH(String(G.title).replace(/-\d+[a-z]?$/,""))+(tk?'<span class="tkOk">チケットあり</span>':'')+'</b><small>'+escH(gachaNum(G)?"No."+gachaNum(G):(G.sub||""))+'</small></span></button>'}
 function gachaPageHtml(G){const art=gachaArtUrl(G),pool=gachaPool(G),own=pool.filter(c=>ownedCount(c.id)>0).length;
  const cnt={};pool.forEach(c=>cnt[c.rarity]=(cnt[c.rarity]||0)+1);const feat=gachaFeatured(G);
  return '<section class="gPage" id="gb_'+G.id+'" style="--g1:'+G.theme[0]+';--g2:'+G.theme[1]+';--ga:'+G.accent+'">'
@@ -7902,7 +7903,7 @@ function gachaPageHtml(G){const art=gachaArtUrl(G),pool=gachaPool(G),own=pool.fi
   +'<div class="gBody">'+gachaBlockStep(G)
   +(G.limit?'<div class="gLeft">残り <b>'+gachaLeft(G)+'</b> 回</div>':"")
   +(G.pity?'<div class="gvPity"><div><span>'+pityLabel(G)+'確定まで</span><span>あと <b>'+pityLeft(G)+'</b> 回</span></div><div class="gvBar"><i style="width:'+Math.max(0,Math.min(100,(G.pity.n-pityLeft(G))/G.pity.n*100))+'%"></i></div></div>':"")
-  +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
+  +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc" onclick="showD(by(\''+c.id+'\'),\'codex\')"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
     :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
   +(!pool.length?'':'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>')
   +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
