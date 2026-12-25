@@ -2384,8 +2384,11 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 @keyframes hmMv{50%{transform:translateY(3px)}}
 #menu.homeB .hmSide .badgeN{top:-4px;right:-4px}
 #menu.homeB .hmSide .lockMark{font-size:12px}
-.hmSay{position:absolute;left:74px;right:16px;bottom:136px;z-index:4;font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:#000c;border:1px solid #fff5;border-radius:14px 14px 14px 3px;padding:8px 12px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;text-align:left}
-.hmSay.on{opacity:1;transform:none}
+/* セリフ：マンガの吹き出しがポンッと出て、1文字ずつ。カードの下の方に出す（12/26） */
+.hmSay{position:absolute;left:74px;right:14px;bottom:136px;z-index:6;font-size:14px;font-weight:900;line-height:1.45;color:#1a1206;background:#fff;border:3px solid #1a1206;border-radius:22px;padding:9px 14px;box-shadow:4px 4px 0 #1a1206;opacity:0;transform:scale(.3);pointer-events:none;text-align:left;min-height:44px}
+.hmSay:after{content:"";position:absolute;left:34px;top:-16px;border:8px solid transparent;border-bottom:10px solid #1a1206}
+.hmSay.on{opacity:1;transform:none;transition:opacity .15s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+#menu.homeB .hmArt.hop{animation:hmHop .45s ease-out}@keyframes hmHop{30%{transform:translateY(-12px) rotate(-2deg)}60%{transform:translateY(0) rotate(1deg)}}
 .hmPickBtn{position:absolute;right:auto;bottom:auto;left:var(--hmPkX,0);top:var(--hmPkY,0);width:32px;height:32px;padding:0!important;display:flex;align-items:center;justify-content:center;font-size:15px!important;border-color:#ffd24a!important;z-index:4;font-size:11px;font-weight:800;color:#fff;background:#000a;border:1px solid #fff5;border-radius:99px;padding:4px 10px;font-family:inherit;min-height:0;box-shadow:none;margin:0}
 #menu:not(.homeB) .hmHero,#menu:not(.homeB) .hmSay,#menu:not(.homeB) .hmPickBtn{display:none}
 .hmPickBox{max-width:380px;width:92vw}.hmPickBox h3{margin:0 0 2px}.hmPkNote{font-size:11px;color:#9fc0dd;margin-bottom:8px}
@@ -2656,7 +2659,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.74.0</div>
+ <div class="tVer" id="tVer">ver.5.74.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3358,7 +3361,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.74.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.74.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5242,7 +5245,7 @@ function homeLayout(){const m=$("menu");if(!m||m.classList.contains("hide"))retu
  m.style.setProperty("--hmTop",top+"px");m.style.setProperty("--hmBnH",bh+"px");m.style.setProperty("--hmSideH",(bottom-top)+"px");
  const a=$("hmArt");Object.assign(a.style,{left:x+"px",top:cy+"px",width:cw+"px",height:ch+"px"});
  m.style.setProperty("--hmPkX",(x+cw-20)+"px");m.style.setProperty("--hmPkY",(cy+ch-20)+"px");
- const sy=$("hmSay");if(sy)sy.style.bottom=(m.clientHeight-cy-ch+40)+"px";
+ const sy=$("hmSay");if(sy){sy.style.bottom=(m.clientHeight-cy-ch+22)+"px";sy.style.left=Math.max(70,x-26)+"px"}
  // オーラ（レア度の色）とキラキラ
  const fx=$("hmFx");if(fx){const col=getComputedStyle(m).getPropertyValue("--hmC").trim()||"#ffd24a";let h='<div class="hmAura" style="left:'+(x-16)+'px;top:'+(cy-16)+'px;width:'+(cw+32)+'px;height:'+(ch+32)+'px;background:radial-gradient(closest-side,'+col+'aa,'+col+'00)"></div>'
    +'<div class="hmAura" style="left:'+(x-4)+'px;top:'+(cy-4)+'px;width:'+(cw+8)+'px;height:'+(ch+8)+'px;box-shadow:0 0 26px 6px '+col+'aa;animation-delay:1.4s"></div>';
@@ -5257,10 +5260,18 @@ function hmSideCheck(){const sd=$("hmSide"),mo=$("hmMore");if(!sd)return;const o
  if(!sd._sc){sd._sc=1;sd.addEventListener("scroll",hmSideCheck,{passive:true})}}
 addEventListener("resize",()=>{try{homeLayout()}catch(e){}});
 const HOME_LINES=["「いっしょに戦おう！」","「今日はどこへ行く？」","「デッキの準備はできてる？」","「次の勝負も、まかせて」","「新しいカード、もう見た？」"];
-let hmSayT=null;
-function homeSay(){const c=by(homeCardId()),el=$("hmSay");if(!el)return;
- const line=(c&&c.lore)||((c&&c.baseId&&by(c.baseId)||{}).lore)||HOME_LINES[Math.random()*HOME_LINES.length|0];
- el.textContent=line;el.classList.add("on");sfx("sel");clearTimeout(hmSayT);hmSayT=setTimeout(()=>el.classList.remove("on"),3200)}
+// キャラごとのセリフ（12/26 CR54キャラ）。名前で引くので、プロモ版・CR版でも同じセリフ。2つ以上あるときはランダム
+const HOME_SAY={"あの時の鶴です！": ["「あの時は、ありがとうございました！」", "「恩返しに、今日もがんばります！」", "「機を織るところは、見ないでくださいね」"], "あられ姫": ["「さわらないで。こおっちゃうわよ」", "「あられが降ったら、わたしの出番ね」", "「冷たいのは手だけ。心は、ちょっとだけあったかいの」"], "王の側近 ブラフ": ["「その手札、本当に強いのかい？」", "「ハッタリも、通せば真実さ」", "「王の勝負に、負けは似合わない」"], "大当たり王 ジャックポット": ["「今日も大当たりの予感がするぜ」", "「賭けるなら、勝てる方だけにしな」", "「ルーレットは回った。さあ、勝負だ」", "「勝ちつづける男に、運など要らない。――仮面の下の目は、そう言っていた。」"], "雷の勇者 ライカ": ["「雷より速く、いくよ！」", "「ビリッとくる勝負がしたいな」", "「空が光ったら、それは合図だ！」"], "仮面の商人 ムッシュ・マスク": ["「いらっしゃい。今日は何をお探しで？」", "「お代は、あとでいただきますよ」", "「仮面の下？ それは非売品でございます」"], "ギアドラグーン・機竜": ["「ギギ……ガアアッ！」", "「歯車の音が、だんだん速くなっていく」", "「ゴウン……ゴウン……」"], "機械の王 マキナ": ["「わっはっは！ 今日も元気に動いとるか！」", "「こわれたら直せばいい。それが機械じゃ」", "「わしの島の機械は、みんな家族じゃ」", "「わしの島の機械は、みんな家族みたいなもんじゃ」——豪快に笑う王の手は、いつも油で黒い。"], "機巧王子 ギア": ["「父上みたいな王になってみせる！」", "「このゴーグル、似合ってるかな？」", "「新しい部品、見つけてきたよ！」"], "木の勇者 コモク": ["「森のことなら、何でも聞いてください」", "「ミスズイ、また何か企んでますね……」", "「メガネ、くもってないかな」"], "月蝕の女王": ["「月が欠けるとき、わたしは笑う」", "「ひざまずきなさい。夜はわたしのもの」", "「赤い月がきれいでしょう？」"], "幸運の女神 フォルトゥーナ": ["「笑って。運は笑顔が好きなの」", "「今日のあなた、ついてるわよ」", "「女神のほほえみは、気まぐれよ？」", "「笑う者にだけ、女神はほほえみ返す。ラッキーナに古くから伝わる言葉。」"], "鋼鉄の守護騎士": ["「この盾があるかぎり、指一本ふれさせない」", "「守るべきものがいる。それで十分だ」", "「さあ、行こう。うしろはまかせろ」"], "傲慢のルシファー": ["「わたしにひれ伏すがいい」", "「天など、とうに見下ろしている」", "「おまえの願い、聞いてやらなくもない」", "「堕ちたのではない。――天のほうが、わたしに追いつけなかっただけだ」"], "桜の勇者 ハヤテ": ["「拙者、今日も修行でござる」", "「桜が散るまえに、決着をつけよう」", "「父上……拙者は、あきらめぬ」", "「この刀は、だれかを斬るためじゃない。――桜を、明日も咲かせるためだ」"], "サンダードラゴン": ["「ゴロゴロ……ガアアアッ！」", "「雷雲が、近づいてくる……」", "「バチバチッ……グルルル」"], "サンタ・マックロース": ["「プレゼント？ わしがもらってやろう」", "「今夜の空は、わしのものだ」", "「いい子なんて、つまらんのう」"], "時間の神 クロノガ": ["「時は流れず、還るものだ」", "「おまえの一手、すでに見えている」", "「砂時計が、また逆さに流れた」"], "獅子舞 シシマイオー": ["「ガブッとかんで、厄ばらい！」", "「今年いちばんの福、持ってきたぜ！」", "「お祭りだ！ ついてきな！」"], "地震･雷･火事･親父": ["「こわいもの、ぜんぶそろってるぞ！」", "「親父の雷は、いちばん効くぞ！」", "「ゆれるぞ、光るぞ、燃えるぞ！」"], "疾風のカゼマル": ["「見えたときには、もう遅い」", "「風は、止まらぬ」", "「ついてこられるか？」"], "熾天使 セラフィム": ["「六つの翼で、あなたを守ります」", "「燃えつきるまで、この翼は閉じない」", "「光の加護が、ありますように」"], "死の勇者 デス": ["「消えることを恐れるな」", "「イキル、今日こそ決着だ」", "「俺たちは、また巡り会う」"], "しばいぬ侍": ["「拙者、団子が大好きでござる！ ワン！」", "「主君のためなら、どこまでも！ ワン！」", "「しっぽがゆれるのは、うれしいからでござる」"], "将軍 オボロ": ["「金は裏切らぬ」", "「ヒノモトは、わしのものだ」", "「ハヤテめ……まだ刃向かうか」"], "蝕樹のコモク": ["「闇は、もう怖くない」", "「森が……ざわめいている」", "「ぼくは、ぼくのままだよ」"], "除夜の王 ボンノーン": ["「百八つ、ぜんぶ鳴らしてやろう」", "「ゴォォン……煩悩は、捨てたか？」", "「年の終わりは、わしの時間だ」"], "スノードラゴン": ["「ヒュオオオ……」", "「吹雪が、すべてを白くする」", "「グルルル……キィィン」"], "生の勇者 イキル": ["「生きてるって、それだけで最高！」", "「デスとは、また勝負しなきゃな」", "「今日も一日、楽しんでいこう！」"], "聖夜の帝王 ホーリーナイト": ["「ひれ伏せ。今宵の主役は、この帝王だ」", "「聖夜の鐘を、鳴らしてやろう」", "「プレゼントは、勝利だけで十分だ」"], "静林のコノハ": ["「森は騒がない。ただ、待つだけ」", "「一本の矢で、決めてみせる」", "「葉っぱの音、聞こえる？」"], "大天使長 ミカエル": ["「剣を抜くのは、守るときだけだ」", "「天の軍は、おまえの味方だ」", "「さあ、光の道を行こう」"], "ディーラー ルーレ": ["「カードは、嘘をつかないわ」", "「さあ、ベットして」", "「ルーレットの秘密？ ……ないしょ」"], "トルネードラゴン": ["「ゴォォォォ……！」", "「竜巻が、ぜんぶ巻きあげる」", "「グオオッ、ビュウウウ！」"], "発明王子 マキナ": ["「この島を、世界でいちばん楽しい国にする！」", "「新しい発明、見てくれる？」", "「失敗？ それも発明のうちさ！」"], "ハリー･ケン": ["「ゴールは、決めるためにある」", "「パスをくれ！ 決めてみせる！」", "「次の試合も、点を取るぞ」"], "反抗期の天才職人 トルカ": ["「あんたの発明、ネジが一本ゆるいのよ」", "「べ、べつに手伝ってあげてるわけじゃないから」", "「道具は大事にしなさいよね」"], "パンプキング": ["「一夜だけ、城を出てきたぞ」", "「迷ったら、このランタンについてきな」", "「トリック・オア・トリート！」"], "光の勇者 コウ": ["「光があるかぎり、負けない！」", "「アンとは……まだ分かり合えないけど」", "「みんなの道を、照らしてみせる」"], "秘境の歌姫 メロディエ": ["「ラ〜ラ〜♪ 聞いていって」", "「歌は、どこまでも届くの」", "「今日はどんな歌にしようかな」"], "氷雷龍ボルブリザ": ["「ガアアアッ……バリバリッ！」", "「氷と雷が、ぶつかりあう」", "「グルルル……キュイイィン」"], "不動のイワオ": ["「山は動かぬ」", "「主君がどうあろうと、俺はここに立つ」", "「来い。受けとめてやる」"], "憤怒の魔王 サタン": ["「怒りを鎮めろだと？」", "「この炎ごと、受けとめてみせろ」", "「おれを本気にさせたな」"], "ペガサンシャイン": ["「ヒヒーン！」", "「朝いちばんの光を、運んできたよ」", "「バサッ……パカラッ、パカラッ」"], "炎の勇者 ヒエン": ["「燃えてきたぜ！」", "「兄さんにも姉さんにも、負けないからな！」", "「剣の修行、つきあってくれよ！」"], "Mr.K": ["「K……キングのKだ」", "「勝負は、始まる前に決まっている」", "「この帽子に、見覚えはないか？」"], "水の勇者 ミスズイ": ["「ふふっ、いいこと思いついちゃった」", "「コモク兄さん、ちょっと手伝って？」", "「ヒエンったら、また寝ぐせついてる」"], "メェ〜ジン": ["「よい夢を見たかのう？」", "「眠りは、いちばんやさしい加護じゃ」", "「メェ〜……今年も、よい年に」"], "闇の勇者 アン": ["「嫌われるのは、もう慣れた」", "「光だけじゃ、影はできない」", "「コウ……あんたには負けない」"], "雪の勇者 セツ": ["「雪の音、聞いたことある？」", "「冷たいのは平気。慣れてるから」", "「まっしろな世界、きれいでしょう」"], "夢を届けるサンタ・クロース": ["「メリークリスマス！」", "「さあ、配達の時間だ！」"], "夜を渡る黒豹": ["「……」", "「屋根の上は、月と俺だけのものだ」", "「足音？ そんなもの、ない」"], "烈火のホムラ": ["「燃やせ、燃やせぇ！」", "「灰になるまで止まらねえ！」", "「熱いの、好きだろ？」"], "連結機神 ギア・ユニオン": ["「ガシャン……連結、完了」", "「一体では動けない。だから、つながる」", "「ゴウン……ゴウン……全機、起動」"]};
+let hmSayT=null,hmTypeT=null,hmLast="";
+function homeLines(c){if(!c)return HOME_LINES;const b=c.baseId&&by(c.baseId);
+ const L=HOME_SAY[c.name]||(b&&HOME_SAY[b.name]);if(L&&L.length)return L;
+ const lo=c.lore||(b&&b.lore)||"";return (lo.startsWith("「")&&lo.length<=40)?[lo]:HOME_LINES}
+function homeSay(auto){const c=by(homeCardId()),el=$("hmSay");if(!el)return;if(auto&&(!isIntroDone()||$("menu").classList.contains("hide")||document.querySelector(".pov.show")))return;
+ const L=homeLines(c);let line=L[Math.random()*L.length|0];if(L.length>1&&line===hmLast)line=L[(L.indexOf(line)+1)%L.length];hmLast=line;
+ const a=$("hmArt");if(a){a.classList.remove("hop");void a.offsetWidth;a.classList.add("hop")}
+ clearInterval(hmTypeT);clearTimeout(hmSayT);el.classList.remove("on");el.textContent="";void el.offsetWidth;el.classList.add("on");if(!auto)sfx("sel");
+ const ch=[...line];let i=0;hmTypeT=setInterval(()=>{el.textContent=ch.slice(0,++i).join("");if(i>=ch.length)clearInterval(hmTypeT)},55);
+ hmSayT=setTimeout(()=>el.classList.remove("on"),ch.length*55+2600)}
 let hmPickR="all";
 function openHomePick(r){if(typeof r=="string")hmPickR=r;const RO=RARITY_ORDER,cur=homeCardId(),seen=new Set();
  const all=P.filter(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&!c.gItem).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0)||kanaSort(a,b)).filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return true});
@@ -7281,7 +7292,7 @@ function log2(t){$("info").textContent=t;setTimeout(renderEditInfo,1200)}
 /* ================= 画面遷移 ================= */
 function hideAll(){["casino","menu","game","edit","list","codex","gacha","tasks","story","storyTalk","playerSetup","tablet","events","eventDetail","exchange","presents","news","friend","pass","titles","battleTab","menuTab","soloHub","draft","tower","auction","stats","rank","coopLobby","dareHub","coopPage","deckList"].forEach(x=>$(x).classList.add("hide"))}
 function hideP(id){$(id).classList.remove("show")}
-function menu(){if(introMode)return;if(TUT.on){TUT.on=false;tutRender()}hideAll();pending=null;$("ov").classList.remove("show");$("menu").classList.remove("hide");$("app").scrollTop=0;renderMenuLock();applyMenuBg();try{renderPresentBadge();renderNewsBadge();maybeShowImportantNews()}catch(e){}}
+function menu(){if(introMode)return;if(TUT.on){TUT.on=false;tutRender()}hideAll();pending=null;$("ov").classList.remove("show");$("menu").classList.remove("hide");$("app").scrollTop=0;renderMenuLock();applyMenuBg();clearTimeout(window._hmAuto);window._hmAuto=setTimeout(()=>{try{homeSay(true)}catch(e){}},900);try{renderPresentBadge();renderNewsBadge();maybeShowImportantNews()}catch(e){}}
 function setFilter(f){filter=f;renderEdit()}
 // 絞りこみ（能力の言葉）。もう一度押すと外れる
 const EDIT_KW=["突撃","守護","二回攻撃","吸収","突破","貫通されない","凍結","感電","リンク","チェイン","博打","連撃","回復","ドロー","ダメージ"];
