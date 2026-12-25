@@ -2510,7 +2510,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.69.2</div>
+ <div class="tVer" id="tVer">ver.5.69.3</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3192,7 +3192,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.69.2</div>
+  <div class="aboutVer" id="aboutVer">ver.5.69.3</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -9685,7 +9685,8 @@ function draw(side,quiet){let D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch;
 
 /* ================= 数値計算 ================= */
 function aura(side,a){let B=side=="p"?S.pb:S.cb;return B.some(m=>m&&m.aura==a)}
-function ec(c,side){if(c&&c.costFix!=null)return c.costFix;if(S&&S.rule=="blood"&&c.type=="spell")return 0;   // へんてこ：命をけずる呪文
+function ec(c,side){if(c&&c.costFix!=null){const H=S&&(side=="p"?S.ph:S.ch);if(!H||H.includes(c))return c.costFix;delete c.costFix}   // コスト0などの固定は、手札にいる間だけ。場・捨て札に出たら元のコストに戻る
+if(S&&S.rule=="blood"&&c.type=="spell")return 0;   // へんてこ：命をけずる呪文
  if(S&&S.rule=="mini")return c.cost>0?1:0;   // へんてこ：小型化
  if(c.kdT!=null&&S&&c.kdS===side&&c.kdT===ownTurn(side))return 1;   // 禁断召喚：このターンだけコスト1（使った側のターン数で判定）
  let v=S&&S.rule=="reverse"?10-c.cost:c.cost;   // へんてこ：さかさまコスト
