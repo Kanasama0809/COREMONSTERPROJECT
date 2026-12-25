@@ -1978,7 +1978,10 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  background:linear-gradient(#fffdf4,#f2e7c8);border:2px solid var(--rd,#c38c28);
  box-shadow:0 0 0 2px var(--rc,var(--gold)) inset,0 2px 6px #0007}
 .dname .druby{display:block;font-size:9px;font-weight:700;letter-spacing:1px;color:#6b5c3e;line-height:1.2;margin-bottom:1px}
-.dname .dnm{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dname .dnm{display:block;white-space:nowrap;line-height:1.1;font-size:19px}
+.dname .dep{display:block;white-space:nowrap;font-size:11px;font-weight:800;color:#6b5c3e;line-height:1.25}
+.dname x-rb{position:relative;display:inline-block}.dname x-rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;font-size:.45em;font-weight:700;color:#6b5c3e;line-height:1;letter-spacing:0;margin-bottom:1px}
+.dname .dep x-rt{font-size:.68em}.dname .dep.hasRb{padding-top:8px}.dname .dnm.hasRb{padding-top:9px}
 .dart{position:absolute;inset:0;border:5px solid #0f1b2d;border-radius:16px;
  background:linear-gradient(#fdfcf8,#efece2);display:flex;align-items:center;justify-content:center;
  color:#b9b39f;font-size:44px;overflow:hidden;box-sizing:border-box;
@@ -2510,7 +2513,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.69.4</div>
+ <div class="tVer" id="tVer">ver.5.69.5</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3192,7 +3195,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.69.4</div>
+  <div class="aboutVer" id="aboutVer">ver.5.69.5</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5108,7 +5111,7 @@ const EVENTS=[
   desc:"クリスマスの夜、覚醒サンタ・クロースと覚醒サンタ・マックロースが手を組み、聖夜の帝王ホーリーナイトを呼び出した。何回でも挑戦できる。",
   boss:{name:"聖夜の帝王 ホーリーナイト",card:"xm_hk",line:"「ひれ伏せ。今宵の主役は、この帝王だ」",tagline:"聖夜の最強ボス",hp:30000,aggro:1.3,smart:1,jbTurn:6,deck:["xm_santa_a", "xm_santa_a", "xm02", "xm02", "xm03", "xm03", "xm04", "xm04", "xm05", "xm05", "xm06", "xm06", "xm07", "xm07", "xm08", "xm08", "xm09", "xm09", "xm_hk_b", "xm_hk_b", "shokei", "shokei", "b2f11", "b2f11", "b2f07", "b2f07", "b2f14", "b2f14", "xm_hk_b", "b2f19", "xm_mac_a", "xm_mac_a", "xm12", "xm12", "xm13", "xm13", "xm14", "xm14", "xm15", "xm15", "xm16", "xm16", "xm_jb", "xm_jb", "xm_jb", "xm18", "xm19", "xm19", "xm_hk_b", "xm_jb", "shokei", "shokei", "ami", "ami", "mottai", "mottai", "b3l20", "b3l20", "dashpanther", "dashpanther"]},
   secret:{hp:40000,jbTurn:5},
-  reward:{crystal:2512,bell:30,title:"t_xmday",icon:"xm_hk"}},
+  reward:{crystal:2512,bell:30,title:"t_xmday",icon:"xm_hk"},rewardCards:["xm_hk","xm_jb"]},
  // ===== お正月（12/31〜1/10）=====
  {id:"newyear",kind:"boss",open:true,icon:"🎍",tag:"お正月",ticket:"otoshi",gachaPack:104,art:"bgnewyear.webp",
   name:"謹賀新年 福来たる",title:"謹賀新年 福来たる",sub:"ボスバトル・すごろく・おみくじ",
@@ -9862,13 +9865,25 @@ function termNotes(c){const t=String((c&&c.text)||"");
 function kicons(c){let s="";if(c.guard)s+="<span>🛡</span>";if(c.charge)s+="<span>⚡</span>";if(c.double)s+="<span>✌</span>";if(c.noPierce)s+="<span>🚫</span>";if(c.lifesteal)s+="<span>🩸</span>";if(c.cantAttack)s+="<span>⛔</span>";return s}
 /* 名前のふりがな。並び替え用の読み(sortName)をそのまま使う。
    漢字を含まない名前（スライム など）には出さない。 */
-function nameRuby(c){
- if(c.ruby)return '<span class="druby">'+c.ruby+'</span>';   // 個別指定（T・O・Tなど、漢字が無くても出す）
- const nm=c.name||"",rd=c.sortName||"";
- if(!rd||rd==nm)return "";
- if(!/[\u4E00-\u9FFF\u3005]/.test(nm))return "";   // 漢字が無ければ出さない
- return '<span class="druby">'+rd+'</span>';
+function nameRuby(c){   // 個別指定（T・O・Tなど）だけ、今までどおり上に1行で出す
+ return c.ruby?'<span class="druby">'+c.ruby+'</span>':"";
 }
+// ふりがなを漢字の真上にだけ付ける。読みと合わせられないときはふりがなを出さない
+const rbToH=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const rbCls=ch=>/[\u3041-\u3096\u30a1-\u30faー]/.test(ch)?"a":/[\u4e00-\u9fff々〆ヶ0-9A-Za-zα-ω]/.test(ch)?"k":"s";
+function rubyHtml(name,sort){const runs=[];for(const ch of name){const k=rbCls(ch);if(runs.length&&runs[runs.length-1].k===k)runs[runs.length-1].t+=ch;else runs.push({k,t:ch})}
+ if(!runs.some(r=>r.k=="k")||!sort)return name;const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ let m=null;try{m=new RegExp("^"+runs.map(r=>r.k=="k"?"(.+?)":r.k=="a"?esc(rbToH(r.t)):"").join("")+"$").exec(rbToH(sort).replace(/[^\u3041-\u3096ー]/g,""))}catch(e){}
+ if(!m)return name;let gi=1;return runs.map(r=>r.k=="k"?"<x-rb>"+r.t+"<x-rt>"+m[gi++]+"</x-rt></x-rb>":r.t).join("")}
+// 詳細画面の名前：肩書き（最初の空白より前）を上に小さく、名前を下に大きく
+function dNameHtml(c){const nm=c.name||"";
+ if(c.ruby)return nameRuby(c)+'<span class=dnm>'+nm+'</span>';
+ const full=rubyHtml(nm,(c.sortName&&c.sortName!=nm)?c.sortName:null);
+ const m=/^(\S+)[ 　](.+)$/.exec(nm);
+ if(m){const fm=/^(.*?)[ 　](.+)$/.exec(full);if(fm)return '<span class="dep'+(fm[1].includes("<x-rt>")?" hasRb":"")+'">'+fm[1]+'</span><span class=dnm>'+fm[2]+'</span>'}
+ return '<span class="dnm'+(full.includes("<x-rt>")?" hasRb":"")+'">'+full+'</span>'}
+function dNameFit(){const el=document.querySelector("#dc .dname .dnm");if(!el)return;const box=el.parentElement;let f=19;el.style.fontSize=f+"px";
+ while(f>11&&el.scrollWidth>box.clientWidth-14){f--;el.style.fontSize=f+"px"}}
 function rarityHex(c,cls){const r=(c.rarity||"N").toLowerCase();return `<div class="${cls} ${r}">${r.toUpperCase()}</div>`}
 // SR・UR だけ縁を光らせる。N/R は今までどおり、核心レアは専用の見た目を使う
 function rarityEdge(c){const r=c.rarity;return (r=="SR"||r=="UR")?" rr-"+r.toLowerCase():""}
@@ -10072,14 +10087,14 @@ function showD(c,ctx){const img=CARD_IMAGES[c.id];
  let btns=ctx==="codex"?acqBtnHtml(c):"";   // 図鑑から開いたときだけ、入手方法のボタンを出す
  $("ov").classList.toggle("acqOn",ctx==="codex");
  $("dc").innerHTML=`<div class=dstage><div class=dwrap>
-   <div class=dtop><div class=dcost>${c.cost}</div><div class=dname>${nameRuby(c)}<span class=dnm>${c.name}</span></div><div class=dhexWrap>${rarityHex(c,"dhex")}</div></div>
+   <div class=dtop><div class=dcost>${c.cost}</div><div class=dname>${dNameHtml(c)}</div><div class=dhexWrap>${rarityHex(c,"dhex")}</div></div>
    ${img?`<div class=dart style="background:#fff"><img src="${img}"></div>`:`<div class=dart>${c.type=="monster"?"👾":"✨"}</div>`}
    ${c.type=="monster"?`<div class=dst><span class=a>${c.atk}</span><span class=sep>/</span><span class=d>${c.def}</span></div>`:`<div class=dspell>呪文</div>`}
   </div></div>
   <div class=deff>${(S&&S.pb&&b3EffHtml(c,sideOfMon(c)))||markTerms(c.text)||"効果なし"}${termNotes(c)}${loreHtml}</div>${btns}`;
  if(blockAsk)$("blockPop").classList.remove("show"); // 守護中は詳細を見る間ポップを隠す
  $("ov").classList.add("show");
- try{fitDetail();requestAnimationFrame(()=>{try{fitDetail()}catch(e){}})}catch(e){}}
+ try{dNameFit();fitDetail();requestAnimationFrame(()=>{try{dNameFit();fitDetail()}catch(e){}})}catch(e){}}
 function showDById(id){const c=by(id);if(c){showD(c);$("ov").classList.add("topmost")}}
 /* ===== 図鑑：カードの入手方法 =====
    カードごとに、実際のデータから調べる（名前やレア度からは決めない）。
@@ -10113,6 +10128,9 @@ function cardSources(c){const L=[],vis=visibleGachas();
  // かけら交換所（日替わりで並ぶ対象）
  if(!c.promo&&!c.event&&!c.gItem&&!c.bossOnly&&!c.unreleased&&["N","R","SR","UR"].includes(c.rarity))L.push({ic:"🔹",label:"かけら交換所",cond:"日替わりで並ぶことがある",go:{k:"exchange"}});
  // ショップのCR交換
+ // イベントの報酬（カードを直接もらえるイベント）
+ EVENTS.forEach(ev=>{if(!(ev.rewardCards||[]).includes(c.id))return;const on=!!(ev.open!==false&&eventInPeriod(ev));
+  L.push({ic:"🏆",label:"イベント「"+(ev.name||ev.title)+"」の報酬",cond:"ボスに勝つともらえる"+(on?"":"　※今は開催していません"),go:on?{k:"event",a:ev.id}:null})});
  if(c.rarity=="CR"&&!c.event&&!c.promo&&!c.passS&&!c.bossOnly)L.push({ic:"🛒",label:"ショップ：CR交換",cond:"1枚持っていると、もう1枚を🔹"+SHOP_CR_PRICE.toLocaleString()+"で交換できる",go:{k:"shop"}});
  return L}
 // 詳細の下に置くボタン（押すと一覧の窓が開く）
