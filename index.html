@@ -2398,6 +2398,52 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .td,.tabletHint,.aboutNote,.gbSub,.evStory,.cpIntro,.frNote,.evRw,.pEmpty,.stLockMsg,.nwMsg,.askTitle,.ewNote{text-wrap:pretty}
 .cpCopy h2,.ban h2{text-wrap:balance}
 
+/* ===== ガチャ画面リニューアル（12/25 案A）：タブ＋2列のカード → パックの画面 → 画面いっぱいの演出 ===== */
+.gTabs{display:flex;box-sizing:border-box;width:100%;align-self:stretch;background:#0d1530d9;border-radius:12px;padding:4px;gap:4px;margin:4px auto 0;max-width:540px;border:1px solid #ffffff1a}
+.gTabs button{white-space:nowrap}
+.gTabs button{flex:1;padding:9px 0;border-radius:9px;font-weight:800;font-size:13px;color:#9fb0d0;position:relative;background:none;border:0;box-shadow:none;font-family:inherit;margin:0;min-height:0}
+.gTabs button.on{background:#2a3a66;color:#fff}
+.gTabs .dot{position:absolute;top:5px;right:12px;width:8px;height:8px;border-radius:50%;background:#ff4a6a}
+.gGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;box-sizing:border-box;align-self:stretch;max-width:540px;margin:0 auto}
+.gPk{position:relative;display:block;border-radius:12px;overflow:hidden;background:#141c33;text-align:left;border:1px solid #ffffff1f;padding:0;margin:0;color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px #0008;min-height:0}
+.gPk:active{transform:scale(.98)}
+.gPk .im{aspect-ratio:16/9;background:#22375a center/cover}
+.gPk .tx{display:block;padding:7px 8px 8px}.gPk b{display:block;font-size:13px;line-height:1.25}.gPk small{display:block;font-size:11px;color:#9fb0d0;margin-top:2px}
+.gPk.big{grid-column:1/-1}.gPk.big .im{aspect-ratio:3/1}.gPk.big b{font-size:16px}
+.gPk .tg{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:#000b;border:1px solid #fff4}
+.gPk .tg.ev{background:#ff5a7a;border-color:#ff9ab0}.gPk .tg.sp{background:#c9962a;border-color:#ffe08a;color:#2a1a00}
+.gPk .tkOk{display:inline-block;font-size:10px;font-weight:900;color:#2a1a00;background:#ffd24a;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+.gPk.hasTk{box-shadow:0 0 0 2px #ffd24a,0 4px 12px #0008}
+.gEmpty{text-align:center;color:#9fb0d0;font-size:13px;padding:30px 0}
+/* パックの画面 */
+.gPage{width:100%;box-sizing:border-box;align-self:stretch;max-width:540px;margin:0 auto}
+.gpPull .gBtns .pullBtn{flex:1 1 0;min-width:0}
+.gpHero{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#22375a center/cover;box-shadow:0 6px 18px #0009}
+.gpHero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#000c)}
+.gpBack{position:absolute;top:8px;left:8px;z-index:2;background:#000a;border:1px solid #fff4;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;color:#fff;font-family:inherit;margin:0;min-height:0;box-shadow:none}
+.gpHero .tg{position:absolute;top:10px;right:10px;z-index:2;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;background:#000b;border:1px solid #fff4}
+.gpHero .tg.ev{background:#ff5a7a}.gpHero .tg.sp{background:#c9962a;color:#2a1a00}
+.gpHd{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}.gpHd h2{margin:0;font-size:21px;line-height:1.2;text-shadow:0 2px 6px #000}.gpHd div{font-size:12px;color:#dfe8f5;margin-top:2px;text-shadow:0 1px 4px #000}
+.gPage .gBody{margin-top:10px;padding:12px;border-radius:16px;background:#0b1226d9;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gpPull{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:4;margin-top:10px;padding:10px 10px 10px;border-radius:16px;background:#0a0f1ef2;border:1px solid #ffd76a66;box-shadow:0 -4px 18px #000a}
+.gHave{text-align:center;font-size:13px;font-weight:800;color:#dfe8f5;margin:0 0 8px}.gHave b{color:#ffd24a;font-size:17px}
+.gpPull .free10Row{margin-bottom:8px}
+/* 引いたあと：いつも画面いっぱい・まん中に出す */
+#gacha.gRes>.gachaStage{position:fixed;inset:0;z-index:40;min-height:0;margin:0;overflow-y:auto;padding:calc(54px + env(safe-area-inset-top)) 8px calc(150px + env(safe-area-inset-bottom));
+ background:radial-gradient(circle at 50% 40%,#1a2a5a,#02040a 72%);justify-content:center}
+#gacha.gRes>.foot{position:fixed;z-index:41;flex-wrap:wrap}
+#gacha.gRes>.foot .gHave{flex:1 0 100%;order:-1;margin:0 0 2px}
+#gacha.gRes .gachaBlur{display:none}
+.gSkip{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:42;background:#ffffff22;border:1px solid #fff4;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800;color:#fff;font-family:inherit;margin:0;min-height:0;box-shadow:none}
+.gSkip.off{display:none}
+.gachaGrid.gHold{visibility:hidden}
+.gOpenFx{position:fixed;inset:0;z-index:43;background:radial-gradient(circle at 50% 40%,#1a2a5af2,#02040af7 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:auto}
+.gOpenFx .pk{width:min(56vw,210px);aspect-ratio:5/7;border-radius:14px;background:#22375a center/cover;box-shadow:0 0 0 3px #ffd76a,0 0 34px #7fb4ffaa;animation:gpkShk .12s infinite}
+.gOpenFx .pk.tear{animation:gpkTear .45s forwards}
+.gOpenFx small{font-size:12px;color:#9fb0d0}
+@keyframes gpkShk{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@keyframes gpkTear{to{transform:scale(1.7);opacity:0;filter:brightness(3)}}
+.gFlashW{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:44;animation:gFl .6s forwards}@keyframes gFl{from{opacity:1}to{opacity:0}}
 /* ガチャ一覧（11/29）縦に並べる＋背景ぼかし */
 .gachaBlur{position:fixed;inset:-40px;z-index:0;pointer-events:none;display:none}
 .gachaBlur>div{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(20px) brightness(.42) saturate(1.3);opacity:0;transition:opacity .5s}
@@ -2523,7 +2569,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.70.0</div>
+ <div class="tVer" id="tVer">ver.5.71.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -2987,6 +3033,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div id="gachaList" class="gachaList lOnly"></div>
  <div class="gachaStage rOnly">
   
+  <button type="button" id="gachaSkip" class="gSkip" onclick="gachaSkipAll()">スキップ ≫</button>
   <div id="gachaCapsule" class="gachaCapsule">🎴</div>
   <div id="gachaHint" class="gachaHint"></div>
   <div id="gachaGrid" class="gachaGrid hide"></div>
@@ -2997,8 +3044,10 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
   <button id="gachaBtn" class="pullBtn rOnly" onclick="pullGacha()"><span class="pl">1回引く</span><span class="pc">💎100</span></button>
   <button id="gacha10Btn" class="pullBtn ten rOnly" onclick="pull10Gacha()"><span class="pl">10回引く</span><span class="pc">💎900</span></button>
   <button id="stepBtn" class="pullBtn gold hide rOnly" onclick="pullStepGacha()">STEP1</button>
-  <button id="gachaToList" class="backMini rOnly" onclick="gachaBackToList()">一覧へ</button>
-  <button class="sec lOnly gachaMenuBack" onclick="menu()">戻る</button>
+  <button id="gachaAgain" class="pullBtn gold rOnly hide" onclick="gachaAgainGo()"></button>
+  <button id="gachaToList" class="backMini rOnly" onclick="gachaBackToList()">もどる</button>
+  <div id="gachaHave" class="gHave rOnly"></div>
+  <button class="sec lOnly gachaMenuBack" onclick="gachaFootBack()">戻る</button>
   <div class="footLinks lOnly">
    <button class="rateLink" onclick="openExchange()">かけら交換ショップ</button>
   </div>
@@ -3205,7 +3254,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.70.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.71.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5547,12 +5596,7 @@ function renderEventDetail(){
 // イベントの画面から、プロモ弾のガチャへ直接行く
 function openPromoGacha(pack){pack=pack||90;setGachaPack(pack);
  const G=visibleGachas().find(x=>x.pack==pack)||GACHAS.find(x=>x.pack==pack);if(G)gachaPickId=G.id;   // そのイベントのガチャを選んだ状態で開く
- openGacha();
- setTimeout(()=>{const el=G&&document.getElementById("gb_"+G.id);if(!el)return;
-  // 上に固定された見出しの下に、ちょうどブロックの頭が来るようにする（見出しに隠れて次のガチャが目立つのを防ぐ）
-  const app=$("app"),hd=document.querySelector("#gacha .editorHead"),top=hd?hd.getBoundingClientRect().bottom:0;
-  const y=app.scrollTop+el.getBoundingClientRect().top-top-10;if(app.scrollTo)app.scrollTo({top:y,behavior:"smooth"});else app.scrollTop=y;
-  if(el.classList){el.classList.remove("gFlash");void el.offsetWidth;el.classList.add("gFlash")}},80)}
+ openGacha(G&&G.id);}   // そのパックの画面を開く
 // 挑戦の種類（ふつう／覚醒）。stages が無いイベントは1種類だけ
 function eventStages(e){return e&&e.stages&&e.stages.length?e.stages:[{id:"main",name:e.boss.name,card:e.boss.card,ticket:(e.reward&&e.reward.ticket)||1}]}
 function eventStage(e,sid){const L=eventStages(e);return L.find(x=>x.id==sid)||L[0]}
@@ -7442,7 +7486,7 @@ function rollRarityMin(min){
  for(const x of t){if(roll<x.w)return x.r;roll-=x.w}
  return t[t.length-1].r}
 function rollGachaMin(min){return pickFromPool(rollRarityMin(min))}
-function gachaResetView(){gachaRw.forEach((r,i)=>giveGachaRw(i));gachaRw=[];   // めくらずに戻った分もここで渡す
+function gachaResetView(){try{gaStop()}catch(e){}gachaRw.forEach((r,i)=>giveGachaRw(i));gachaRw=[];   // めくらずに戻った分もここで渡す
  gachaBatch=[];gachaOpened=[];gachaNew=[];gachaShard=[];gachaSaved=[];gachaRareQueue=null;
  try{renderStepGacha()}catch(e){}
  $("gachaGrid").classList.add("hide");$("gachaGrid").innerHTML="";$("gachaGrid").classList.remove("single");
@@ -7493,18 +7537,47 @@ function flushGachaPend(){const L=gachaPend();if(!L.length)return;store.set("cmG
  let sh=0;L.forEach(r=>{sh+=r.s||0;if(r.xp)addXp(XP_NEWCARD,"新しいカード")});if(sh)addShard(sh,"前回のガチャ")}
 function showGachaResults(){
  saveGachaBatch();
- gachaMode("result");
+ gachaMode("result");document.body.classList.add("gpOn");
  gachaAnimStart=Date.now();
- gachaFly=true;
- setTimeout(()=>{gachaFly=false},900);   // 演出が済んだら通常描画に戻す
  $("gachaCapsule").classList.add("hide");$("gachaHint").classList.add("hide");
  const grid=$("gachaGrid");
- grid.classList.remove("hide");
+ grid.classList.remove("hide");grid.classList.add("gHold");
  grid.classList.toggle("single",gachaBatch.length===1);
- $("gachaOpenAllBtn").classList.toggle("hide",gachaBatch.length<2);
- renderGachaGrid();
- sfx("draw");
+ $("gachaOpenAllBtn").classList.add("hide");
+ renderGachaGrid();renderGachaHave();
+ const st=document.querySelector("#gacha .gachaStage");if(st)st.scrollTop=0;
+ // パックがふるえて、やぶれる → カードが並んで1枚ずつめくれる（スキップ／タップで飛ばせる）
+ gaStop();$("gachaSkip").classList.remove("off");
+ const G=gachaById(curGacha),art=gachaArtUrl(G)||"";
+ const fx=document.createElement("div");fx.className="gOpenFx";fx.id="gOpenFx";
+ fx.innerHTML='<div class="pk" style="'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'"></div><small>パックをあけています…</small>';
+ fx.onclick=()=>gachaIntroEnd();document.body.appendChild(fx);sfx("draw");
+ gaT.push(setTimeout(()=>{const pk=fx.querySelector(".pk");if(pk)pk.classList.add("tear");gFlash();sfx("cast")},850));
+ gaT.push(setTimeout(gachaIntroEnd,1300));
 }
+let gaT=[];
+function gaStop(){gaT.forEach(clearTimeout);gaT=[];const fx=$("gOpenFx");if(fx)fx.remove()}
+function gFlash(){const f=document.createElement("div");f.className="gFlashW";document.body.appendChild(f);setTimeout(()=>f.remove(),650)}
+function gachaIntroEnd(){if(!$("gOpenFx"))return;gaStop();
+ gachaFly=true;setTimeout(()=>{gachaFly=false},900);
+ const grid=$("gachaGrid");grid.classList.remove("gHold");renderGachaGrid();
+ const n=gachaBatch.length;
+ gachaBatch.forEach((c,i)=>gaT.push(setTimeout(()=>{if(!gachaOpened[i])flipGachaCard(i,true)},500+i*230)));
+ gaT.push(setTimeout(gachaFlipDone,500+n*230+250))}
+// 全部めくれたら、NEW と SR以上を1枚ずつ大きく見せる
+function gachaFlipDone(){gaStop();$("gachaSkip").classList.add("off");
+ const L=[];gachaBatch.forEach((c,i)=>{if(gachaNew[i]||c.rarity=="SR"||c.rarity=="UR"||c.rarity=="CR")L.push({card:c,isNew:gachaNew[i]})});
+ renderGachaHave();
+ if(!L.length)return;const order={N:0,R:1,SR:2,UR:3,CR:4};L.sort((a,b)=>order[a.card.rarity]-order[b.card.rarity]);
+ gachaRareQueue={cards:L,index:0};showRareCard(L[0])}
+function gachaSkipAll(){const had=!!$("gOpenFx");gaStop();$("gachaGrid").classList.remove("hide","gHold");
+ gachaBatch.forEach((c,i)=>{if(!gachaOpened[i])flipGachaCard(i,true,true)});renderGachaGrid();gachaFlipDone()}
+function renderGachaHave(){const G=gachaById(curGacha),h=$("gachaHave");if(h)h.innerHTML="のこり　"+gachaHaveHtml(G);
+ const ag=$("gachaAgain");if(!ag)return;
+ let t=G.pulls&&gpLast&&gpLast.k=="custom"?gpAgain():null;
+ if(t&&gpLast.b.cur=="ticket"&&tickets(packTicket(gpLast.G.pack))<gpLast.b.cost)t=null;   // 券が足りないときは出さない
+ if(t){ag.innerHTML='<span class="pl">もう一度</span><span class="pc">'+escH(t)+'</span>';ag.classList.remove("hide")}else ag.classList.add("hide")}
+function gachaAgainGo(){const L=gpLast;if(!L||gachaBusy)return;gachaRareQueue=null;gaStop();gachaResetView();L.f()}
 /* ===== （使っていない）全画面で1枚ずつ流れてくる案D。12/20に元の演出へ戻した =====
    タップで次へ／スキップで全部めくって結果へ。結果のカードをタップすると詳しく見られる */
 let gpLast=null,gpI=-1,gpDone=false;
@@ -7584,7 +7657,7 @@ function renderGachaGrid(){
   d.innerHTML=`<div class="gCardInner"><div class="gCardFace gCardBack${sv=="std"?"":" slvBack "+slvCls(sv)}"></div><div class="gCardFace gCardFront">${face}${shardMark}</div></div>`;
   d.onclick=()=>flipGachaCard(i);
   g.appendChild(d)})}
-function flipGachaCard(i){const c=gachaBatch[i];
+function flipGachaCard(i,quiet,silent){const c=gachaBatch[i];
  if(!gachaOpened[i]){gachaOpened[i]=true;
   if(!gachaSaved[i]){gachaShard[i]=ownedCount(c.id)>=CARD_MAX;gachaNew[i]=unlockCard(c.id);onGachaPull();gachaSaved[i]=true}
   giveGachaRw(i);
@@ -7600,12 +7673,13 @@ function flipGachaCard(i){const c=gachaBatch[i];
      const sm=document.createElement("div");sm.className="gCardShard";sm.textContent="◆";sm.style.animationDelay=gachaShardDelay();fr.appendChild(sm)}}}
   const rr=c.rarity.toLowerCase();
   const rare=(rr=="sr"||rr=="ur"||rr=="cr");
+  if(silent)return;
   if(rare){
    const flash=document.createElement("div");flash.className="flashOv "+rr;
    document.body.appendChild(flash);setTimeout(()=>flash.remove(),rr=="cr"?1150:650);
   }
   gachaFanfare(c);
-  if(rare)setTimeout(()=>openGachaDetail(i),430); // SR以上はめくった瞬間に詳細+GET!
+  if(rare&&!quiet)setTimeout(()=>openGachaDetail(i),430); // SR以上はめくった瞬間に詳細+GET!
   return}
  openGachaDetail(i)}
 function openGachaDetail(i){const c=gachaBatch[i];
@@ -7700,7 +7774,7 @@ function toggleCalm(){store.set("cmCalm",store.get("cmCalm")=="1"?"0":"1");apply
 function openAbout(){try{devCompRender()}catch(e){}applyCalm();renderEndWarnBtn();renderHbAutoBtn();if($("pidBtn"))$("pidBtn").textContent=playerId()+" 📋";$("aboutPop").classList.add("show");sfx("sel")}
 function closeAbout(){$("aboutPop").classList.remove("show")}
 // 一覧／結果の切り替え（CSSで lOnly・rOnly を出し分ける）
-function gachaMode(m){const g=$("gacha");if(!g)return;
+function gachaMode(m){const g=$("gacha");if(!g)return;if(m!="result")document.body.classList.remove("gpOn");
  g.classList.toggle("gList",m=="list");g.classList.toggle("gRes",m=="result")}
 function isGachaList(){const g=$("gacha");return !!(g&&g.classList.contains("gList"))}
 // 1ブロック分の引くボタン（弾の通貨・ステップアップに合わせる）
@@ -7753,36 +7827,60 @@ function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPoo
   +(!pool.length?'':'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>')
   +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
   +'</div></section>'}
+// 3つのタブ：イベント（期間限定パック）／常設（パック番号の順）／特別（節目パック・福袋・初回限定など）
+let gachaTab=null,gachaPageId=null;
+function gachaGroups3(){const L=visibleGachas();
+ return {ev:L.filter(G=>G.whenEvent),
+  sp:[...L.filter(G=>G.needTicket),...L.filter(G=>!G.whenEvent&&!G.needTicket&&(G.limit||G.dailyLimit))],
+  st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit&&!G.needTicket).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
+function gachaTabOf(G){const g=gachaGroups3();return ["ev","sp","st"].find(k=>g[k].some(x=>x.id===G.id))||"st"}
+function gachaTagHtml(G,cls){const sp=!!(G.needTicket||G.limit||G.dailyLimit)&&!G.whenEvent,ev=!!G.whenEvent;
+ return '<span class="'+cls+(ev?' ev':sp?' sp':'')+'">'+escH(G.needTicket?tkOf(G.needTicket).icon+"×"+tickets(G.needTicket):(ev||sp)?gachaPeriodText(G):"常設")+'</span>'}
+// 持っている券・💎の数（引くボタンの上と、引いたあとの画面に出す）
+function gachaHaveHtml(G){if(!G)return"";
+ const tk=(G.pulls&&G.pulls.some(b=>b.cur=="ticket"))||(!G.pulls&&isTicketPack(G.pack));
+ let h=tk?(tkLabel(packTicket(G.pack))+' <b>'+tickets(packTicket(G.pack))+'</b>枚 もっている'):('💎 <b>'+crystal.toLocaleString()+'</b> もっている');
+ if(free10Ok(G))h+='　🎟️無料10連 <b>'+free10N()+'</b>枚';
+ return h}
+function gachaSetBlur(G){const bl=$("gachaBlur");if(!(bl&&G&&bl.children&&bl.children.length>=2))return;const u=gachaArtUrl(G);const a=bl.querySelector(".on")||bl.children[0],b=bl.children[0]===a?bl.children[1]:bl.children[0];
+ if(a.dataset.u!==u){b.style.backgroundImage=u?"url("+u+")":"";b.dataset.u=u;b.classList.add("on");a.classList.remove("on")}}
+function gachaPkHtml(G,big){const art=gachaArtUrl(G),tk=G.needTicket&&tickets(G.needTicket)>0;
+ return '<button type="button" class="gPk'+(big?' big':'')+(tk?' hasTk':'')+'" onclick="pickGacha(\''+G.id+'\')"><span class="im" style="display:block;'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'"></span>'
+  +gachaTagHtml(G,"tg")+'<span class="tx"><b>'+escH(String(G.title).replace(/-\d+[a-z]?$/,""))+(tk?'<span class="tkOk">チケットあり</span>':'')+'</b><small>'+escH(G.sub||"")+'</small></span></button>'}
+function gachaPageHtml(G){const art=gachaArtUrl(G),pool=gachaPool(G),own=pool.filter(c=>ownedCount(c.id)>0).length;
+ const cnt={};pool.forEach(c=>cnt[c.rarity]=(cnt[c.rarity]||0)+1);const feat=gachaFeatured(G);
+ return '<section class="gPage" id="gb_'+G.id+'" style="--g1:'+G.theme[0]+';--g2:'+G.theme[1]+';--ga:'+G.accent+'">'
+  +'<div class="gpHero" style="'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'"><button type="button" class="gpBack" onclick="gachaToGrid()">‹ もどる</button>'+gachaTagHtml(G,"tg")
+  +'<div class="gpHd"><h2>'+escH(String(G.title))+'</h2><div>'+escH(G.sub||"")+'</div></div></div>'
+  +'<div class="gBody">'+gachaBlockStep(G)
+  +(G.limit?'<div class="gLeft">残り <b>'+gachaLeft(G)+'</b> 回</div>':"")
+  +(G.pity?'<div class="gvPity"><div><span>'+pityLabel(G)+'確定まで</span><span>あと <b>'+pityLeft(G)+'</b> 回</span></div><div class="gvBar"><i style="width:'+Math.max(0,Math.min(100,(G.pity.n-pityLeft(G))/G.pity.n*100))+'%"></i></div></div>':"")
+  +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
+    :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
+  +(!pool.length?'':'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>')
+  +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
+  +'</div>'
+  +'<div class="gpPull"><div class="gHave">'+gachaHaveHtml(G)+'</div>'+gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div></div>'
+  +'</section>'}
 function renderGachaList(){
- const box=$("gachaList");if(!box)return;const {ev,st}=gachaGroups();
- box.innerHTML=(ev.length?'<div class="gvH"><span class="ev">開催中</span>イベント・限定</div>'+ev.map(gachaBlockHtml).join(""):"")
-  +(st.length?'<div class="gvH"><span>いつでも</span>常設パック</div>'+st.map(gachaBlockHtml).join(""):"");
- if(free10N()>0)box.innerHTML='<div class="free10Bar"><span class="ic">🎟️</span><div><b>選べる無料10連チケット</b><small>常設パックで使える（ヒノモトはのぞく）・'+FREE10.use.slice(5).replace("-","/")+'まで</small></div><span class="cnt">×'+free10N()+'</span></div>'+box.innerHTML;
- renderGachaPick();
+ const box=$("gachaList");if(!box)return;
+ if(gachaPageId){const G=visibleGachas().find(x=>x.id===gachaPageId);if(G){box.innerHTML=gachaPageHtml(G);gachaSetBlur(G);return}gachaPageId=null}
+ const g=gachaGroups3();
+ if(!gachaTab||!g[gachaTab].length)gachaTab=g.ev.length?"ev":g.sp.some(G=>G.needTicket)?"sp":"st";
+ const dot=g.sp.some(G=>G.needTicket);
+ const L=g[gachaTab];
+ box.innerHTML=(free10N()>0?'<div class="free10Bar"><span class="ic">🎟️</span><div><b>選べる無料10連チケット</b><small>常設パックで使える（ヒノモトはのぞく）・'+FREE10.use.slice(5).replace("-","/")+'まで</small></div><span class="cnt">×'+free10N()+'</span></div>':'')
+  +'<div class="gTabs">'+[["ev","イベント"],["st","常設"],["sp","特別"]].map(([k,n])=>'<button type="button" class="'+(gachaTab==k?"on":"")+'" onclick="setGachaTab(\''+k+'\')">'+n+(k=="sp"&&dot?'<i class="dot"></i>':'')+'</button>').join("")+'</div>'
+  +(L.length?'<div class="gGrid">'+L.map((G,i)=>gachaPkHtml(G,i==0&&gachaTab!="st")).join("")+'</div>':'<div class="gEmpty">'+(gachaTab=="ev"?"いま開催中のイベントパックはありません":"いま引ける特別なガチャはありません")+'</div>');
+ gachaSetBlur(L[0]);
 }
-/* ガチャ（デザインA）：上にパックを横に並べて、選んだパックだけを大きく出す */
-let gachaPickId=null;
-function gachaThumb(G){if(G.art)return TREE_BASE_URL+G.art;if(G.banner)return TREE_BASE_URL+G.banner;
- const ev=EVENTS.find(e=>e.gachaPack==G.pack);if(ev){const im=eventArtImg(ev);if(im)return im}
- if(!G.whenEvent){if(gThumbCache[G.id])return gThumbCache[G.id];   // 通常パック：持っている中でいちばん高いレアの絵（同じレアはランダム）。1枚も無ければそのパックのURからランダム
-  const RO=RARITY_ORDER,L=P.filter(c=>packHasCard(G.pack,c)&&CARD_IMAGES[c.id]);
-  const own=L.filter(c=>ownedCount(c.id)>0);let pool=[];
-  if(own.length){const top=Math.max(...own.map(c=>RO[c.rarity]||0));pool=own.filter(c=>(RO[c.rarity]||0)==top)}
-  else pool=L.filter(c=>c.rarity=="UR");
-  if(pool.length){const c=pool[Math.random()*pool.length|0];return gThumbCache[G.id]=CARD_IMAGES[c.id]}}
- const pc=P.find(c=>(packOf(c)==G.pack||(c.packs&&c.packs.includes(G.pack)))&&c.rarity=="CR"&&CARD_IMAGES[c.id]);if(pc)return CARD_IMAGES[pc.id];
- return G.bg?TREE_BASE_URL+G.bg:""}
-let gThumbCache={};   // ガチャ画面を開くたびに選び直す
-// パックの短い名前（「パック」を省いて、番号は2行目に。言葉の途中で折れないように）
-function gachaShortName(G){const t=String(G.title).replace("パック","").trim();const m=t.match(/^(.*?)(-\w+)$/);return m?escH(m[1])+'<br>'+escH(m[2]):escH(t)}
-function renderGachaPick(scroll){const L=visibleGachas(),box=$("gpPick");if(box)box.innerHTML="";
- if(!L.some(G=>G.id===gachaPickId)){const g=gachaGroups();gachaPickId=((g.ev[0]||g.st[0])||{}).id||null}
- document.querySelectorAll("#gachaList .gBlock").forEach(b=>{const on=b.id==="gb_"+gachaPickId;b.classList.toggle("gvOn",on);b.classList.toggle("gvShut",!on)});
- const G=L.find(x=>x.id===gachaPickId),bl=$("gachaBlur");
- if(bl&&G&&bl.children&&bl.children.length>=2){const u=gachaArtUrl(G);const a=bl.querySelector(".on")||bl.children[0],b=bl.children[0]===a?bl.children[1]:bl.children[0];
-  if(a.dataset.u!==u){b.style.backgroundImage=u?"url("+u+")":"";b.dataset.u=u;b.classList.add("on");a.classList.remove("on")}}
- if(scroll){const el=$("gb_"+gachaPickId),app=$("app");if(el&&app)setTimeout(()=>{const y=el.offsetTop-90;if(app.scrollTo)app.scrollTo({top:y,behavior:"smooth"});else app.scrollTop=y},30)}}
-function pickGacha(id){if(id===gachaPickId)return;gachaPickId=id;sfx("sel");renderGachaPick(true)}
+function setGachaTab(k){if(gachaTab===k)return;gachaTab=k;sfx("sel");renderGachaList()}
+function gachaToGrid(){const G=gachaById(gachaPageId);gachaPageId=null;if(G)gachaTab=gachaTabOf(G);sfx("sel");renderGachaList();$("app").scrollTop=0}
+function gachaFootBack(){if(gachaPageId)return gachaToGrid();menu()}
+let gThumbCache={};
+let gachaPickId=null;   // 互換のため残す（今は gachaPageId を使う）
+function renderGachaPick(){}
+function pickGacha(id){gachaPageId=id;sfx("sel");renderGachaList();$("app").scrollTop=0}
 // ガチャのバナーに、そのパックのSR以上のカードをランダムで3枚並べる（開くたびに変わる）
 function gachaShowcase(G){const RO=RARITY_ORDER;
  const pool=P.filter(c=>(packOf(c)==G.pack||(c.packs&&c.packs.includes(G.pack)))&&!c.unreleased&&!c.bossOnly&&CARD_IMAGES[c.id]&&(RO[c.rarity]||0)>=(RO.SR||0)&&c.rarity!="CR");   // CRは出さない
@@ -7821,9 +7919,10 @@ async function pullCustom(G,b){if(gachaBusy||!b)return;gpLast={k:"custom",f:()=>
  gachaBusy=false}
 function guaranteeText(g){const c={};(g||[]).forEach(r=>c[r]=(c[r]||0)+1);
  return Object.keys(c).map(r=>r=="FS"?"特別なCR "+c[r]+"枚確定（まだ持っていないものから）":r=="CRx"?"CR（勇者以外） "+c[r]+"枚確定":r+"以上 "+c[r]+"枚確定").join("・")}
-function gachaBackToList(){if(gachaBusy)return;
- gachaResetView();gachaMode("list");renderGachaList();$("app").scrollTop=0;renderGachaPick(true);sfx("sel")}
-function openGacha(){gThumbCache={};try{free10Daily()}catch(e){}hideAll();$("gacha").classList.remove("hide");$("app").scrollTop=0;
+function gachaBackToList(){if(gachaBusy)return;gachaRareQueue=null;
+ gachaPageId=visibleGachas().some(G=>G.id===curGacha)?curGacha:null;   // 引いたパックの画面にもどる
+ gachaResetView();gachaMode("list");renderGachaList();$("app").scrollTop=0;sfx("sel")}
+function openGacha(pageId){gachaPageId=(typeof pageId=="string")?pageId:null;gThumbCache={};try{free10Daily()}catch(e){}hideAll();$("gacha").classList.remove("hide");$("app").scrollTop=0;
  gachaMode("list");
  gachaResetView();renderPackTabs();renderGachaButtons();renderStepGacha();renderGachaList();guideOnce("gacha")}
 
@@ -10182,7 +10281,7 @@ function acqHtml(c){const L=cardSources(c);
   :'<div class="acqRow"><div class="acqT"><small>入手方法未設定</small></div></div>')+'</div>'}
 // 入手先へ移動
 function acqGo(k,a){hideP("acqPop");hideD();
- if(k=="gacha"){gachaPickId=a;openGacha();try{setGachaMode(false)}catch(e){}setTimeout(()=>{const el=$("gb_"+a);if(el){el.classList.add("acqFlash");setTimeout(()=>el.classList.remove("acqFlash"),1600)}},80);return}
+ if(k=="gacha"){openGacha(a);try{setGachaMode(false)}catch(e){}setTimeout(()=>{const el=$("gb_"+a);if(el){el.classList.add("acqFlash");setTimeout(()=>el.classList.remove("acqFlash"),1600)}},80);return}
  if(k=="event")return openEventDetail(a);
  if(k=="story")return openStory();
  if(k=="pass")return openPass();
