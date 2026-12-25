@@ -1533,6 +1533,28 @@ body.gpOn .tabBar{display:none}
 .packTab{flex:0 0 auto;padding:5px 12px;border-radius:99px;font-size:11px;background:#1c2b3e;border:1px solid #3a557d;color:#bcd6ee;font-weight:900;cursor:pointer}
 .packTab.on{background:linear-gradient(#2b8dff,#1263e0);border-color:#70d7ff;color:#fff}
 .codexGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:3px 0 6px}
+/* 図鑑 案B */
+.codexGrid.cx4{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding-bottom:80px}
+.codexGrid.cx4 .ctile{border-width:2px;border-radius:9px}
+.codexGrid.cx4 .cnumBig{font-size:10px}
+.codexGrid.cxAlb{display:block;padding-bottom:80px}
+.cxAll{display:flex;align-items:center;gap:8px;margin:4px 2px 10px;font-size:13px;font-weight:900;color:#ffd24a}
+.cxBar{display:block;flex:1;height:8px;border-radius:99px;background:#ffffff1a;overflow:hidden}.cxBar i{display:block;height:100%;background:linear-gradient(90deg,#6ae0a0,#ffd24a)}
+.cxPk{position:relative;display:block;width:100%;aspect-ratio:3/1;margin:0 0 10px;padding:0;border:1px solid #ffffff26;border-radius:14px;overflow:hidden;background:#13213a;color:#fff;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 12px #0008;min-height:0}
+.cxPk:active{transform:scale(.98)}
+.cxPk .im{position:absolute;inset:0;background:center/cover}
+.cxPk:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d 0%,#0008 45%,#0000 75%),linear-gradient(0deg,#000b,#0000 50%)}
+.cxPk .nm{position:absolute;left:12px;top:10px;z-index:1}.cxPk .nm b{display:block;font-size:17px;text-shadow:0 2px 6px #000}.cxPk .nm small{display:block;font-size:11px;color:#dfe8f5;margin-top:2px}
+.cxPk .pc{position:absolute;right:12px;top:8px;z-index:1;font-size:24px;font-weight:900;color:#ffd24a;text-shadow:0 2px 6px #000}.cxPk .pc small{font-size:12px}
+.cxPk .cxBar{position:absolute;left:12px;right:12px;bottom:10px;z-index:1}
+.cxPk.done{border:2px solid #ffd24a;box-shadow:0 0 14px #ffd24a88}
+.cxBack{display:inline-block;margin:0 8px 0 0;padding:4px 10px;border-radius:99px;background:#1a2a48;border:1px solid #2f5a8d;color:#fff;font-size:12px;font-weight:800;font-family:inherit;min-height:0;box-shadow:none}
+.cxRar{grid-column:1/-1;display:flex;gap:4px;margin:2px 0 4px}
+.cxRar button{flex:1;min-width:0;padding:4px 0;border-radius:8px;background:#ffffff0f;border:1px solid #ffffff1f;color:#dfe8f5;font-family:inherit;font-size:10px;font-weight:800;line-height:1.25;min-height:0;box-shadow:none;margin:0}
+.cxRar button i{display:block;font-style:normal}.cxRar button b{display:block;font-size:11px}
+.cxRar button.on{background:#2a7bff;border-color:#6ab0ff;color:#fff}
+.cxRar .rR i{color:#6ab8ff}.cxRar .rSR i{color:#c29bff}.cxRar .rUR i{color:#ffd76a}.cxRar .rCR i{color:#7ff0ff}
+#codex.cxAlbum .kwBar{display:none}
 .ctile{position:relative;aspect-ratio:.72/1;border:3px solid #0f1b2d;border-radius:13px;background:linear-gradient(#faf3e0,#eadfc0);overflow:hidden;cursor:pointer;box-shadow:0 0 0 2px var(--gold) inset,0 3px 8px #0009}
 .ctile.spellface{background:linear-gradient(#e2f7ee,#bee8d6);box-shadow:0 0 0 2px #3aa682 inset,0 3px 8px #0009}
 .ctile.unowned{filter:grayscale(1) brightness(.4)}
@@ -2569,7 +2591,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.71.1</div>
+ <div class="tVer" id="tVer">ver.5.72.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3015,12 +3037,12 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
   <div class="srchRow hide" id="codexSrchRow"><span class="srchBox"><input id="codexSearch" type="search" class="srchIn" placeholder="カード名・効果で探す" autocomplete="off" enterkeyhint="search" oninput="setCodexSearch(this.value)"><button type="button" id="codexSrchX" class="srchX hide" onclick="setCodexSearch('');$('codexSearch').value=''" aria-label="検索をクリア">×</button></span></div>
  </div>
  <div id="codexGrid" class="codexGrid"></div>
- <div class="pageNav">
+ <div class="pageNav hide">
   <button id="codexPrev" class="sec mini" onclick="codexPrevPage()">◀ 前へ</button>
   <span id="codexPageLabel">1 / 1</span>
   <button id="codexNext" class="sec mini" onclick="codexNextPage()">次へ ▶</button>
  </div>
- <div class="foot"><button type="button" class="sec" onclick="menu()">戻る</button></div>
+ <div class="foot"><button type="button" class="sec" onclick="codexFootBack()">戻る</button></div>
 </div>
 
 <div id="gacha" class="hide gList">
@@ -3254,7 +3276,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.71.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.72.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -7270,7 +7292,7 @@ function packLabel(p){return PACK_LABELS[p]||("第"+p+"弾")}
 let codexPackKeys=[];
 function codexPacks(){
  const map={};
- P.filter(c=>isVisible(c)||(c.codexSeen&&hasEncountered(c.id))).forEach(c=>{const p=codexTabOf(c);(map[p]=map[p]||[]).push(c)});   // 戦ったボスのカード（codexSeen）は、出会ったらプロモに白黒で残す
+ P.filter(c=>isVisible(c)||c.fs||(c.codexSeen&&hasEncountered(c.id))).forEach(c=>{const p=codexTabOf(c);(map[p]=map[p]||[]).push(c)});   // 戦ったボスのカード（codexSeen）は、出会ったらプロモに白黒で残す
  if(map[0])map[0].sort((a,b)=>((a.no||(by(a.baseId)||{}).no)||999)-((b.no||(by(b.baseId)||{}).no)||999)||(a.rarity=="CR")-(b.rarity=="CR"));   // プロモは番号順（CRは元カードの後ろ）
  if(map[92]){const go={c:0,v:1,f:2};map[92].sort((a,b)=>(go[a.b2]-go[b.b2])||((a.rarity=="CR")-(b.rarity=="CR")))}   // 第2弾：嵐の境目→ボルテア→フロスティア（CRはそれぞれの最後）
  if(map[96]){const go={s:0,l:1};map[96].sort((a,b)=>(go[a.b3]-go[b.b3])||((a.rarity=="CR")-(b.rarity=="CR")))}   // 第3弾：ソレイユ→ルナール
@@ -7282,8 +7304,8 @@ function codexPacks(){
 }
 let codexPack=0,codexPage=0,codexGroup=null;   // codexGroup：第2弾の陣営でしぼりこみ（c/v/f、null=全部）
 const CODEX_PAGE_SIZE=6; // 3列×2段。縦長カード比率のままスクロール無しに収めるため9から変更
-function openCodex(){codexType="all";codexKw=null;codexQuery="";codexSrchOpen=false;try{$("codexSearch").value=""}catch(e){}hideAll();$("codex").classList.remove("hide");$("app").scrollTop=0;codexPack=0;codexPage=0;codexGroup=null;renderCodex();completeWelcome("codex");guideOnce("codex")}
-function setPack(i){codexPack=i;codexPage=0;codexGroup=null;renderCodex()}
+function openCodex(){codexType="all";codexKw=null;codexQuery="";codexSrchOpen=false;try{$("codexSearch").value=""}catch(e){}hideAll();$("codex").classList.remove("hide");$("app").scrollTop=0;codexPack=-1;codexPage=0;codexGroup=null;codexRar="all";renderCodex();completeWelcome("codex");guideOnce("codex")}
+function setPack(i){codexPack=i;codexPage=0;codexGroup=null;codexRar="all";sfx("sel");renderCodex();$("app").scrollTop=0}
 // 図鑑の絞りこみ（種類・能力ワード・自由入力）。まだ出会っていないカードは、名前や能力がわからないように、絞りこみ中は出さない
 let codexType="all",codexKw=null,codexQuery="",codexSrchOpen=false,codexQT=null;
 function codexFiltering(){return codexType!="all"||!!codexKw||!!codexQuery}
@@ -7298,19 +7320,42 @@ function setCodexGroup(k){codexGroup=codexGroup==k?null:k;codexPage=0;sfx("sel")
 function codexPageCount(){const pack=codexView();return Math.max(1,Math.ceil(pack.length/CODEX_PAGE_SIZE))}
 function codexPrevPage(){if(codexPage>0){codexPage--;renderCodex()}}
 function codexNextPage(){if(codexPage<codexPageCount()-1){codexPage++;renderCodex()}}
+/* 図鑑（12/25 リニューアル 案B）：はじめはアルバム（パックごとのバナーと集まりぐあい）→ 押すとそのパックを4列でスクロール。
+   常設パックで持っていないカードは空枠（番号だけ）。レア度でしぼれる */
+let codexRar="all";
+const CODEX_BANNER={0:"",1:"p1",92:"volt",96:"meian",97:"kikou",100:"luckina",103:"hinomoto",101:"xmas",102:"tenma",104:"newyear",106:"fushime",98:"makina",95:"shokuju",94:"dragon",91:"halloween",90:"promo"};
+function codexBanner(k,L){const gid=CODEX_BANNER[k];const G=gid&&GACHAS.find(g=>g.id==gid);let u=G?gachaArtUrl(G):"";
+ if(!u){const c=(L||[]).find(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&(c.rarity=="UR"||c.rarity=="CR"))||(L||[]).find(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]);if(c)u=CARD_IMAGES[c.id]}
+ return u}
+function codexCount(L){const A=L.filter(c=>!c.bossOnly);return [A.filter(c=>ownedCount(c.id)>0).length,A.length]}
+function codexToAlbum(){codexPack=-1;codexRar="all";codexType="all";codexKw=null;codexQuery="";codexSrchOpen=false;try{$("codexSearch").value=""}catch(e){}sfx("sel");renderCodex();$("app").scrollTop=0}
+function codexFootBack(){if(codexPack>=0)return codexToAlbum();menu()}
+function setCodexRar(r){codexRar=codexRar==r?"all":r;sfx("sel");renderCodex()}
 function renderCodex(){
- const packs=codexPacks();
- const tabs=$("packTabs");tabs.innerHTML="";
- packs.forEach((_,i)=>{const b=document.createElement("button");b.className="packTab"+(i==codexPack?" on":"");b.textContent=packLabel(codexPackKeys[i]);b.onclick=()=>setPack(i);tabs.appendChild(b)});
- const fullPack=packs[codexPack]||[],pack=codexView();
- const owned=fullPack.filter(c=>ownedCount(c.id)>0).length,cnt=fullPack.filter(c=>!c.bossOnly).length;   // ボスのカードは数に入れない（手に入らない）
- $("codexInfo").textContent=`${packLabel(codexPackKeys[codexPack])}　${owned}/${cnt}種類`+(codexFiltering()?`　（絞りこみ中 ${pack.length}件）`:"");
+ const packs=codexPacks(),cx=$("codex"),g=$("codexGrid");
+ $("packTabs").innerHTML="";$("packTabs").classList.add("hide");
+ const album=codexPack<0||codexPack>=packs.length;cx.classList.toggle("cxAlbum",album);
+ if(album){codexPack=-1;
+  const all=packs.flat(),[ao,an]=codexCount(all);
+  $("codexInfo").textContent="ぜんぶ　"+ao+" / "+an+"種類";
+  ["codexKwBar","codexGroups","codexSrchRow"].forEach(id=>$(id).classList.add("hide"));
+  g.className="codexGrid cxAlb";
+  g.innerHTML='<div class="cxAll"><div class="cxBar"><i style="width:'+(an?ao/an*100:0)+'%"></i></div><b>'+Math.floor(an?ao/an*100:0)+'%</b></div>'
+   +packs.map((L,i)=>{const k=codexPackKeys[i],[o,n]=codexCount(L),pc=n?Math.floor(o/n*100):0,u=codexBanner(k,L);
+    return '<button type="button" class="cxPk'+(n&&o>=n?' done':'')+'" onclick="setPack('+i+')"><span class="im" style="'+(u?'background-image:url('+u+')':'')+'"></span>'
+     +'<span class="nm"><b>'+escH(packLabel(k))+'</b><small>'+o+' / '+n+' 種類</small></span><span class="pc">'+pc+'<small>%</small></span>'
+     +'<span class="cxBar"><i style="width:'+pc+'%"></i></span></button>'}).join("");
+  return}
+ $("codexKwBar").classList.remove("hide");
+ const key=codexPackKeys[codexPack],fullPack=packs[codexPack]||[];let pack=codexView();
+ const [owned,cnt]=codexCount(fullPack);
+ $("codexInfo").innerHTML='<button type="button" class="cxBack" onclick="codexToAlbum()">‹ アルバム</button>'+escH(packLabel(key))+'　'+owned+'/'+cnt+'種類'+(codexFiltering()?'　（絞りこみ中 '+pack.length+'件）':'');
  {const open=codexSrchOpen||!!codexQuery,T=[["all","全部"],["monster","モンスター"],["spell","呪文"]];
   $("codexKwBar").innerHTML=kwBarHtml(open,codexKw,"setCodexKw","toggleCodexSearch","resetCodexFilters",codexFiltering(),
    T.map(([k,l])=>'<button type="button" class="kwB kwT'+(codexType==k?' on':'')+'" onclick="setCodexType(\''+k+'\')">'+l+'</button>').join("")+'<span class="kwSep"></span>');
   $("codexSrchRow").classList.toggle("hide",!open);$("codexSrchX").classList.toggle("hide",!codexQuery)}
- // 第2弾：陣営ごとの見出し（押すとその陣営の最初のページへ）と、パックごとの集まり具合
- {const gb=$("codexGroups"),is2=codexPackKeys[codexPack]===92;gb.classList.toggle("hide",!is2);
+ // 第2弾：陣営ごとの見出しと、パックごとの集まり具合
+ {const gb=$("codexGroups"),is2=key===92;gb.classList.toggle("hide",!is2);
   if(is2){const G=[["c","🌀 嵐の境目"],["v","⚡ ボルテア"],["f","❄️ フロスティア"]];
    const cur=codexGroup;
    const pk=k=>{const L=P.filter(c=>c.b2&&!c.unreleased&&c.rarity!="CR"&&(c.b2=="c"||c.b2==k));return L.filter(c=>ownedCount(c.id)>0).length+"/"+L.length};
@@ -7318,32 +7363,34 @@ function renderCodex(){
      return '<button type="button" class="cgBtn cg-'+k+(cur==k?' on':'')+'" data-g="'+k+'"><b>'+lb+'</b><span>'+L.filter(c=>ownedCount(c.id)>0).length+'/'+L.length+'</span></button>'}).join("")
     +'<div class="cgPacks">⚡ボルテアパック '+pk("v")+'　❄️フロスティアパック '+pk("f")+(codexGroup?'　<u>全部を見る</u>':'')+'</div>';
    gb.querySelectorAll(".cgBtn").forEach(b=>b.addEventListener("click",()=>setCodexGroup(b.dataset.g)));
-   const u=gb.querySelector(".cgPacks u");if(u)u.addEventListener("click",()=>{codexGroup=null;codexPage=0;renderCodex()})}}
- const start=codexPage*CODEX_PAGE_SIZE,items=pack.slice(start,start+CODEX_PAGE_SIZE);
- const g=$("codexGrid");g.innerHTML="";
- if(!items.length&&codexFiltering()){const t=document.createElement("div");t.className="srchNone";t.textContent="条件に合うカードが見つかりませんでした（まだ出会っていないカードは出ません）";g.appendChild(t)}
+   const u=gb.querySelector(".cgPacks u");if(u)u.addEventListener("click",()=>{codexGroup=null;renderCodex()})}}
+ // レア度（持っている数／全部）。押すとそのレア度だけにしぼる
+ const RR=["N","R","SR","UR","CR"].filter(r=>fullPack.some(c=>c.rarity==r&&!c.bossOnly));
+ const rarHtml='<div class="cxRar"><button type="button" class="'+(codexRar=="all"?"on":"")+'" onclick="setCodexRar(\'all\')">全部</button>'+RR.map(r=>{const L=fullPack.filter(c=>c.rarity==r&&!c.bossOnly),o=L.filter(c=>ownedCount(c.id)>0).length,hid=r=="CR"&&!crRevealed();
+   return '<button type="button" class="r'+r+(codexRar==r?" on":"")+'" onclick="setCodexRar(\''+r+'\')"><i>'+(hid?"？？":r)+'</i><b>'+o+'/'+L.length+'</b></button>'}).join("")+'</div>';
+ if(codexRar!="all")pack=pack.filter(c=>c.rarity==codexRar);
+ g.className="codexGrid cx4";g.innerHTML=rarHtml;
+ const perm=key!==0;   // 常設パック（プロモ以外）は、持っていないカードを空枠にする
+ if(!pack.length){const t=document.createElement("div");t.className="srchNone";t.textContent=codexFiltering()?"条件に合うカードが見つかりませんでした（まだ出会っていないカードは出ません）":"このレア度のカードはありません";g.appendChild(t)}
  // 非CRだけで通し番号を振る（CR解禁で他の番号がズレない）。CRは元カードの番号に -c を付ける
  let _pos=0;const _num={};fullPack.forEach(c=>{if(c.rarity!=="CR"){_pos++;_num[c.id]=_pos}});let _tot=_pos;
- if(codexPackKeys[codexPack]===0){pack.forEach(c=>{if(c.no&&c.rarity!=="CR")_num[c.id]=c.no});P.forEach(c=>{if(c.no)_num[c.id]=c.no});_tot=PROMO_TOTAL}   // プロモは決まった番号
- items.forEach((c,idx)=>{
+ if(key===0){pack.forEach(c=>{if(c.no&&c.rarity!=="CR")_num[c.id]=c.no});P.forEach(c=>{if(c.no)_num[c.id]=c.no});_tot=PROMO_TOTAL}   // プロモは決まった番号
+ pack.forEach(c=>{
   const n=ownedCount(c.id),seen=hasEncountered(c.id);
   const numLabel = c.rarity==="CR"
    ? (_num[c.baseId]?String(_num[c.baseId]).padStart(3,"0"):"???")+"-c"
    : `${String(_num[c.id]).padStart(3,"0")}/${String(_tot).padStart(3,"0")}`;
   const d=document.createElement("div");
-  if(n<=0&&!seen){
+  if(n<=0&&(!seen||perm)){
    d.className="ctile unknown";
    d.innerHTML=`<div class=cnumBig>${numLabel}</div>`;
   }else{
    const img=CARD_IMAGES[c.id];
    d.className="ctile"+(c.type=="spell"?" spellface":"")+rarityEdge(c)+(c.rarity=="CR"?" crframe":"")+(n<=0?" unowned":"");
-   d.innerHTML=`<div class=cost>${c.cost}</div>${rarityHex(c,"chex")}<div class=cart>${img?`<img src="${img}">`:(c.type=="monster"?"👾":"✨")}</div><div class=cnum>${numLabel}</div>${n>0?`<div class=owned>×${n}</div>`:""}`;
+   d.innerHTML=`<div class=cost>${c.cost}</div>${rarityHex(c,"chex")}<div class=cart>${img?`<img src="${img}" loading="lazy">`:(c.type=="monster"?"👾":"✨")}</div><div class=cnum>${numLabel}</div>${n>0?`<div class=owned>×${n}</div>`:""}`;
    d.onclick=()=>showD(c,"codex");
   }
   g.appendChild(d)});
- $("codexPageLabel").textContent=(codexPage+1)+" / "+codexPageCount();
- $("codexPrev").disabled=codexPage<=0;
- $("codexNext").disabled=codexPage>=codexPageCount()-1;
 }
 
 /* ================= ガチャ(ベータ演出) ================= */
