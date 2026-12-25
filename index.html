@@ -2510,7 +2510,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.69.3</div>
+ <div class="tVer" id="tVer">ver.5.69.4</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3192,7 +3192,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.69.3</div>
+  <div class="aboutVer" id="aboutVer">ver.5.69.4</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3201,6 +3201,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="aboutSnd"><span>バナーの自動切り替え</span><button type="button" class="sec mini" id="hbAutoBtn" onclick="toggleHbAuto()">オン</button></div>
  <div class="aboutSnd"><span>ターンエンドの確認</span><button type="button" class="sec mini" id="ewBtn" onclick="toggleEndWarn()">オン</button></div>
  <div class="aboutSnd"><span>プレイヤーID</span><button type="button" class="sec mini" id="pidBtn" onclick="copyPlayerId()">------</button></div>
+ <div id="devCompBox"></div>
  <div class="aboutSnd"><span>対戦の設定</span><button type="button" class="sec mini" onclick="openBattleSet()">⚙ ひらく</button></div>
  <div class="aboutSnd"><span>演出を減らす</span><button type="button" class="sec mini" id="calmBtn" onclick="toggleCalm()">オフ</button></div>
  <div class="aboutSnd"><span>父の説明</span><button type="button" class="sec mini" onclick="guideReset()">もう一度見る</button></div>
@@ -7657,7 +7658,7 @@ function saveMain(){const t=$("saveCode");
 // 演出を減らす：光り続ける・点滅する演出を止める（端末に保存）
 function applyCalm(){const on=store.get("cmCalm")=="1";document.body.classList.toggle("calm",on);if($("calmBtn"))$("calmBtn").textContent=on?"オン":"オフ"}
 function toggleCalm(){store.set("cmCalm",store.get("cmCalm")=="1"?"0":"1");applyCalm();sfx("sel")}
-function openAbout(){applyCalm();renderEndWarnBtn();renderHbAutoBtn();if($("pidBtn"))$("pidBtn").textContent=playerId()+" 📋";$("aboutPop").classList.add("show");sfx("sel")}
+function openAbout(){try{devCompRender()}catch(e){}applyCalm();renderEndWarnBtn();renderHbAutoBtn();if($("pidBtn"))$("pidBtn").textContent=playerId()+" 📋";$("aboutPop").classList.add("show");sfx("sel")}
 function closeAbout(){$("aboutPop").classList.remove("show")}
 // 一覧／結果の切り替え（CSSで lOnly・rOnly を出し分ける）
 function gachaMode(m){const g=$("gacha");if(!g)return;
@@ -11284,6 +11285,37 @@ function xmDayResult(won){const id=S&&S.opp&&String(S.opp.id||"");if(id!=="ev_xm
  else{if(T().xmDayS)return;const old=xmDayOld();ttSet("xmDayS",1);
   presentSend({id:"xmday_secret",title:"聖夜の最強ボス戦 シークレット報酬",msg:"本気のホーリーナイトに勝利！",items:[...(old?[{type:"crystal",n:3000}]:cards),cr,bell]})}
  setTimeout(()=>log2Toast("🎁 報酬をプレゼントボックスに送りました"),900)}
+
+/* ===== 開発者用：シーズンパスと開催中イベントのコンプ（1回だけ）=====
+   DEV_IDS のプレイヤーIDのときだけ、設定（ⓘ）にボタンが出る。押すとすぐ cmDevComp=1 になり、ボタンは二度と出ない。 */
+const DEV_IDS=["FGKNZC"];
+function devCompShow(){return DEV_IDS.includes(playerId())&&store.get("cmDevComp")!=="1"}
+function devCompRender(){const b=$("devCompBox");if(!b)return;b.innerHTML=devCompShow()?'<button type="button" class="gold" style="width:100%;margin-top:8px" onclick="devComplete()">🛠 開発者用：シーズンパスとイベントをコンプ</button>':""}
+function devComplete(){if(!devCompShow())return;store.set("cmDevComp","1");devCompRender();
+ let gem=0,shd=0;const tk={};const done=[];
+ // シーズンパス：両方のパスを解放して、全部の段を受け取る
+ try{const se=passSeason(),st=passState();if(se&&st){st.pts=Math.max(st.pts||0,se.tiers*se.ptPer);
+  Object.keys(se.lanes).forEach(k=>{const L=se.lanes[k];st.open[k]=true;st.got[k]=st.got[k]||[];
+   for(let i=1;i<=se.tiers;i++){if(st.got[k].includes(i))continue;st.got[k].push(i);const cid=L.rw[i];
+    if(cid){unlockCard(cid)}else{const r=passNormal(se,L,i);if(r.type=="crystal")gem+=r.n;else if(r.type=="shard")shd+=r.n;else if(r.type=="ticket")tk[r.kind]=(tk[r.kind]||0)+r.n}}});
+  passSave(st);done.push(se.name)}}catch(e){}
+ // 開催中のイベント：ボス・ミッションをぜんぶ達成して受け取る
+ eventsActive().forEach(e=>{try{
+  if(e.missions){const st=evMisOf(e.id);st.wins=Math.max(st.wins||0,99);st.fast=1;st.spell=1;st.lsAwake=1;st.bestStreak=Math.max(st.bestStreak||0,99);st.f=st.f||{};
+   e.missions.forEach(m=>{if(m.type=="flag")st.f[m.key]=1;else if(m.type=="cnt")st.f[m.key]=Math.max(st.f[m.key]||0,m.goal)});
+   st.stWin=st.stWin||{};(e.stages||[]).forEach(x=>st.stWin[x.id]=1);evMisSave(e.id,st);
+   e.missions.filter(m=>!m.daily).forEach(m=>{if(!evMisGot(e,m)){st.got=st.got||[];st.got.push(m.id);if(m.tk){const k=eventTicket(e);tk[k]=(tk[k]||0)+m.tk}else gem+=(m.reward||0)}});
+   evMisSave(e.id,st)}
+  if(e.id=="tenma")["tmMi","tmMiA","tmSa","tmSaA"].forEach(k=>ttSet(k,1));
+  if(e.id=="xmas"){ttSet("xmN",1);ttSet("xmDark",1);store.set("cmXmEver","1")}
+  if(e.id=="newyear")["nyMe","nyMeA","nySm","nySmA"].forEach(k=>ttSet(k,1));
+  if(e.id=="xmday"){const r=e.reward,bell={type:"ticket",kind:"bell",n:r.bell},cr={type:"crystal",n:r.crystal},cards=[{type:"card",id:"xm_hk",n:1},{type:"card",id:"xm_jb",n:1}];
+   if(!T().xmDay){ttSet("xmDay",1);ttSet("xmDayV",2);presentSend({id:"xmday_win2",title:"聖夜の最強ボス戦 クリア報酬",msg:"聖夜の帝王 ホーリーナイトに勝利！",items:[...cards,cr,bell,{type:"icon",id:r.icon}]})}
+   if(!T().xmDayS){const old=xmDayOld();ttSet("xmDayS",1);presentSend({id:"xmday_secret",title:"聖夜の最強ボス戦 シークレット報酬",msg:"本気のホーリーナイトに勝利！",items:[...(old?[{type:"crystal",n:3000}]:cards),cr,bell]})}}
+  done.push(e.name)}catch(x){}});
+ if(gem){crystal+=gem;saveCrystal()}if(shd){shard+=shd;saveShard()}Object.entries(tk).forEach(([k,n])=>setTickets(tickets(k)+n,k));
+ try{titleCheck()}catch(e){}try{renderCrystalDisplays();renderMenuBadge();renderPresentBadge()}catch(e){}
+ sfx("win");log2Toast("🛠 コンプしました："+done.join("・")+"（💎"+gem+"・かけら"+shd+"・券"+Object.values(tk).reduce((a,b)=>a+b,0)+"枚）")}
 /* ===== お正月「謹賀新年 福来たる」（12/31〜1/10） =====
    ・ボス：メェ〜ジン／シシマイオー（ふつう・覚醒）。勝つと🧧お年玉袋と🎲サイコロ（サイコロは1日5個まで）
    ・すごろく：30マス。止まったマスの報酬。ゴールで新春開運パックのCR（全部持っていれば💎500）。何周でもできる
