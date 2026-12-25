@@ -2337,8 +2337,11 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 #menu .m4pair .m4.big .m4nm{font-size:21px}
 #menu .m4pair .m4.big .m4sub{font-size:10px;color:#fff;opacity:.9}
 /* ===== ホーム 案B（12/25）：好きなカードを画面いっぱいに。左に丸いボタン、右上にイベントのバナー1つ（自動で切りかえ） ===== */
-#menu.homeB .hmHero{position:absolute;inset:0;z-index:1;background:#0a1424 center 22%/cover no-repeat;cursor:pointer}
-#menu.homeB .hmHero:after{content:"";position:absolute;inset:0;background:linear-gradient(#050b18e6 0%,#050b1800 24%,#050b1800 52%,#050b18f2 84%);pointer-events:none}
+#menu.homeB .hmHero{position:absolute;inset:0;z-index:1;background:#0a1424;overflow:hidden}
+#menu.homeB .hmBlur{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(18px) brightness(.45) saturate(1.2)}
+#menu.homeB .hmHero:after{content:"";position:absolute;inset:0;background:linear-gradient(#050b18d9 0%,#050b1800 22%,#050b1800 70%,#050b18e6 92%);pointer-events:none}
+/* カードの絵は切らずに全部見せる。バナーの下から、ひとりで／だれかとの上までのあいだに収める */
+#menu.homeB .hmArt{position:absolute;z-index:2;left:64px;right:64px;top:calc(var(--hmTop,112px) + 25vw - 6px);bottom:96px;background:center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 8px 20px #000c)}
 #menu.homeB.hasBg:before{display:none}
 #menu.homeB .menuTop,#menu.homeB .homeBanner,#menu.homeB .contPanel,#menu.homeB .menu4{position:relative;z-index:3}
 #menu.homeB .homeBanner{position:absolute;right:10px;top:var(--hmTop,112px);width:50%;margin:0;z-index:4}
@@ -2365,13 +2368,20 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 #menu.homeB .hmSide{gap:20px}
 #menu.homeB .hmSide .badgeN{top:-4px;right:-4px}
 #menu.homeB .hmSide .lockMark{font-size:12px}
-.hmSay{position:absolute;left:74px;right:16px;top:58%;z-index:4;font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:#000c;border:1px solid #fff5;border-radius:14px 14px 14px 3px;padding:8px 12px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;text-align:left}
+.hmSay{position:absolute;left:70px;right:16px;bottom:136px;z-index:4;font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:#000c;border:1px solid #fff5;border-radius:14px 14px 14px 3px;padding:8px 12px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;text-align:left}
 .hmSay.on{opacity:1;transform:none}
-.hmPickBtn{position:absolute;right:10px;top:calc(var(--hmTop,112px) + 25vw + 14px);z-index:4;font-size:11px;font-weight:800;color:#fff;background:#000a;border:1px solid #fff5;border-radius:99px;padding:4px 10px;font-family:inherit;min-height:0;box-shadow:none;margin:0}
+.hmPickBtn{position:absolute;right:10px;bottom:98px;z-index:4;font-size:11px;font-weight:800;color:#fff;background:#000a;border:1px solid #fff5;border-radius:99px;padding:4px 10px;font-family:inherit;min-height:0;box-shadow:none;margin:0}
 #menu:not(.homeB) .hmHero,#menu:not(.homeB) .hmSay,#menu:not(.homeB) .hmPickBtn{display:none}
 .hmPickBox{max-width:380px;width:92vw}.hmPickBox h3{margin:0 0 2px}.hmPkNote{font-size:11px;color:#9fc0dd;margin-bottom:8px}
-.hmPickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:56dvh;overflow-y:auto;padding:2px}
-.hmPickGrid button{position:relative;aspect-ratio:5/7;border-radius:8px;border:2px solid #2a4060;background:#0d1a2e center/cover;padding:0;margin:0;min-height:0;box-shadow:none;cursor:pointer}
+.hmPickGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:58dvh;overflow-y:auto;padding:2px 2px 6px}
+.hmPickGrid button{position:relative;display:flex;flex-direction:column;border-radius:10px;border:2px solid #2a4060;background:#0d1a2e;padding:0;margin:0;min-height:0;box-shadow:none;cursor:pointer;overflow:hidden;font-family:inherit;color:#fff}
+.hmPickGrid button i{display:block;aspect-ratio:1/1;background:center/cover}
+.hmPickGrid button b{display:block;font-size:10px;line-height:1.25;padding:3px 3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmPickGrid button em{position:absolute;left:3px;top:3px;font-style:normal;font-size:9px;font-weight:900;background:#000b;border-radius:4px;padding:0 4px}
+.hmPickGrid button.on:after{content:"✓ 今のカード";position:absolute;left:0;right:0;top:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#0008;font-size:12px;font-weight:900;color:#ffd24a}
+.hmPickRar{display:flex;gap:4px;margin:4px 0 8px}
+.hmPickRar button{flex:1;min-width:0;padding:6px 0;border-radius:8px;background:#ffffff12;border:1px solid #ffffff26;color:#dfe8f5;font-family:inherit;font-size:12px;font-weight:800;min-height:0;box-shadow:none;margin:0}
+.hmPickRar button.on{background:#2a7bff;border-color:#6ab0ff;color:#fff}
 .hmPickGrid button.on{border-color:#ffd24a;box-shadow:0 0 10px #ffd24a}
 .hmPickGrid button.r-CR{border-color:#bff8ff}.hmPickGrid button.r-UR{border-color:#f0c76a}
 @media (max-height:620px){#menu .hbTrack{height:108px}.hmAv{width:42px;height:42px}#menu .homeName .hmNm{font-size:17px}}
@@ -2630,13 +2640,13 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.73.0</div>
+ <div class="tVer" id="tVer">ver.5.73.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
 
 <div id="menu" class="homeB">
- <div id="hmHero" class="hmHero" onclick="homeSay()"></div>
+ <div id="hmHero" class="hmHero"><div class="hmBlur" id="hmBlur"></div><div class="hmArt" id="hmArt" onclick="homeSay()"></div></div>
  <div id="hmSay" class="hmSay"></div>
  <button type="button" id="hmPickBtn" class="hmPickBtn" onclick="openHomePick()">⭐ 入れかえ</button>
  <svg id="menuScene" class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -2748,7 +2758,8 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 </div>
 
 <div id="hmPickPop" class="pov" onclick="hideP('hmPickPop')"><div class="confirmBox hmPickBox" onclick="event.stopPropagation()">
- <h3>ホームに出すカード</h3><div class="hmPkNote">持っているカードから選べます</div>
+ <h3>ホームに出すカード</h3>
+ <div id="hmPickRar" class="hmPickRar"></div>
  <div id="hmPickGrid" class="hmPickGrid"></div>
  <div class="confirmBtns"><button type="button" class="sec" onclick="hideP('hmPickPop')">閉じる</button></div>
 </div></div>
@@ -3325,7 +3336,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.73.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.73.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5195,7 +5206,7 @@ function renderHomeArt(){const a=$("m4artSolo"),b=$("m4artDare");if(a)a.style.ba
 function homeCardId(){const id=store.get("cmHomeCard");if(id&&by(id)&&ownedCount(id)>0&&CARD_IMAGES[id])return id;
  const RO=RARITY_ORDER,own=P.filter(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&!c.gItem).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0));
  return own.length?own[0].id:"hien_cr"}
-function renderHomeHero(){const h=$("hmHero");if(!h)return;const id=homeCardId();h.style.backgroundImage=CARD_IMAGES[id]?"url("+CARD_IMAGES[id]+")":"";
+function renderHomeHero(){const h=$("hmHero");if(!h)return;const id=homeCardId(),u=CARD_IMAGES[id]?"url("+CARD_IMAGES[id]+")":"";$("hmArt").style.backgroundImage=u;$("hmBlur").style.backgroundImage=u;
  const on=isIntroDone();const sd=$("hmSide"),pb=$("hmPickBtn");if(sd)sd.classList.toggle("hide",!on);if(pb)pb.classList.toggle("hide",!on);
  try{const se=passSeason(),pbn=$("hmPassBtn");if(pbn){pbn.classList.toggle("hide",!(se&&on));const st=passState();$("hmPassBadge").classList.toggle("hide",!(se&&(passReady(st)||(passFreeLeft(se,st)&&!Object.values(st.open).some(Boolean)))))}}catch(e){}
  // 左のボタンと右のバナーの高さを、上の名前の段のすぐ下にそろえる
@@ -5205,10 +5216,14 @@ let hmSayT=null;
 function homeSay(){const c=by(homeCardId()),el=$("hmSay");if(!el)return;
  const line=(c&&c.lore)||((c&&c.baseId&&by(c.baseId)||{}).lore)||HOME_LINES[Math.random()*HOME_LINES.length|0];
  el.textContent=line;el.classList.add("on");sfx("sel");clearTimeout(hmSayT);hmSayT=setTimeout(()=>el.classList.remove("on"),3200)}
-function openHomePick(){const RO=RARITY_ORDER,cur=homeCardId(),seen=new Set();
- const L=P.filter(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&!c.gItem).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0)||kanaSort(a,b)).filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return true});
- $("hmPickGrid").innerHTML=L.length?L.map(c=>'<button type="button" class="r-'+c.rarity+(c.id==cur?" on":"")+'" style="background-image:url('+CARD_IMAGES[c.id]+')" onclick="pickHomeCard(\''+c.id+'\')" aria-label="'+escH(c.name)+'"></button>').join(""):'<div class="hmPkNote">まだカードを持っていません</div>';
- $("hmPickPop").classList.add("show");sfx("sel")}
+let hmPickR="all";
+function openHomePick(r){if(typeof r=="string")hmPickR=r;const RO=RARITY_ORDER,cur=homeCardId(),seen=new Set();
+ const all=P.filter(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&!c.gItem).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0)||kanaSort(a,b)).filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return true});
+ const RR=["CR","UR","SR","R","N"].filter(x=>all.some(c=>c.rarity==x));if(hmPickR!="all"&&!RR.includes(hmPickR))hmPickR="all";
+ $("hmPickRar").innerHTML=["all",...RR].map(x=>'<button type="button" class="'+(hmPickR==x?"on":"")+'" onclick="openHomePick(\''+x+'\')">'+(x=="all"?"全部":x)+'</button>').join("");
+ const L=hmPickR=="all"?all:all.filter(c=>c.rarity==hmPickR);
+ $("hmPickGrid").innerHTML=L.length?L.map(c=>'<button type="button" class="r-'+c.rarity+(c.id==cur?" on":"")+'" onclick="pickHomeCard(\''+c.id+'\')"><i style="background-image:url('+CARD_IMAGES[c.id]+')"></i><em>'+c.rarity+'</em><b>'+escH(c.name)+'</b></button>').join(""):'<div class="hmPkNote">まだカードを持っていません</div>';
+ $("hmPickGrid").scrollTop=0;$("hmPickPop").classList.add("show");sfx("sel")}
 function pickHomeCard(id){store.set("cmHomeCard",id);hideP("hmPickPop");renderHomeHero();homeSay()}
 function homeBannerShow(i,manual){if(manual)hbHold=Date.now()+8000;hbIdx=i;const t=$("hbTrack"),d=$("hbDots");if(!t)return;
  [...t.children].forEach((el,j)=>el.classList.toggle("on",j==i));if(d)[...d.children].forEach((el,j)=>el.classList.toggle("on",j==i))}
