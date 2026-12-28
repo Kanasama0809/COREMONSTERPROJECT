@@ -2408,6 +2408,26 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .hmPickRar button.on{background:#2a7bff;border-color:#6ab0ff;color:#fff}
 .hmPickGrid button.on{border-color:#ffd24a;box-shadow:0 0 10px #ffd24a}
 .hmPickGrid button.r-CR{border-color:#bff8ff}.hmPickGrid button.r-UR{border-color:#f0c76a}
+/* ルミナリア：寮わけの水晶 */
+.passHouse{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:#2a1a4ae6;border:1px solid #b08aff;text-align:left;width:100%;box-sizing:border-box}
+.passHouse>span{font-size:24px}.passHouse div{flex:1;min-width:0}.passHouse b{display:block;font-size:13px;color:#fff}.passHouse small{display:block;font-size:10.5px;color:#cdb8ff;margin-top:2px;line-height:1.4}
+.passHouse button{flex:0 0 auto;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:900;background:#b08aff;color:#1a0a30;border:0;margin:0;min-height:0}
+.passHouse.on{border-color:var(--lc);background:#14102ae6}.passHouse.on b{color:var(--lc)}
+.lmSpin{font-size:64px;margin:10px 0 4px;transition:transform .1s}.lmSpinBox{position:relative}
+.lmGlow{animation:lmGlow .5s ease-in-out infinite alternate}@keyframes lmGlow{from{filter:drop-shadow(0 0 8px #b08aff)}to{filter:drop-shadow(0 0 30px #fff)}}
+.lmShake{animation:lmShake .12s infinite}@keyframes lmShake{25%{transform:translate(-2px,1px) rotate(-3deg)}75%{transform:translate(2px,-1px) rotate(3deg)}}
+.lmFlash{position:fixed;inset:0;background:#fff;z-index:60;pointer-events:none;animation:gFl .7s forwards}
+.lmHouse{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid #b08aff88;background:linear-gradient(90deg,#2a1a4ae6,#0e0a20e6);color:#fff;text-align:left;font-family:inherit;box-shadow:0 4px 12px #0008;min-height:0}
+.lmHouse .ic{font-size:30px;flex:0 0 auto}.lmHouse div{flex:1;min-width:0}.lmHouse small{display:block;font-size:10px;color:#cdb8ff;font-weight:800}.lmHouse b{display:block;font-size:16px}.lmHouse em{display:block;font-style:normal;font-size:10.5px;color:#b8b0d0;margin-top:2px}
+.lmHouse .go{font-size:22px;color:#d8c0ff}
+.lmHouse.on{border-color:var(--lc);background:linear-gradient(90deg,#1a1430e6,#0a0818e6);box-shadow:0 0 0 1px var(--lc),0 4px 12px #0008}.lmHouse.on b{color:var(--lc)}
+.lmBox{text-align:center;max-width:360px}.lmBox h3{margin:6px 0 12px;font-size:17px}
+.lmOrb{font-size:46px;filter:drop-shadow(0 0 14px #b08aff);animation:lmOrb 2.4s ease-in-out infinite}.lmOrb.on{animation:lmPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lmOrb{50%{transform:translateY(-4px);filter:drop-shadow(0 0 22px #d8c0ff)}}@keyframes lmPop{from{transform:scale(.2);opacity:0}}
+.lmStep{font-size:11px;color:#cdb8ff;font-weight:800}
+.lmAns{display:flex;flex-direction:column;gap:8px}.lmAns button{padding:12px;border-radius:12px;font-size:14px;font-weight:800;margin:0}
+.lmRes h3 b{color:var(--lc);font-size:22px}.lmRes p{font-size:13px;line-height:1.6;margin:0 0 10px}
+.lmTitle{font-size:13px;font-weight:900;color:#ffd24a;margin-bottom:8px}
 @media (max-height:620px){#menu .hbTrack{height:108px}.hmAv{width:42px;height:42px}#menu .homeName .hmNm{font-size:17px}}
 
 /* ===== ストーリー（デザインC） ===== */
@@ -2664,7 +2684,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.74.5</div>
+ <div class="tVer" id="tVer">ver.5.75.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3366,7 +3386,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.74.5</div>
+  <div class="aboutVer" id="aboutVer">ver.5.75.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3476,7 +3496,8 @@ const TREE_BASE_URL="https://raw.githubusercontent.com/Kanasama0809/COREMONSTERP
 ["lk01", "lk01cr", "lk02", "lk02cr", "lk03", "lk03cr", "lk04", "lk05", "lk06", "lk07", "lk08", "lk09", "lk10", "lk11", "lk12", "lk13", "lk14", "lk15", "lk16", "lk17", "lk18", "lk19", "lk20", "lk21", "lk22", "lk23", "lk24", "lk25", "lk26", "lk27", "lk28", "lk29", "lk30", "lk31", "lk32", "lk33", "lk34", "lk35", "lk36", "lk37", "lk38", "lk39", "lk40", "lk41", "lk42", "lk43", "lk44", "lk45", "lk46", "lk47", "lk48", "lk49", "lk50"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});
 ["xm01", "xm02", "xm03", "xm04", "xm05", "xm06", "xm07", "xm08", "xm09", "xm10", "xm11", "xm12", "xm13", "xm14", "xm15", "xm16", "xm17", "xm18", "xm19", "xm20", "xm01cr", "xm11cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.xm01_pr=TREE_BASE_URL+"pr-santa.webp";
 ["s3a1", "s3a2", "s3a3", "s3a4", "s3a5", "s3d1", "s3d2", "s3d3", "s3d4", "s3d5", "tm01", "tm02", "tm03", "tm04", "tm05", "tm06", "tm07", "tm08", "tm09", "tm10", "tm11", "tm12", "tm13", "tm14", "tm15", "tm16", "tm17", "tm18", "tm19", "tm20", "tm10cr", "tm20cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 天魔（12/1）
-["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr", "mrkcr", "b2f08cr", "b3l22cr", "b3m39cr", "lk07cr", "hn09cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";CARD_IMAGES.ny01_pr=TREE_BASE_URL+"pr-meejin.webp";CARD_IMAGES.ny02_pr=TREE_BASE_URL+"pr-shishimai.webp";CARD_IMAGES.xm_hk=TREE_BASE_URL+"holyknight.webp";CARD_IMAGES.xm_jb=TREE_BASE_URL+"jinglebell.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
+["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr", "mrkcr", "b2f08cr", "b3l22cr", "b3m39cr", "lk07cr", "hn09cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});
+["s4k1", "s4s1", "s4k2", "s4s2", "s4k3", "s4s3", "s4s4", "s4k4", "s4b1", "s4g1", "s4b2", "s4g2", "s4b3", "s4g3", "s4b4", "s4g4", "s4tk", "s4tb", "s4ts", "s4tg", "s4al", "s4alcr", "s4k4b", "s4s4b", "s4tkb", "s4tsb", "s4b4b", "s4g4b", "s4tbb", "s4tgb"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 王立魔法学校ルミナリア（1/1）CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";CARD_IMAGES.ny01_pr=TREE_BASE_URL+"pr-meejin.webp";CARD_IMAGES.ny02_pr=TREE_BASE_URL+"pr-shishimai.webp";CARD_IMAGES.xm_hk=TREE_BASE_URL+"holyknight.webp";CARD_IMAGES.xm_jb=TREE_BASE_URL+"jinglebell.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
 CARD_IMAGES.s3a5_pr=TREE_BASE_URL+"pr-michael.webp";CARD_IMAGES.s3d5_pr=TREE_BASE_URL+"pr-satan.webp";   // 天魔のプレミアム
 CARD_IMAGES.xm11_pr=TREE_BASE_URL+"pr-mackrose.webp";   // クリスマスパック（11/25）・プレミアム
 const TREE_IMAGES={base:TREE_BASE_URL+"tree_base.webp",N:TREE_BASE_URL+"tree_n.webp",R:TREE_BASE_URL+"tree_r.webp",SR:TREE_BASE_URL+"tree_sr.webp",UR:TREE_BASE_URL+"tree_ur.webp",CR:TREE_BASE_URL+"tree_cr.webp"};
@@ -3616,6 +3637,36 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"id": "b3m39cr", "type": "monster", "cost": 6, "name": "鋼鉄の守護騎士", "rarity": "CR", "atk": 3000, "def": 6000, "text": "守護。【リンク「マキナ」】：自分のほかのモンスター全てのDEF+1000", "link": ["マキナ"], "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}], "guard": 1, "pack": 106, "sortName": "こうてつのしゅごきし", "baseId": "b3m39", "fs": 1},
 {"id": "lk07cr", "type": "monster", "cost": 6, "name": "王の側近 ブラフ", "rarity": "CR", "atk": 4000, "def": 4000, "text": "登場時、【博打】表：相手のモンスター1体を破壊する／裏：次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "onActs": [{"a": "gamble", "h": [{"a": "kill"}], "t": [{"a": "debuffOne", "atk": 2000}]}], "gamble": 1, "pack": 106, "sortName": "おうのそっきんぶらふ", "baseId": "lk07", "fs": 1},
 {"id": "hn09cr", "type": "monster", "cost": 5, "name": "仮面の商人 ムッシュ・マスク", "rarity": "CR", "atk": 2500, "def": 3500, "text": "登場時、自分の山札を2枚ドローし、自分のHPを-1000する。さらに、相手の手札を1枚ランダムに捨てさせる", "onActs": [{"a": "draw", "n": 2}, {"a": "selfDmg", "x": 1000}, {"a": "discardEnemy", "n": 1}], "pack": 106, "sortName": "かめんのしょうにんむっしゅますく", "baseId": "hn09", "fs": 1},
+{"type": "monster", "id": "s4k1", "name": "見習い炎術師 リオ", "sortName": "みならいえんじゅつしりお", "cost": 2, "atk": 1000, "def": 1000, "text": "突撃。【リンク「首席」】：ATK+1000", "rarity": "R", "charge": 1, "link": ["首席"], "pas": [{"if": "link", "atk": 1000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4s1", "name": "つむじ風の新入生 フウタ", "sortName": "つむじかぜのしんにゅうせいふうた", "cost": 2, "atk": 1500, "def": 500, "text": "突撃。攻撃時、自分の山札を1枚ドローする", "rarity": "R", "charge": 1, "atkEff": "draw1", "house": "s", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4k2", "name": "紅蓮のスカーレット", "sortName": "ぐれんのすかーれっと", "cost": 3, "atk": 2000, "def": 1500, "text": "突撃。【連撃2】ATK+1000", "rarity": "R", "charge": 1, "pas": [{"if": "ren2", "atk": 1000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4s2", "name": "いたずら旋風 クルル", "sortName": "いたずらせんぷうくるる", "cost": 3, "atk": 1500, "def": 1500, "text": "突撃。登場時、【博打】表：ATK+1500／裏：自分の山札を1枚ドローする", "rarity": "R", "charge": 1, "gamble": 1, "onActs": [{"a": "gamble", "h": [{"a": "selfBuff", "perm": 1, "atk": 1500}], "t": [{"a": "draw", "n": 1}]}], "house": "s", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4k3", "name": "紅竜の監督生 レオニス", "sortName": "こうりゅうのかんとくせいれおにす", "cost": 4, "atk": 2500, "def": 2000, "text": "【突破】。【リンク「竜」】：ATK+1000", "rarity": "SR", "link": ["竜"], "pas": [{"pierce": 1}, {"if": "link", "atk": 1000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4s3", "name": "翠鷹の監督生 アルテ", "sortName": "すいようのかんとくせいあるて", "cost": 4, "atk": 2000, "def": 2500, "text": "登場時、相手のDEF2000以下のモンスター1体を破壊する", "rarity": "SR", "onActs": [{"a": "kill", "maxDef": 2000}], "house": "s", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4s4", "name": "天空の首席 ソラリス", "sortName": "てんくうのしゅせきそらりす", "cost": 6, "atk": 4000, "def": 3500, "text": "突撃。二回攻撃", "rarity": "UR", "charge": 1, "double": 1, "house": "s", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4k4", "name": "竜騎の首席 ドラグナ", "sortName": "りゅうきのしゅせきどらぐな", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、相手のモンスター全てに【感電1500】を与える", "rarity": "UR", "charge": 1, "onActs": [{"a": "shock", "t": "all", "x": 1500}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4b1", "name": "泣き虫新入生 ナミダ", "sortName": "なきむししんにゅうせいなみだ", "cost": 2, "atk": 500, "def": 2000, "text": "守護", "rarity": "R", "guard": 1, "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4g1", "name": "小石のコロン", "sortName": "こいしのころん", "cost": 2, "atk": 1000, "def": 2000, "text": "守護。破壊された時、自分の山札を1枚ドローする", "rarity": "R", "guard": 1, "death": "draw1", "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4b2", "name": "潮風のマリン", "sortName": "しおかぜのまりん", "cost": 3, "atk": 1500, "def": 2500, "text": "1ターンに1回、自分のモンスターが破壊されるたび、自分のHPを+1000する", "rarity": "R", "aura": "deathHealOnce", "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4g2", "name": "砂時計のサンディ", "sortName": "すなどけいのさんでぃ", "cost": 3, "atk": 1500, "def": 2500, "text": "登場時、次の自分のターンの開始まで、相手のモンスター全てのATKを-500する", "rarity": "R", "onActs": [{"a": "debuffAll", "atk": 500}], "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4b3", "name": "蒼鯨の監督生 アクア", "sortName": "そうげいのかんとくせいあくあ", "cost": 4, "atk": 2000, "def": 3000, "text": "守護。【リンク「鯨」】：自分のほかのモンスター全てのDEF+1000", "rarity": "SR", "guard": 1, "link": ["鯨"], "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}], "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4g3", "name": "岩亀の監督生 ガルド", "sortName": "がんきのかんとくせいがるど", "cost": 5, "atk": 2000, "def": 4000, "text": "守護。自分の他の守護モンスターのDEFを+1000する", "rarity": "SR", "guard": 1, "guardDefAura": 1000, "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4b4", "name": "鯨歌の首席 ルーナ", "sortName": "げいかのしゅせきるーな", "cost": 6, "atk": 3500, "def": 4500, "text": "登場時、相手のモンスター全てを【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "all"}], "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4g4", "name": "不動の首席 テラノア", "sortName": "ふどうのしゅせきてらのあ", "cost": 7, "atk": 3500, "def": 6000, "text": "守護。破壊される時、自分の山札を3枚墓地へ置き、破壊を無効にする。この効果は自分のターンに1回しか使えない", "rarity": "UR", "guard": 1, "millGuard": 3, "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4tk", "name": "炎術教授 ヴォルカ", "sortName": "えんじゅつきょうじゅゔぉるか", "cost": 6, "atk": 4000, "def": 3500, "text": "突撃。登場時、相手のモンスター1体に【感電2000】を与える", "rarity": "UR", "charge": 1, "onActs": [{"a": "shock", "x": 2000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4tb", "name": "水術教授 マリエル", "sortName": "すいじゅつきょうじゅまりえる", "cost": 6, "atk": 3000, "def": 4500, "text": "登場時、相手のモンスター2体を【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "two"}], "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4ts", "name": "風術教授 ハヤブサ", "sortName": "ふうじゅつきょうじゅはやぶさ", "cost": 6, "atk": 4000, "def": 3000, "text": "突撃。二回攻撃", "rarity": "UR", "charge": 1, "double": 1, "house": "s", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4tg", "name": "土術教授 ゴルドム", "sortName": "どじゅつきょうじゅごるどむ", "cost": 6, "atk": 2500, "def": 6000, "text": "守護。自分のほかのモンスター全てのDEF+1000", "rarity": "UR", "guard": 1, "pas": [{"aDef": 1000, "aTo": "others"}], "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4al", "name": "大魔導師 アルヴェイン", "sortName": "だいまどうしあるゔぇいん", "cost": 9, "atk": 5500, "def": 5500, "text": "登場時、山札からランダムな呪文を3枚手札に加える。それらのコストを0にする", "rarity": "UR", "onActs": [{"a": "searchSpell", "free0": 1}, {"a": "searchSpell", "free0": 1}, {"a": "searchSpell", "free0": 1}], "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4alcr", "name": "大魔導師 アルヴェイン", "sortName": "だいまどうしあるゔぇいん", "cost": 9, "atk": 5500, "def": 5500, "text": "登場時、山札からランダムな呪文を3枚手札に加える。それらのコストを0にする", "rarity": "CR", "onActs": [{"a": "searchSpell", "free0": 1}, {"a": "searchSpell", "free0": 1}, {"a": "searchSpell", "free0": 1}], "pack": 107, "promo": 1, "event": 1, "lm": 1, "baseId": "s4al"},
+{"type": "monster", "id": "s4k4b", "name": "竜騎の首席 ドラグナ", "sortName": "りゅうきのしゅせきどらぐな", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、相手のモンスター全てに【感電1500】を与える", "rarity": "UR", "charge": 1, "onActs": [{"a": "shock", "t": "all", "x": 1500}], "house": "k", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4k4", "passS": "s4"},
+{"type": "monster", "id": "s4s4b", "name": "天空の首席 ソラリス", "sortName": "てんくうのしゅせきそらりす", "cost": 6, "atk": 4000, "def": 3500, "text": "突撃。二回攻撃", "rarity": "UR", "charge": 1, "double": 1, "house": "s", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4s4", "passS": "s4"},
+{"type": "monster", "id": "s4tkb", "name": "炎術教授 ヴォルカ", "sortName": "えんじゅつきょうじゅゔぉるか", "cost": 6, "atk": 4000, "def": 3500, "text": "突撃。登場時、相手のモンスター1体に【感電2000】を与える", "rarity": "UR", "charge": 1, "onActs": [{"a": "shock", "x": 2000}], "house": "k", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4tk", "passS": "s4"},
+{"type": "monster", "id": "s4tsb", "name": "風術教授 ハヤブサ", "sortName": "ふうじゅつきょうじゅはやぶさ", "cost": 6, "atk": 4000, "def": 3000, "text": "突撃。二回攻撃", "rarity": "UR", "charge": 1, "double": 1, "house": "s", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4ts", "passS": "s4"},
+{"type": "monster", "id": "s4b4b", "name": "鯨歌の首席 ルーナ", "sortName": "げいかのしゅせきるーな", "cost": 6, "atk": 3500, "def": 4500, "text": "登場時、相手のモンスター全てを【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "all"}], "house": "b", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4b4", "passS": "s4"},
+{"type": "monster", "id": "s4g4b", "name": "不動の首席 テラノア", "sortName": "ふどうのしゅせきてらのあ", "cost": 7, "atk": 3500, "def": 6000, "text": "守護。破壊される時、自分の山札を3枚墓地へ置き、破壊を無効にする。この効果は自分のターンに1回しか使えない", "rarity": "UR", "guard": 1, "millGuard": 3, "house": "g", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4g4", "passS": "s4"},
+{"type": "monster", "id": "s4tbb", "name": "水術教授 マリエル", "sortName": "すいじゅつきょうじゅまりえる", "cost": 6, "atk": 3000, "def": 4500, "text": "登場時、相手のモンスター2体を【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "two"}], "house": "b", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4tb", "passS": "s4"},
+{"type": "monster", "id": "s4tgb", "name": "土術教授 ゴルドム", "sortName": "どじゅつきょうじゅごるどむ", "cost": 6, "atk": 2500, "def": 6000, "text": "守護。自分のほかのモンスター全てのDEF+1000", "rarity": "UR", "guard": 1, "pas": [{"aDef": 1000, "aTo": "others"}], "house": "g", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4tg", "passS": "s4"},
 {"type": "monster", "id": "ny01cr", "name": "メェ〜ジン", "sortName": "めぇーじん", "cost": 7, "atk": 4000, "def": 5500, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターンの初めに、自分のHPを+1000する", "rarity": "CR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny01", "lore": "「よい夢を見た者には、よい一年が来る。……さあ、目を閉じてごらん」"},
 {"type": "monster", "id": "ny02cr", "name": "獅子舞 シシマイオー", "sortName": "ししまいししまいおー", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。登場時、次の自分のターンの開始まで、自分のほかのモンスター全てのATK+1000", "rarity": "CR", "charge": 1, "onActs": [{"a": "buffAll", "atk": 1000, "others": 1}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny02", "lore": "「ガブッとかまれりゃ、厄も逃げる！ 今年いちばんの福、持っていきな！」"},
 {"type": "monster", "id": "ny03cr", "name": "除夜の王 ボンノーン", "sortName": "じょやのおうぼんのーん", "cost": 8, "atk": 5500, "def": 6000, "text": "登場時、相手の手札を2枚ランダムに捨てさせる。自分のHPを+1000する", "rarity": "CR", "onActs": [{"a": "discardEnemy", "n": 2}, {"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny03", "lore": "「百八つの煩悩、ひとつ残らず鳴らしてやろう。――おまえの分も、な」"},
@@ -4714,6 +4765,7 @@ const PACKS=[
  {id:97,name:"機巧仕掛けの絆パック-03b",sub:"機械の王マキナと機巧島の仲間たち",open:true},
  {id:100,name:"ラッキーナパック-04",sub:"賭けの国ラッキーナと大当たり王",open:true},
  {id:103,name:"桜の国ヒノモトパック-05",sub:"桜の勇者ハヤテと将軍の国",open:true},
+ {id:107,name:"ルミナリアパック",sub:"王立魔法学校ルミナリア",open:true,cost:"ticket",ticket:"magic",noStep:true},
  {id:106,name:"節目パック",sub:"レベルの節目のごほうび",open:true,cost:"ticket",ticket:"fushime",noStep:true,fushime:1}   // 節目チケットで引く。特別なCR1枚確定＋常設パックのカード（まだ持っていないカードが出やすい）
 ];
 function openPacks(){return PACKS.filter(p=>p.open)}
@@ -4767,6 +4819,7 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
  {id:"luckina",pack:100,bg:"bgluckina.webp",title:"ラッキーナパック-04",sub:"賭けの国ラッキーナと大当たり王",period:"メイン",theme:["#8a1040","#1a0410"],accent:"#ffd24a"},
  {id:"meian",pack:96,bg:"bgmeian.webp",title:"明暗の都パック-03a",sub:"光の国ソレイユと闇の地下街ルナール",period:"メイン",theme:["#c99a2e","#2a1640"],accent:"#ffe28a"},
  {id:"kikou",pack:97,bg:"bgkikou.webp",title:"機巧仕掛けの絆パック-03b",sub:"機械の王マキナと機巧島の仲間たち",period:"メイン",theme:["#b8722e","#1e1a14"],accent:"#ffc46a"},
+ {id:"luminaria",pack:107,bg:"bgluminaria.webp",title:"ルミナリアパック",sub:"王立魔法学校ルミナリア",whenEvent:true,whenEventId:"luminaria",pity:{n:50,r:"CR",unowned:true},theme:["#3a2a6a","#0a0820"],accent:"#d8c0ff"},
  {id:"fushime",pack:106,bg:"bgfushime.webp",title:"節目パック",sub:"10連・特別なCR1枚確定",period:"チケットがあるとき",needTicket:"fushime",theme:["#b08a1a","#1a1206"],accent:"#ffe08a",
   pulls:[{label:"10回引く",count:10,cost:1,cur:"ticket",guarantee:["FS"]}]},
  {id:"start",pack:1, bg:"bg_p1.webp", title:"スタートダッシュ",sub:"10連・SR以上1枚確定",period:"初回限定",theme:["#b5541a","#3a1206"],accent:"#ffc36a",
@@ -5266,7 +5319,7 @@ function hmSideCheck(){const sd=$("hmSide"),mo=$("hmMore");if(!sd)return;const o
 addEventListener("resize",()=>{try{homeLayout()}catch(e){}});
 const HOME_LINES=["「いっしょに戦おう！」","「今日はどこへ行く？」","「デッキの準備はできてる？」","「次の勝負も、まかせて」","「新しいカード、もう見た？」"];
 // キャラごとのセリフ（12/26 CR54キャラ＋UR29キャラ）。名前で引くので、プロモ版・CR版でも同じセリフ。2つ以上あるときはランダム
-const HOME_SAY={"あの時の鶴です！": ["「あの時は、ありがとうございました！」", "「恩返しに、今日もがんばります！」", "「機を織るところは、見ないでくださいね」"], "あられ姫": ["「さわらないで。こおっちゃうわよ」", "「あられが降ったら、わたしの出番ね」", "「冷たいのは手だけ。心は、ちょっとだけあったかいの」"], "王の側近 ブラフ": ["「その手札、本当に強いのかい？」", "「ハッタリも、通せば真実さ」", "「王の勝負に、負けは似合わない」"], "大当たり王 ジャックポット": ["「今日も大当たりの予感がするぜ」", "「賭けるなら、勝てる方だけにしな」", "「ルーレットは回った。さあ、勝負だ」", "「勝ちつづける男に、運など要らない」"], "雷の勇者 ライカ": ["「雷より速く、いくよ！」", "「ビリッとくる勝負がしたいな」", "「空が光ったら、それは合図だ！」"], "仮面の商人 ムッシュ・マスク": ["「いらっしゃい。今日は何をお探しで？」", "「お代は、あとでいただきますよ」", "「仮面の下？ それは非売品でございます」"], "ギアドラグーン・機竜": ["「ギギ……ガアアッ！」", "「歯車の音が、だんだん速くなっていく」", "「ゴウン……ゴウン……」"], "機械の王 マキナ": ["「わっはっは！ 今日も元気に動いとるか！」", "「こわれたら直せばいい。それが機械じゃ」", "「わしの島の機械は、みんな家族じゃ」"], "機巧王子 ギア": ["「父上みたいな王になってみせる！」", "「このゴーグル、似合ってるかな？」", "「新しい部品、見つけてきたよ！」"], "木の勇者 コモク": ["「森のことなら、何でも聞いてください」", "「ミスズイ、また何か企んでますね……」", "「メガネ、くもってないかな」"], "月蝕の女王": ["「月が欠けるとき、わたしは笑う」", "「ひざまずきなさい。夜はわたしのもの」", "「赤い月がきれいでしょう？」"], "幸運の女神 フォルトゥーナ": ["「笑って。運は笑顔が好きなの」", "「今日のあなた、ついてるわよ」", "「女神のほほえみは、気まぐれよ？」", "「笑う者にだけ、女神はほほえみ返す」"], "鋼鉄の守護騎士": ["「この盾があるかぎり、指一本ふれさせない」", "「守るべきものがいる。それで十分だ」", "「さあ、行こう。うしろはまかせろ」"], "傲慢のルシファー": ["「わたしにひれ伏すがいい」", "「天など、とうに見下ろしている」", "「おまえの願い、聞いてやらなくもない」", "「天のほうが、わたしに追いつけなかっただけだ」"], "桜の勇者 ハヤテ": ["「拙者、今日も修行でござる」", "「桜が散るまえに、決着をつけよう」", "「父上……拙者は、あきらめぬ」", "「この刀は、桜を明日も咲かせるためにある」"], "サンダードラゴン": ["「ゴロゴロ……ガアアアッ！」", "「雷雲が、近づいてくる……」", "「バチバチッ……グルルル」"], "サンタ・マックロース": ["「プレゼント？ わしがもらってやろう」", "「今夜の空は、わしのものだ」", "「いい子なんて、つまらんのう」"], "時間の神 クロノガ": ["「時は流れず、還るものだ」", "「おまえの一手、すでに見えている」", "「砂時計が、また逆さに流れた」"], "獅子舞 シシマイオー": ["「ガブッとかんで、厄ばらい！」", "「今年いちばんの福、持ってきたぜ！」", "「お祭りだ！ ついてきな！」"], "地震･雷･火事･親父": ["「こわいもの、ぜんぶそろってるぞ！」", "「親父の雷は、いちばん効くぞ！」", "「ゆれるぞ、光るぞ、燃えるぞ！」"], "疾風のカゼマル": ["「見えたときには、もう遅い」", "「風は、止まらぬ」", "「ついてこられるか？」"], "熾天使 セラフィム": ["「六つの翼で、あなたを守ります」", "「燃えつきるまで、この翼は閉じない」", "「光の加護が、ありますように」"], "死の勇者 デス": ["「消えることを恐れるな」", "「イキル、今日こそ決着だ」", "「俺たちは、また巡り会う」"], "しばいぬ侍": ["「拙者、団子が大好きでござる！ ワン！」", "「主君のためなら、どこまでも！ ワン！」", "「しっぽがゆれるのは、うれしいからでござる」"], "将軍 オボロ": ["「金は裏切らぬ」", "「ヒノモトは、わしのものだ」", "「ハヤテめ……まだ刃向かうか」"], "蝕樹のコモク": ["「闇は、もう怖くない」", "「森が……ざわめいている」", "「ぼくは、ぼくのままだよ」"], "除夜の王 ボンノーン": ["「百八つ、ぜんぶ鳴らしてやろう」", "「ゴォォン……煩悩は、捨てたか？」", "「年の終わりは、わしの時間だ」"], "スノードラゴン": ["「ヒュオオオ……」", "「吹雪が、すべてを白くする」", "「グルルル……キィィン」"], "生の勇者 イキル": ["「生きてるって、それだけで最高！」", "「デスとは、また勝負しなきゃな」", "「今日も一日、楽しんでいこう！」"], "聖夜の帝王 ホーリーナイト": ["「ひれ伏せ。今宵の主役は、この帝王だ」", "「聖夜の鐘を、鳴らしてやろう」", "「プレゼントは、勝利だけで十分だ」"], "静林のコノハ": ["「森は騒がない。ただ、待つだけ」", "「一本の矢で、決めてみせる」", "「葉っぱの音、聞こえる？」"], "大天使長 ミカエル": ["「剣を抜くのは、守るときだけだ」", "「天の軍は、おまえの味方だ」", "「さあ、光の道を行こう」"], "ディーラー ルーレ": ["「カードは、嘘をつかないわ」", "「さあ、ベットして」", "「ルーレットの秘密？ ……ないしょ」"], "トルネードラゴン": ["「ゴォォォォ……！」", "「竜巻が、ぜんぶ巻きあげる」", "「グオオッ、ビュウウウ！」"], "発明王子 マキナ": ["「この島を、世界でいちばん楽しい国にする！」", "「新しい発明、見てくれる？」", "「失敗？ それも発明のうちさ！」"], "ハリー･ケン": ["「ゴールは、決めるためにある」", "「パスをくれ！ 決めてみせる！」", "「次の試合も、点を取るぞ」"], "反抗期の天才職人 トルカ": ["「あんたの発明、ネジが一本ゆるいのよ」", "「べ、べつに手伝ってあげてるわけじゃないから」", "「道具は大事にしなさいよね」"], "パンプキング": ["「一夜だけ、城を出てきたぞ」", "「迷ったら、このランタンについてきな」", "「トリック・オア・トリート！」"], "光の勇者 コウ": ["「光があるかぎり、負けない！」", "「アンとは……まだ分かり合えないけど」", "「みんなの道を、照らしてみせる」"], "秘境の歌姫 メロディエ": ["「ラ〜ラ〜♪ 聞いていって」", "「歌は、どこまでも届くの」", "「今日はどんな歌にしようかな」"], "氷雷龍ボルブリザ": ["「ガアアアッ……バリバリッ！」", "「氷と雷が、ぶつかりあう」", "「グルルル……キュイイィン」"], "不動のイワオ": ["「山は動かぬ」", "「主君がどうあろうと、俺はここに立つ」", "「来い。受けとめてやる」"], "憤怒の魔王 サタン": ["「怒りを鎮めろだと？」", "「この炎ごと、受けとめてみせろ」", "「おれを本気にさせたな」"], "ペガサンシャイン": ["「ヒヒーン！」", "「朝いちばんの光を、運んできたよ」", "「バサッ……パカラッ、パカラッ」"], "炎の勇者 ヒエン": ["「燃えてきたぜ！」", "「兄さんにも姉さんにも、負けないからな！」", "「剣の修行、つきあってくれよ！」"], "Mr.K": ["「K……キングのKだ」", "「勝負は、始まる前に決まっている」", "「この帽子に、見覚えはないか？」"], "水の勇者 ミスズイ": ["「ふふっ、いいこと思いついちゃった」", "「コモク兄さん、ちょっと手伝って？」", "「ヒエンったら、また寝ぐせついてる」"], "メェ〜ジン": ["「よい夢を見たかのう？」", "「眠りは、いちばんやさしい加護じゃ」", "「メェ〜……今年も、よい年に」"], "闇の勇者 アン": ["「嫌われるのは、もう慣れた」", "「光だけじゃ、影はできない」", "「コウ……あんたには負けない」"], "雪の勇者 セツ": ["「雪の音、聞いたことある？」", "「冷たいのは平気。慣れてるから」", "「まっしろな世界、きれいでしょう」"], "夢を届けるサンタ・クロース": ["「メリークリスマス！」", "「さあ、配達の時間だ！」"], "夜を渡る黒豹": ["「……」", "「屋根の上は、月と俺だけのものだ」", "「足音？ そんなもの、ない」"], "烈火のホムラ": ["「燃やせ、燃やせぇ！」", "「灰になるまで止まらねえ！」", "「熱いの、好きだろ？」"], "連結機神 ギア・ユニオン": ["「ガシャン……連結、完了」", "「一体では動けない。だから、つながる」", "「ゴウン……ゴウン……全機、起動」"], "裏ドラキュラ": ["「夜は長い。ゆっくりしていけ」", "「血より、墓の静けさが好きでね」", "「裏の顔？ これが本当の顔さ」"], "ウンカイクジラ": ["「ボォォォ……」", "「雲の海を、ゆっくり泳いでいる」", "「ザバァン……ボォォ……」"], "ギアゼロ・試作零号機": ["「起動……試作零号機、出撃します」", "「ボクは、はじまりの一台」", "「データ収集、開始」"], "機巧砲台 メカノン": ["「照準、よし！」", "「ドカーンといくよ！」", "「装てん完了。いつでも撃てる」"], "絆の機神エンゲージ": ["「つながる心が、ボクの力」", "「マキナ、ギア、いっしょに行こう」", "「絆、接続完了」"], "鋼鉄巨兵 ギガントギア": ["「ズシン……ズシン……」", "「大きい体は、みんなを守るため」", "「ゴゴゴ……前進する」"], "新月の黒龍 ノワールナ": ["「月のない夜こそ、わたしの時間」", "「闇の中で、目が光っているだろう？」", "「グルル……新月が呼んでいる」"], "スワンダホー": ["「白鳥のように、優雅にね」", "「こおりつく湖で、おどりましょう」", "「バサッ……クワァ〜」"], "大発明 機巧の時計塔": ["「カチ、コチ、カチ、コチ」", "「時計塔の鐘が、正午を知らせる」", "「ゴーン……ゴーン……」"], "氷雷龍騎士 ヴェルグ": ["「ボルブリザ、行くぞ！」", "「氷と雷、ふたつの力を一本の槍に」", "「龍とともに、どこまでも」"], "ホッキョクグマン": ["「さむいの、だいすき！」", "「みんなは、ぼくのうしろにかくれて」", "「ガオー！……なんてね」"], "マウント･FUJI": ["「……」", "「ゴゴゴゴゴ……」", "「日本一の山は、動かない」"], "雷鳴の大鷲": ["「キィィィーッ！」", "「雷雲の上から、見下ろしている」", "「バサァッ……ゴロゴロ……」"], "連結要塞 メカニカッスル": ["「城門、閉鎖！」", "「この城は、みんなでできている」", "「ガシャン……防御態勢」"], "覚醒 サンダードラゴン": ["「ガアアアアッ！！」", "「雷が、体の中で暴れている……」", "「ゴロゴロゴロ……ドォン！」"], "覚醒 スノードラゴン": ["「ヒュオオオオオ……！」", "「すべてを、こおりつかせる」", "「キィィン……吹雪が止まない」"], "覚醒 トルネードラゴン": ["「ゴオオオオオッ！！」", "「竜巻が、空まで届く」", "「ビュオオオ……グアアッ！」"], "覚醒 氷雷龍ボルブリザ": ["「ガアアアッ！ バリバリバリッ！」", "「氷と雷が、ひとつになった」", "「キュイイイィン……！」"], "覚醒 大天使長 ミカエル": ["「天の剣、ここに抜く」", "「すべての光よ、わが翼に集え」", "「守ると決めた。だから負けない」"], "覚醒 憤怒の魔王 サタン": ["「怒りが、止まらねえ！」", "「すべて焼きつくしてやる」", "「この炎、消せるものなら消してみろ」"], "覚醒 メェ〜ジン": ["「メェェェ……眠れ、深く」", "「夢の中まで、追いかけるぞ」", "「目をとじよ。目覚めは来ぬ」"], "覚醒 獅子舞 シシマイオー": ["「ガブガブガブッ！ 福の嵐だ！」", "「祭りは、ここからが本番だ！」", "「厄なんざ、全部食ってやる！」"], "覚醒 サンタ・クロース": ["「ホーッホッホ！ 全力配達だ！」", "「今夜は、トナカイも本気だぞ」", "「夢を届けるのに、手かげんはせん」"], "覚醒 サンタ・マックロース": ["「プレゼントは、ぜんぶわしのものだ」", "「黒い聖夜の、はじまりだ」", "「欲しいものは、奪えばいい」"], "禁断の召喚士 ゾロ目": ["「1、1、1……そろったな」", "「禁断の扉、開けてしまおうか」", "「ゾロ目は、呼び声の合図だ」"], "十一神 イレブンス": ["「十一の力、ここに集う」", "「我らは十一。ひとつの神」", "「1と1が並ぶとき、我は現れる」"], "覚醒 蝕樹のコモク": ["「森が……ぼくを呼んでいる」", "「闇の根っこが、のびていく」", "「もう、もどれないかもね」"], "覚醒 パンプキング": ["「ハロウィンの夜は、終わらない」", "「王の灯りに、ひれ伏せ」", "「トリック・オア……トリック！」"], "覚醒 時間の神 クロノガ": ["「時よ、止まれ」", "「何度こわれても、時はもどる」", "「すべての砂は、わたしに還る」"]};
+const HOME_SAY={"あの時の鶴です！": ["「あの時は、ありがとうございました！」", "「恩返しに、今日もがんばります！」", "「機を織るところは、見ないでくださいね」"], "あられ姫": ["「さわらないで。こおっちゃうわよ」", "「あられが降ったら、わたしの出番ね」", "「冷たいのは手だけ。心は、ちょっとだけあったかいの」"], "王の側近 ブラフ": ["「その手札、本当に強いのかい？」", "「ハッタリも、通せば真実さ」", "「王の勝負に、負けは似合わない」"], "大当たり王 ジャックポット": ["「今日も大当たりの予感がするぜ」", "「賭けるなら、勝てる方だけにしな」", "「ルーレットは回った。さあ、勝負だ」", "「勝ちつづける男に、運など要らない」"], "雷の勇者 ライカ": ["「雷より速く、いくよ！」", "「ビリッとくる勝負がしたいな」", "「空が光ったら、それは合図だ！」"], "仮面の商人 ムッシュ・マスク": ["「いらっしゃい。今日は何をお探しで？」", "「お代は、あとでいただきますよ」", "「仮面の下？ それは非売品でございます」"], "ギアドラグーン・機竜": ["「ギギ……ガアアッ！」", "「歯車の音が、だんだん速くなっていく」", "「ゴウン……ゴウン……」"], "機械の王 マキナ": ["「わっはっは！ 今日も元気に動いとるか！」", "「こわれたら直せばいい。それが機械じゃ」", "「わしの島の機械は、みんな家族じゃ」"], "機巧王子 ギア": ["「父上みたいな王になってみせる！」", "「このゴーグル、似合ってるかな？」", "「新しい部品、見つけてきたよ！」"], "木の勇者 コモク": ["「森のことなら、何でも聞いてください」", "「ミスズイ、また何か企んでますね……」", "「メガネ、くもってないかな」"], "月蝕の女王": ["「月が欠けるとき、わたしは笑う」", "「ひざまずきなさい。夜はわたしのもの」", "「赤い月がきれいでしょう？」"], "幸運の女神 フォルトゥーナ": ["「笑って。運は笑顔が好きなの」", "「今日のあなた、ついてるわよ」", "「女神のほほえみは、気まぐれよ？」", "「笑う者にだけ、女神はほほえみ返す」"], "鋼鉄の守護騎士": ["「この盾があるかぎり、指一本ふれさせない」", "「守るべきものがいる。それで十分だ」", "「さあ、行こう。うしろはまかせろ」"], "傲慢のルシファー": ["「わたしにひれ伏すがいい」", "「天など、とうに見下ろしている」", "「おまえの願い、聞いてやらなくもない」", "「天のほうが、わたしに追いつけなかっただけだ」"], "桜の勇者 ハヤテ": ["「拙者、今日も修行でござる」", "「桜が散るまえに、決着をつけよう」", "「父上……拙者は、あきらめぬ」", "「この刀は、桜を明日も咲かせるためにある」"], "サンダードラゴン": ["「ゴロゴロ……ガアアアッ！」", "「雷雲が、近づいてくる……」", "「バチバチッ……グルルル」"], "サンタ・マックロース": ["「プレゼント？ わしがもらってやろう」", "「今夜の空は、わしのものだ」", "「いい子なんて、つまらんのう」"], "時間の神 クロノガ": ["「時は流れず、還るものだ」", "「おまえの一手、すでに見えている」", "「砂時計が、また逆さに流れた」"], "獅子舞 シシマイオー": ["「ガブッとかんで、厄ばらい！」", "「今年いちばんの福、持ってきたぜ！」", "「お祭りだ！ ついてきな！」"], "地震･雷･火事･親父": ["「こわいもの、ぜんぶそろってるぞ！」", "「親父の雷は、いちばん効くぞ！」", "「ゆれるぞ、光るぞ、燃えるぞ！」"], "疾風のカゼマル": ["「見えたときには、もう遅い」", "「風は、止まらぬ」", "「ついてこられるか？」"], "熾天使 セラフィム": ["「六つの翼で、あなたを守ります」", "「燃えつきるまで、この翼は閉じない」", "「光の加護が、ありますように」"], "死の勇者 デス": ["「消えることを恐れるな」", "「イキル、今日こそ決着だ」", "「俺たちは、また巡り会う」"], "しばいぬ侍": ["「拙者、団子が大好きでござる！ ワン！」", "「主君のためなら、どこまでも！ ワン！」", "「しっぽがゆれるのは、うれしいからでござる」"], "将軍 オボロ": ["「金は裏切らぬ」", "「ヒノモトは、わしのものだ」", "「ハヤテめ……まだ刃向かうか」"], "蝕樹のコモク": ["「闇は、もう怖くない」", "「森が……ざわめいている」", "「ぼくは、ぼくのままだよ」"], "除夜の王 ボンノーン": ["「百八つ、ぜんぶ鳴らしてやろう」", "「ゴォォン……煩悩は、捨てたか？」", "「年の終わりは、わしの時間だ」"], "スノードラゴン": ["「ヒュオオオ……」", "「吹雪が、すべてを白くする」", "「グルルル……キィィン」"], "生の勇者 イキル": ["「生きてるって、それだけで最高！」", "「デスとは、また勝負しなきゃな」", "「今日も一日、楽しんでいこう！」"], "聖夜の帝王 ホーリーナイト": ["「ひれ伏せ。今宵の主役は、この帝王だ」", "「聖夜の鐘を、鳴らしてやろう」", "「プレゼントは、勝利だけで十分だ」"], "静林のコノハ": ["「森は騒がない。ただ、待つだけ」", "「一本の矢で、決めてみせる」", "「葉っぱの音、聞こえる？」"], "大天使長 ミカエル": ["「剣を抜くのは、守るときだけだ」", "「天の軍は、おまえの味方だ」", "「さあ、光の道を行こう」"], "ディーラー ルーレ": ["「カードは、嘘をつかないわ」", "「さあ、ベットして」", "「ルーレットの秘密？ ……ないしょ」"], "トルネードラゴン": ["「ゴォォォォ……！」", "「竜巻が、ぜんぶ巻きあげる」", "「グオオッ、ビュウウウ！」"], "発明王子 マキナ": ["「この島を、世界でいちばん楽しい国にする！」", "「新しい発明、見てくれる？」", "「失敗？ それも発明のうちさ！」"], "ハリー･ケン": ["「ゴールは、決めるためにある」", "「パスをくれ！ 決めてみせる！」", "「次の試合も、点を取るぞ」"], "反抗期の天才職人 トルカ": ["「あんたの発明、ネジが一本ゆるいのよ」", "「べ、べつに手伝ってあげてるわけじゃないから」", "「道具は大事にしなさいよね」"], "パンプキング": ["「一夜だけ、城を出てきたぞ」", "「迷ったら、このランタンについてきな」", "「トリック・オア・トリート！」"], "光の勇者 コウ": ["「光があるかぎり、負けない！」", "「アンとは……まだ分かり合えないけど」", "「みんなの道を、照らしてみせる」"], "秘境の歌姫 メロディエ": ["「ラ〜ラ〜♪ 聞いていって」", "「歌は、どこまでも届くの」", "「今日はどんな歌にしようかな」"], "氷雷龍ボルブリザ": ["「ガアアアッ……バリバリッ！」", "「氷と雷が、ぶつかりあう」", "「グルルル……キュイイィン」"], "不動のイワオ": ["「山は動かぬ」", "「主君がどうあろうと、俺はここに立つ」", "「来い。受けとめてやる」"], "憤怒の魔王 サタン": ["「怒りを鎮めろだと？」", "「この炎ごと、受けとめてみせろ」", "「おれを本気にさせたな」"], "ペガサンシャイン": ["「ヒヒーン！」", "「朝いちばんの光を、運んできたよ」", "「バサッ……パカラッ、パカラッ」"], "炎の勇者 ヒエン": ["「燃えてきたぜ！」", "「兄さんにも姉さんにも、負けないからな！」", "「剣の修行、つきあってくれよ！」"], "Mr.K": ["「K……キングのKだ」", "「勝負は、始まる前に決まっている」", "「この帽子に、見覚えはないか？」"], "水の勇者 ミスズイ": ["「ふふっ、いいこと思いついちゃった」", "「コモク兄さん、ちょっと手伝って？」", "「ヒエンったら、また寝ぐせついてる」"], "メェ〜ジン": ["「よい夢を見たかのう？」", "「眠りは、いちばんやさしい加護じゃ」", "「メェ〜……今年も、よい年に」"], "闇の勇者 アン": ["「嫌われるのは、もう慣れた」", "「光だけじゃ、影はできない」", "「コウ……あんたには負けない」"], "雪の勇者 セツ": ["「雪の音、聞いたことある？」", "「冷たいのは平気。慣れてるから」", "「まっしろな世界、きれいでしょう」"], "夢を届けるサンタ・クロース": ["「メリークリスマス！」", "「さあ、配達の時間だ！」"], "夜を渡る黒豹": ["「……」", "「屋根の上は、月と俺だけのものだ」", "「足音？ そんなもの、ない」"], "烈火のホムラ": ["「燃やせ、燃やせぇ！」", "「灰になるまで止まらねえ！」", "「熱いの、好きだろ？」"], "連結機神 ギア・ユニオン": ["「ガシャン……連結、完了」", "「一体では動けない。だから、つながる」", "「ゴウン……ゴウン……全機、起動」"], "裏ドラキュラ": ["「夜は長い。ゆっくりしていけ」", "「血より、墓の静けさが好きでね」", "「裏の顔？ これが本当の顔さ」"], "ウンカイクジラ": ["「ボォォォ……」", "「雲の海を、ゆっくり泳いでいる」", "「ザバァン……ボォォ……」"], "ギアゼロ・試作零号機": ["「起動……試作零号機、出撃します」", "「ボクは、はじまりの一台」", "「データ収集、開始」"], "機巧砲台 メカノン": ["「照準、よし！」", "「ドカーンといくよ！」", "「装てん完了。いつでも撃てる」"], "絆の機神エンゲージ": ["「つながる心が、ボクの力」", "「マキナ、ギア、いっしょに行こう」", "「絆、接続完了」"], "鋼鉄巨兵 ギガントギア": ["「ズシン……ズシン……」", "「大きい体は、みんなを守るため」", "「ゴゴゴ……前進する」"], "新月の黒龍 ノワールナ": ["「月のない夜こそ、わたしの時間」", "「闇の中で、目が光っているだろう？」", "「グルル……新月が呼んでいる」"], "スワンダホー": ["「白鳥のように、優雅にね」", "「こおりつく湖で、おどりましょう」", "「バサッ……クワァ〜」"], "大発明 機巧の時計塔": ["「カチ、コチ、カチ、コチ」", "「時計塔の鐘が、正午を知らせる」", "「ゴーン……ゴーン……」"], "氷雷龍騎士 ヴェルグ": ["「ボルブリザ、行くぞ！」", "「氷と雷、ふたつの力を一本の槍に」", "「龍とともに、どこまでも」"], "ホッキョクグマン": ["「さむいの、だいすき！」", "「みんなは、ぼくのうしろにかくれて」", "「ガオー！……なんてね」"], "マウント･FUJI": ["「……」", "「ゴゴゴゴゴ……」", "「日本一の山は、動かない」"], "雷鳴の大鷲": ["「キィィィーッ！」", "「雷雲の上から、見下ろしている」", "「バサァッ……ゴロゴロ……」"], "連結要塞 メカニカッスル": ["「城門、閉鎖！」", "「この城は、みんなでできている」", "「ガシャン……防御態勢」"], "覚醒 サンダードラゴン": ["「ガアアアアッ！！」", "「雷が、体の中で暴れている……」", "「ゴロゴロゴロ……ドォン！」"], "覚醒 スノードラゴン": ["「ヒュオオオオオ……！」", "「すべてを、こおりつかせる」", "「キィィン……吹雪が止まない」"], "覚醒 トルネードラゴン": ["「ゴオオオオオッ！！」", "「竜巻が、空まで届く」", "「ビュオオオ……グアアッ！」"], "覚醒 氷雷龍ボルブリザ": ["「ガアアアッ！ バリバリバリッ！」", "「氷と雷が、ひとつになった」", "「キュイイイィン……！」"], "覚醒 大天使長 ミカエル": ["「天の剣、ここに抜く」", "「すべての光よ、わが翼に集え」", "「守ると決めた。だから負けない」"], "覚醒 憤怒の魔王 サタン": ["「怒りが、止まらねえ！」", "「すべて焼きつくしてやる」", "「この炎、消せるものなら消してみろ」"], "覚醒 メェ〜ジン": ["「メェェェ……眠れ、深く」", "「夢の中まで、追いかけるぞ」", "「目をとじよ。目覚めは来ぬ」"], "覚醒 獅子舞 シシマイオー": ["「ガブガブガブッ！ 福の嵐だ！」", "「祭りは、ここからが本番だ！」", "「厄なんざ、全部食ってやる！」"], "覚醒 サンタ・クロース": ["「ホーッホッホ！ 全力配達だ！」", "「今夜は、トナカイも本気だぞ」", "「夢を届けるのに、手かげんはせん」"], "覚醒 サンタ・マックロース": ["「プレゼントは、ぜんぶわしのものだ」", "「黒い聖夜の、はじまりだ」", "「欲しいものは、奪えばいい」"], "禁断の召喚士 ゾロ目": ["「1、1、1……そろったな」", "「禁断の扉、開けてしまおうか」", "「ゾロ目は、呼び声の合図だ」"], "十一神 イレブンス": ["「十一の力、ここに集う」", "「我らは十一。ひとつの神」", "「1と1が並ぶとき、我は現れる」"], "覚醒 蝕樹のコモク": ["「森が……ぼくを呼んでいる」", "「闇の根っこが、のびていく」", "「もう、もどれないかもね」"], "覚醒 パンプキング": ["「ハロウィンの夜は、終わらない」", "「王の灯りに、ひれ伏せ」", "「トリック・オア……トリック！」"], "覚醒 時間の神 クロノガ": ["「時よ、止まれ」", "「何度こわれても、時はもどる」", "「すべての砂は、わたしに還る」"], "竜騎の首席 ドラグナ": ["「竜と一緒なら、どこまでも飛べる」", "「首席の名にかけて、負けないよ」", "「さあ、空へ行こう！」"], "天空の首席 ソラリス": ["「空の上は、いつも晴れだよ」", "「風は、ぼくの味方さ」", "「ついてこられるかな？」"], "鯨歌の首席 ルーナ": ["「歌えば、鯨が応えてくれる」", "「夜の海は、こわくないよ」", "「もう一曲、聞いていく？」"], "不動の首席 テラノア": ["「わたしは、ここを動かない」", "「あせらなくていい。大地は待ってくれる」", "「ゴーレムも、あなたを気に入ったみたい」"], "炎術教授 ヴォルカ": ["「教科書は燃やしていい！」", "「炎は、体で覚えろ！」", "「今日の授業も熱くいくぞ！」"], "水術教授 マリエル": ["「あわてないで。水は待つ人の味方よ」", "「宿題は、ちゃんとやってきた？」", "「やさしい魔法ほど、むずかしいのよ」"], "風術教授 ハヤブサ": ["「遅い。風は待ってくれないぞ」", "「空を見ろ。答えはそこにある」", "「授業は、もう始まっている」"], "土術教授 ゴルドム": ["「ふぉっふぉ。山を動かせたら合格じゃ」", "「急がば回れ、じゃよ」", "「根っこが強い木は、たおれんのじゃ」"], "大魔導師 アルヴェイン": ["「ようこそ、ルミナリアへ」", "「学ぶことに、終わりはないよ」", "「英雄？ ただの先生さ」"]};
 let hmSayT=null,hmTypeT=null,hmLast="";
 function homeLines(c){if(!c)return HOME_LINES;const b=c.baseId&&by(c.baseId);
  const L=HOME_SAY[c.name]||(b&&HOME_SAY[b.name]);if(L&&L.length)return L;
@@ -5349,6 +5402,35 @@ function renderMenuLock(){try{titleCheck(!isIntroDone())}catch(e){}renderWheel()
      start:"2026-10-01", end:"2026-10-31" … 期間外は一覧に出ない・挑戦できない
      period を書くとその文字を出す。省略すると「〜10/31まで」か「常設」を自動で出す */
 const EVENTS=[
+ {id:"luminaria",kind:"boss",open:true,icon:"🔮",tag:"課外授業",ticket:"magic",gachaPack:107,art:"bgluminaria.webp",
+  name:"ルミナリアの課外授業",title:"ルミナリアの課外授業",sub:"先生4人と校長に挑め",
+  theme:["#3a2a6a","#0a0820"],accent:"#d8c0ff",start:"2026-12-29",end:"2027-01-31",
+  desc:"王立魔法学校ルミナリアの課外授業。4つの寮の先生と、何回でも勝負できる。4人とも倒すと、国を救った英雄として知られる校長アルヴェインが相手をしてくれる。勝つと魔法の券がもらえて、魔法の券でルミナリアパックが引ける。",
+  missions:[
+   {id:"win1", label:"イベントのボスに1回勝利する",type:"win",goal:1,tk:3},
+   {id:"win5", label:"イベントのボスに5回勝利する",type:"win",goal:5,tk:5},
+   {id:"win10",label:"イベントのボスに10回勝利する",type:"win",goal:10,tk:10},
+   {id:"t4",   label:"先生4人に勝利する",type:"flag4",keys:["tk","tb","ts","tg"],goal:1,tk:5},
+   {id:"al",   label:"大魔導師 アルヴェインに勝利する",type:"flag",key:"al",goal:1,tk:10},
+   {id:"house",label:"寮わけの水晶で寮を決める",type:"house",goal:1,tk:3},
+   {id:"pull10",label:"ルミナリアパックを10回引く",type:"cnt",key:"pull",goal:10,reward:300},
+   {id:"fast5",label:"自分の5ターン目までにイベントのボスに勝利する",type:"fastWin",turns:5,goal:1,reward:300},
+   {id:"streak5",label:"イベントのボスに5連勝する",type:"streak",goal:5,reward:300}],
+  boss:{card:"s4al",line:"「ようこそ、課外授業へ。今日の先生は、手かげんしないよ」",name:"大魔導師 アルヴェイン",ico:"🔮",tagline:"ルミナリアの校長",smart:1,
+   story:"王立魔法学校ルミナリアの課外授業。\n4つの寮の先生が、きみの魔法の腕前を試そうと待っている。\n4人とも認めさせたら――最後は、国を救った英雄、校長アルヴェインの番だ。",
+   aggro:1,deck:["s4al", "s4alcr", "s4tk", "s4tb", "s4ts", "s4tg", "s4k4", "s4s4", "s4b4", "s4g4", "s4k3", "s4k3", "s4s3", "s4s3", "s4b3", "s4b3", "s4g3", "s4g3", "s4s2", "s4b2", "gabriel", "gabriel", "chantprep", "chantprep", "library", "library", "shokei", "shokei", "b2v34", "b2v34"]},
+  stages:[
+   {id:"tk",label:"紅竜寮",name:"炎術教授 ヴォルカ",card:"s4tk",ticket:1,hp:10000,theme:["#8a2a1a","#1a0806"],accent:"#ffb08a",
+    sub:"突撃と感電で攻める、炎の授業",line:"「教科書は燃やしていい！ 炎は体で覚えろ！」",deck:["s4tk", "s4tk", "s4k1", "s4k1", "s4k2", "s4k2", "s4k3", "s4k3", "s4k4", "s4k4", "s4s3", "s4s3", "s4s4", "s4s4", "s4s2", "s4s2", "s4s1", "s4s1", "kaendan", "kaendan", "b2v37", "b2v37", "b2v35", "b2v35", "allcharge", "allcharge", "chantprep", "chantprep", "library", "library"]},
+   {id:"tb",label:"蒼鯨寮",name:"水術教授 マリエル",card:"s4tb",ticket:1,hp:10000,theme:["#1a3a7a","#060a1a"],accent:"#a8d8ff",
+    sub:"凍結と守りの、水の授業",line:"「あわてないで。水は、待つ人の味方よ」",deck:["s4tb", "s4tb", "s4b1", "s4b1", "s4b2", "s4b2", "s4b3", "s4b3", "s4b4", "s4b4", "s4g3", "s4g3", "s4g4", "s4g4", "s4g2", "s4g2", "s4g1", "s4g1", "b2f36", "b2f36", "b2f41", "b2f41", "library", "library", "chantprep", "chantprep", "b2v49", "b2v49", "b2c40", "b2c40"]},
+   {id:"ts",label:"翠鷹寮",name:"風術教授 ハヤブサ",card:"s4ts",ticket:1,hp:10000,theme:["#1a6a4a","#06140e"],accent:"#a8ffd0",
+    sub:"二回攻撃と速さの、風の授業",line:"「遅い。風は、待ってくれないぞ」",deck:["s4ts", "s4ts", "s4s1", "s4s1", "s4s2", "s4s2", "s4s3", "s4s3", "s4s4", "s4s4", "s4k3", "s4k3", "s4k4", "s4k4", "s4k2", "s4k2", "s4k1", "s4k1", "b2c35", "b2c35", "kaendan", "kaendan", "library", "library", "chantprep", "chantprep", "b3m97", "b3m97", "b2c49", "b2c49"]},
+   {id:"tg",label:"岩亀寮",name:"土術教授 ゴルドム",card:"s4tg",ticket:1,hp:12000,theme:["#5a4a2a","#140e06"],accent:"#e0d0a0",
+    sub:"守護でかためる、大地の授業",line:"「ふぉっふぉ。山を動かせたら、合格じゃよ」",deck:["s4tg", "s4tg", "s4g1", "s4g1", "s4g2", "s4g2", "s4g3", "s4g3", "s4g4", "s4g4", "s4b3", "s4b3", "s4b4", "s4b4", "s4b2", "s4b2", "s4b1", "s4b1", "hn29", "hn29", "hn27", "hn27", "b3s08", "b3s08", "daichi", "daichi", "library", "library", "chantprep", "chantprep"]},
+   {id:"al",label:"校長",name:"大魔導師 アルヴェイン",card:"s4al",ticket:3,hp:15000,theme:["#5a2a8a","#120620"],accent:"#e8d0ff",needWin:["tk","tb","ts","tg"],needLabel:"先生4人に勝つと挑戦できる",crystal:300,shard:150,
+    sub:"呪文をあやつる、英雄の授業",line:"「よくここまで来たね。では、最後の授業を始めよう」",deck:["s4al", "s4alcr", "s4tk", "s4tb", "s4ts", "s4tg", "s4k4", "s4s4", "s4b4", "s4g4", "s4k3", "s4k3", "s4s3", "s4s3", "s4b3", "s4b3", "s4g3", "s4g3", "s4s2", "s4b2", "gabriel", "gabriel", "chantprep", "chantprep", "library", "library", "shokei", "shokei", "b2v34", "b2v34"]}],
+  reward:{ticket:1,dailyCap:20,crystal:100,shard:50}},
  // ===== 12/24〜12/31「聖夜の最強ボス戦」：単発。ボスはHP30000・デッキ60枚。6ターン目に必ず神狂鐘。3体の召喚でカットイン =====
  {id:"xmday",kind:"xmday",open:true,icon:"👑",tag:"12/31まで",art:"bgxmday.webp",
   name:"聖夜の最強ボス戦",title:"聖夜の最強ボス戦",sub:"クリスマスだけの最強ボス",period:"12/31まで",
@@ -5621,7 +5703,8 @@ const TICKETS={
  bell:{name:"ベルの券",icon:"🔔",key:"cmTicketBe",day:"cmTicketDayBe"},
  tenma:{name:"聖魔の券",icon:"🪽",key:"cmTicketTm",day:"cmTicketDayTm"},
  otoshi:{name:"お年玉袋",icon:"🧧",key:"cmTicketNy",day:"cmTicketDayNy"},
- fushime:{name:"節目チケット",icon:"🎖️",key:"cmTicketFs",day:"cmTicketDayFs"}};   // 期限なし（かけらに換えない）
+ fushime:{name:"節目チケット",icon:"🎖️",key:"cmTicketFs",day:"cmTicketDayFs"},
+ magic:{name:"魔法の券",icon:"🔮",key:"cmTicketMg",day:"cmTicketDayMg"}};   // 期限なし（かけらに換えない）
 // 上限アップで、ためていた経験値のぶんレベルが上がった人に、まとめて💎を渡す（ポップは1回だけ）
 function lvCatchUp(){const lv=playerLevel(),from=Math.max(lvGranted(),Math.min(lv,50));if(lv<=from)return 0;
  let gems=0;for(let l=from+1;l<=lv;l++)gems+=lvCrystal(l);crystal+=gems;saveCrystal();store.set("cmLvGranted",String(lv));
@@ -5754,7 +5837,7 @@ function renderEventDetail(){
    +'<div class="gbPeriod">'+(st.label||"挑戦")+'</div>'
    +'<div class="gbTitle">'+st.name+'</div><div class="gbSub">'+(st.sub||"")+'</div></div>'
    +'<div class="gBody"><div class="evRw">'+(st.hp?'ボスHP '+st.hp.toLocaleString()+'・':'')+'勝利で '+tkLabel(tk)+' ×'+(st.ticket||1)+'</div>'
-   +(st.needWin&&!stageWon(e,st.needWin)?'<button type="button" class="sec evGoBtn" disabled>🔒 「'+((eventStage(e,st.needWin)||{}).label||"ふつう")+'」に勝つと挑戦できる</button>'
+   +(st.needWin&&!stageWon(e,st.needWin)?'<button type="button" class="sec evGoBtn" disabled>🔒 '+(st.needLabel||('「'+((eventStage(e,st.needWin)||{}).label||"ふつう")+'」に勝つと挑戦できる'))+'</button>'
     :'<button type="button" class="gold evGoBtn" onclick="startEventBattle(\''+st.id+'\')">挑戦する ▶</button>')+'</div></section>'}).join("");
  $("evdBody").innerHTML='<div class="evList">'
   +'<div class="evStory">'+e.boss.story.replace(/\n/g,"<br>")+'</div>'
@@ -5763,7 +5846,7 @@ function renderEventDetail(){
   +'<div><div class="sK">今日もらった券</div><div class="sV">'+got+' / '+cap+'</div></div>'
   +'</div>'
   +(capOver?'<div class="evNote">今日の券はもらいきりました。挑戦はできますが、券は増えません。</div>':"")
-  +stageHtml+(e.id=="newyear"?nyTopHtml():"")+(e.dark?xmDarkHtml(e):"")
+  +(e.id=="luminaria"?lmHouseHtml():"")+stageHtml+(e.id=="newyear"?nyTopHtml():"")+(e.dark?xmDarkHtml(e):"")
   +'<div class="evSubBtns">'
   +(e.gachaPack||!e.ticket?'<button type="button" class="evSubBtn" onclick="openPromoGacha('+(e.gachaPack||90)+')"><span class="esIco">'+tkOf(tk).icon+'</span><span>'+((packById(e.gachaPack||90)||{}).name||"時の王パック")+'</span></button>'
     :'<button type="button" class="evSubBtn" disabled style="opacity:.6"><span class="esIco">'+tkOf(tk).icon+'</span><span>クリスマスパック<small>近日公開・券はためておけます</small></span></button>')
@@ -5883,7 +5966,7 @@ function renderDragonDetail(e){const o=drState(),tk="dragon",tp=drTenpenOpen();i
 function startEventBattle(sid){
  const e=curEvent;if(!e)return;
  const b=e.boss,st=eventStage(e,sid);
- if(st.needWin&&!stageWon(e,st.needWin)){log2Toast("先に「"+((eventStage(e,st.needWin)||{}).label||"ふつう")+"」に勝とう");return}
+ if(st.needWin&&!stageWon(e,st.needWin)){log2Toast(st.needLabel||("先に「"+((eventStage(e,st.needWin)||{}).label||"ふつう")+"」に勝とう"));return}
  eventBattleId=e.id;eventStageId=st.id;
  if(e.id=="makina")mkDaily("try",1);
  prematch({id:"ev_"+e.id+"_"+st.id,name:st.name||b.name,tagline:b.tagline||"時は我が味方",aggro:b.aggro,hp:st.hp||undefined,pmArt:b.pmArt||null,
@@ -5898,7 +5981,7 @@ function evMisOf(id){const a=evMisAll();return a[id]||{wins:0,fast:0,spell:0,got
 function evMisSave(id,st){const a=evMisAll();a[id]=st;store.set("cmEvMis",JSON.stringify(a))}
 function evMisDay(st){const t=todayStr();if(!st.d||st.d.day!==t)st.d={day:t,got:[]};return st.d}
 function evMisGot(e,m){const st=evMisOf(e.id);if(m.daily)return st.d&&st.d.day===todayStr()&&(st.d.got||[]).includes(m.id);return (st.got||[]).includes(m.id)}
-function stageWon(e,sid){const st=evMisOf(e.id);return !!(st.stWin&&st.stWin[sid])}
+function stageWon(e,sid){const st=evMisOf(e.id);if(Array.isArray(sid))return sid.every(x=>!!(st.stWin&&st.stWin[x]));return !!(st.stWin&&st.stWin[sid])}
 const MK_IDS=["mk01","mk01cr","mk02","mk02cr","mk03","mk04","mk05","mk06","mk07","mk08","mk09","mk10","mk11","mk12","mk13","mk14","mk15"];
 function mkColN(){return MK_IDS.filter(id=>ownedCount(id)>=1).length}
 function mkEv(){const e=eventById("makina");return e&&eventInPeriod(e)?e:null}
@@ -5922,7 +6005,7 @@ function mkOnResult(won){if(!S)return;const id=(S.opp&&S.opp.id)||"",o=ttStats()
  if(won&&S.mkCh2){o.mkCh2W=1;ch=true}
  if(won&&id=="ev_makina_normal"){o.mkN=1;ch=true;mkMis("winN")}
  if(won&&id=="ev_xmas_normal"){o.xmN=1;ch=true}
- if(won){const tmk={ev_tenma_mi:"tmMi",ev_tenma_miA:"tmMiA",ev_tenma_sa:"tmSa",ev_tenma_saA:"tmSaA",ev_newyear_me:"nyMe",ev_newyear_meA:"nyMeA",ev_newyear_sm:"nySm",ev_newyear_smA:"nySmA"}[id];if(tmk){o[tmk]=1;ch=true}}
+ if(won){const tmk={ev_tenma_mi:"tmMi",ev_tenma_miA:"tmMiA",ev_tenma_sa:"tmSa",ev_tenma_saA:"tmSaA",ev_newyear_me:"nyMe",ev_newyear_meA:"nyMeA",ev_newyear_sm:"nySm",ev_newyear_smA:"nySmA",ev_luminaria_al:"lmAl",ev_luminaria_tk:"lmTk",ev_luminaria_tb:"lmTb",ev_luminaria_ts:"lmTs",ev_luminaria_tg:"lmTg"}[id];if(tmk){o[tmk]=1;ch=true}}
  if(won&&id=="ev_makina_awake"){mkMis("winA");if(!S.pHurt){o.mkNoDmg=1;ch=true;mkMis("noDmgA")}}
  if(ch){store.set("cmStats",JSON.stringify(o));try{titleCheck()}catch(e){}}
  if(won&&/^ev_makina_/.test(id)){const q=id.endsWith("awake")?"「……トルカにも、見せてやりたかったのう」":"「やるのう！ 若い頃のわしも、そんな顔で笑っておったわ」";
@@ -5931,6 +6014,8 @@ function evMisVis(e){return (e.missions||[]).filter(m=>!m.hide||!m.hide())}   //
 function evMisProg(e,m){const st=evMisOf(e.id);
  if(m.daily){const d=st.d&&st.d.day===todayStr()?st.d:{};return m.type=="dTry"?(d.try||0):m.type=="dLink"?(d.link||0):m.type=="dChainWin"?(d.chainWin||0):0}
  if(m.type=="flag")return st.f&&st.f[m.key]?1:0;
+ if(m.type=="flag4")return st.f&&m.keys.every(k=>st.f[k])?1:0;
+ if(m.type=="house")return store.get("cmHouse")?1:0;
  if(m.type=="cnt")return (st.f&&st.f[m.key])||0;
  if(m.type=="col")return mkColN();
  if(m.type=="win")return st.wins||0;if(m.type=="fastWin")return st.fast?1:0;if(m.type=="spellFinish")return st.spell?1:0;if(m.type=="lsAwake")return st.lsAwake?1:0;if(m.type=="streak")return st.bestStreak||0;return 0}
@@ -5962,7 +6047,7 @@ function onEventWin(){
  if(!eventInPeriod(e)){log2Toast("イベントの開催期間が終わりました");return}
  {const ms=evMisOf(e.id);ms.stWin=ms.stWin||{};if(!ms.stWin[eventStageId]){ms.stWin[eventStageId]=1;evMisSave(e.id,ms)}}   // 覚醒のロック解除用
  if(e.dark&&eventStageId=="awake"){xmMisSet("aw",1);store.set("cmXmEver","1");const o=xmDarkSt();if(!o.open){o.open=1;xmDarkSave(o);setTimeout(()=>log2Toast("🌑 闇の組織が姿を見せた……！（イベントの画面）"),1200)}}
- if(e.id=="tenma"){const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f[eventStageId]=1;evMisSave("tenma",ms)}
+ if(e.id=="tenma"||e.id=="luminaria"){const ms=evMisOf(e.id);ms.f=ms.f||{};ms.f[eventStageId]=1;evMisSave(e.id,ms)}
  if(e.id=="newyear"){const ms=evMisOf("newyear");ms.f=ms.f||{};ms.f[eventStageId]=1;evMisSave("newyear",ms);try{nyOnWin()}catch(x){}}
  evMisOnWin(e);
  const st=eventStage(e,eventStageId);
@@ -5972,6 +6057,8 @@ function onEventWin(){
  const give=cap?Math.min(want,Math.max(0,cap-ticketToday(tk))):want;   // 上限の残りまで（券ごと）
  if(give<=0){log2Toast("今日の券はもらいきりました（"+tkOf(tk).icon+"今"+tickets(tk)+"枚）");return}
  bumpTicketToday(give,tk);setTickets(tickets(tk)+give,tk);   // 持っている枚数も出す
+ {const cr=st.crystal!=null?st.crystal:((e.reward&&e.reward.crystal)||0),sh=st.shard!=null?st.shard:((e.reward&&e.reward.shard)||0);   // 💎とかけらもいっしょに（券がもらえるあいだ）
+  if(cr)addCrystal(cr,e.name);if(sh)addShard(sh,e.name)}
  log2Toast(tkOf(tk).icon+" "+tkOf(tk).name+" +"+give+"（"+(st.name||e.name)+"）　今"+tickets(tk)+"枚"+(cap?"・今日"+ticketToday(tk)+"/"+cap:""));
 }
 
@@ -7214,7 +7301,7 @@ function onBattleEnd(won,oppId){ensureTaskState();addXp(won?XP_WIN:XP_LOSE,won?"
  completeWelcome("battle1");bumpDaily("battle",1);
  if(oppId)bumpWeeklyPersona(oppId);
  if(won){completeWelcome("win1");bumpDaily("win",1);bumpWeekly("win10",1)}}
-function onGachaPull(){ensureTaskState();if(typeof curPack!=="undefined"&&curPack==101)xmMisSet("pull",1,true);if(typeof curPack!=="undefined"&&curPack==102){try{const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("tenma",ms)}catch(e){}}if(typeof curPack!=="undefined"&&curPack==104){try{const ms=evMisOf("newyear");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("newyear",ms)}catch(e){}}ttAdd("gacha");completeWelcome("gacha1");bumpWeekly("gacha5",1);addXp(XP_GACHA,"ガチャ")}
+function onGachaPull(){ensureTaskState();if(typeof curPack!=="undefined"&&curPack==101)xmMisSet("pull",1,true);if(typeof curPack!=="undefined"&&curPack==107){try{const ms=evMisOf("luminaria");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("luminaria",ms)}catch(e){}}if(typeof curPack!=="undefined"&&curPack==102){try{const ms=evMisOf("tenma");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("tenma",ms)}catch(e){}}if(typeof curPack!=="undefined"&&curPack==104){try{const ms=evMisOf("newyear");ms.f=ms.f||{};ms.f.pull=(ms.f.pull||0)+1;evMisSave("newyear",ms)}catch(e){}}ttAdd("gacha");completeWelcome("gacha1");bumpWeekly("gacha5",1);addXp(XP_GACHA,"ガチャ")}
 
 const TASK_TABS=[
  {id:"daily",label:"デイリー",title:"デイリーミッション",sub:"毎日0時にリセット"},
@@ -7442,7 +7529,7 @@ function openList(keepScroll){hideAll();$("list").classList.remove("hide");if(!k
 function detailCard(id){showD(by(id))}
 
 /* ================= 図鑑 ================= */
-const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔",104:"新春",106:"節目"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
+const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔",104:"新春",106:"節目",107:"ルミナリア"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
 function packLabel(p){return PACK_LABELS[p]||("第"+p+"弾")}
 let codexPackKeys=[];
 function codexPacks(){
@@ -7478,7 +7565,7 @@ function codexNextPage(){if(codexPage<codexPageCount()-1){codexPage++;renderCode
 /* 図鑑（12/25 リニューアル 案B）：はじめはアルバム（パックごとのバナーと集まりぐあい）→ 押すとそのパックを4列でスクロール。
    常設パックで持っていないカードは空枠（番号だけ）。レア度でしぼれる */
 let codexRar="all";
-const CODEX_BANNER={0:"",1:"p1",92:"volt",96:"meian",97:"kikou",100:"luckina",103:"hinomoto",101:"xmas",102:"tenma",104:"newyear",106:"fushime",98:"makina",95:"shokuju",94:"dragon",91:"halloween",90:"promo"};
+const CODEX_BANNER={0:"",1:"p1",92:"volt",96:"meian",97:"kikou",100:"luckina",103:"hinomoto",101:"xmas",102:"tenma",104:"newyear",106:"fushime",107:"luminaria",98:"makina",95:"shokuju",94:"dragon",91:"halloween",90:"promo"};
 function codexBanner(k,L){const gid=CODEX_BANNER[k];const G=gid&&GACHAS.find(g=>g.id==gid);let u=G?gachaArtUrl(G):"";
  if(!u){const c=(L||[]).find(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&(c.rarity=="UR"||c.rarity=="CR"))||(L||[]).find(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]);if(c)u=CARD_IMAGES[c.id]}
  return u}
@@ -8923,7 +9010,7 @@ function doActs(acts,side,src,opt){if(!S||!acts)return;const os=b2Other(side),MB
    let bi=-1,bv=-1;G.forEach((c,i)=>{if(c&&c.type==want&&(!src||c.id!==src.id)&&(c.cost||0)>bv){bv=c.cost||0;bi=i}});
    if(a.rand){const L=G.map((c,i)=>c&&c.type==want&&(!src||c.id!==src.id)?i:-1).filter(i=>i>=0);bi=L.length?L[Math.floor(Math.random()*L.length)]:-1}
    if(bi>=0){const c=G.splice(bi,1)[0];H.push(cp(by(c.id)));log(nm+"：「"+c.name+"」を手札に戻した");if(side=="p"&&src&&(src.baseId||src.id)=="b2f03"){try{ttSet("tsuru",1)}catch(e){}}}break}
-  case"searchSpell":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,L=D.map((c,i)=>c&&c.type=="spell"?i:-1).filter(i=>i>=0);if(L.length){const c=D.splice(L[Math.floor(Math.random()*L.length)],1)[0];if(a.free0=="link"&&src&&linkOn(src,side)){c.costFix=0;log(nm+"：「"+c.name+"」のコストが0に")}H.push(c);log(nm+"：山札から呪文「"+c.name+"」を手札に")}else log(nm+"：山札に呪文がない");break}
+  case"searchSpell":{const D=side=="p"?S.pd:S.cd,H=side=="p"?S.ph:S.ch,L=D.map((c,i)=>c&&c.type=="spell"?i:-1).filter(i=>i>=0);if(L.length){const c=D.splice(L[Math.floor(Math.random()*L.length)],1)[0];if((a.free0===1||(a.free0=="link"&&src&&linkOn(src,side)))){c.costFix=0;log(nm+"：「"+c.name+"」のコストが0に")}H.push(c);log(nm+"：山札から呪文「"+c.name+"」を手札に")}else log(nm+"：山札に呪文がない");break}
   case"returnTribe":{const G=side=="p"?S.pg:S.cg,H=side=="p"?S.ph:S.ch,L=G.map((c,i)=>c&&c.type=="monster"&&linkNameHit(a.tribe,c)&&!(src&&c.uid&&c.uid===src.uid)?i:-1).filter(i=>i>=0);if(L.length){const c=G.splice(L[Math.floor(Math.random()*L.length)],1)[0];c.costFix=0;H.push(c);log(nm+"：墓地の「"+c.name+"」を手札に（コスト0）")}else log(nm+"：墓地に"+a.tribe+"がいない");break}
   case"revenge":{const x=(S.hurtTot&&S.hurtTot[side])||0;if(x>0){healHero(side,x);heroDmg(os,x,side);log(nm+"：受けたダメージ"+x+"を回復して、そのまま相手に返した")}else log(nm+"：まだダメージを受けていない");break}
   case"healHand":{const H=side=="p"?S.ph:S.ch,v=(a.x||0)+H.length*(a.per||0);healHero(side,v);log(nm+"：HP+"+v);break}
@@ -9247,6 +9334,17 @@ const TITLES=[
  {id:"t_tm3",name:"審判を越えし者",c:"rainbow",cond:"覚醒 ミカエルと覚醒 サタンの両方に勝つ",ok:()=>!!(T().tmMiA&&T().tmSaA)},
  {id:"t_tm4",name:"天魔の収集家",c:"gold",cond:"天魔パックのカードを全部集める（CRはのぞく）",ok:()=>ttAll(c=>c.tm&&c.pack===102&&c.rarity!="CR")},
  {id:"t_xmday",name:"聖夜の覇者",c:"rainbow",cond:"クリスマスの「聖夜の最強ボス戦」で、聖夜の帝王 ホーリーナイトに勝つ",ok:()=>!!T().xmDay},
+ {id:"t_lm_k",name:"紅竜の子",c:"silver",cond:"寮わけの水晶で紅竜寮になる",ok:()=>store.get("cmHouse")=="k"},
+ {id:"t_lm_b",name:"蒼鯨の子",c:"silver",cond:"寮わけの水晶で蒼鯨寮になる",ok:()=>store.get("cmHouse")=="b"},
+ {id:"t_lm_s",name:"翠鷹の子",c:"silver",cond:"寮わけの水晶で翠鷹寮になる",ok:()=>store.get("cmHouse")=="s"},
+ {id:"t_lm_g",name:"岩亀の子",c:"silver",cond:"寮わけの水晶で岩亀寮になる",ok:()=>store.get("cmHouse")=="g"},
+ {id:"t_lm_tk",name:"炎術の弟子",c:"silver",cond:"課外授業で、炎術教授 ヴォルカに勝つ",ok:()=>!!T().lmTk},
+ {id:"t_lm_tb",name:"水術の弟子",c:"silver",cond:"課外授業で、水術教授 マリエルに勝つ",ok:()=>!!T().lmTb},
+ {id:"t_lm_ts",name:"風術の弟子",c:"silver",cond:"課外授業で、風術教授 ハヤブサに勝つ",ok:()=>!!T().lmTs},
+ {id:"t_lm_tg",name:"土術の弟子",c:"silver",cond:"課外授業で、土術教授 ゴルドムに勝つ",ok:()=>!!T().lmTg},
+ {id:"t_lm_t4",name:"四寮の優等生",c:"gold",cond:"課外授業で、先生4人全員に勝つ",ok:()=>!!(T().lmTk&&T().lmTb&&T().lmTs&&T().lmTg)},
+ {id:"t_lm_al",name:"英雄の教え子",c:"rainbow",cond:"課外授業で、大魔導師 アルヴェインに勝つ",ok:()=>!!T().lmAl},
+ {id:"t_lm_all",name:"ルミナリアの卒業生",c:"gold",cond:"ルミナリアパックのカードを全部集める（CRはのぞく）",ok:()=>ttAll(c=>c.lm&&c.pack===107&&c.rarity!="CR")},
  {id:"t_ny1",name:"ひつじの夢",c:"silver",cond:"覚醒 メェ〜ジンに勝つ",ok:()=>!!T().nyMeA},
  {id:"t_ny2",name:"獅子舞の福",c:"silver",cond:"覚醒 獅子舞 シシマイオーに勝つ",ok:()=>!!T().nySmA},
  {id:"t_ny3",name:"福来たる",c:"gold",cond:"覚醒 メェ〜ジンと覚醒 シシマイオーの両方に勝つ",ok:()=>!!(T().nyMeA&&T().nySmA)},
@@ -9464,10 +9562,25 @@ const SEASONS=[
    angel:{name:"天翼のシーズンパス",accent:"#ffe9a8",bg:"#1e1c2a",
     rw:{3:"s3a1",6:"s3a2",9:"s3a3",12:"s3a1",15:"s3a2",18:"s3a4",21:"s3a3",24:"s3a4",27:"s3a5",30:"s3a5"}},
    devil:{name:"魔翼のシーズンパス",accent:"#ff6a7a",bg:"#2a0e14",
-    rw:{3:"s3d1",6:"s3d2",9:"s3d3",12:"s3d1",15:"s3d2",18:"s3d4",21:"s3d3",24:"s3d4",27:"s3d5",30:"s3d5"}}}}
+    rw:{3:"s3d1",6:"s3d2",9:"s3d3",12:"s3d1",15:"s3d2",18:"s3d4",21:"s3d3",24:"s3d4",27:"s3d5",30:"s3d5"}}}},
+ {id:"s4",name:"シーズン4「王立魔法学校ルミナリア」",start:"2027-01-01",end:"2027-01-31",tiers:30,ptPer:100,early:true,
+  unlockCost:1500,freeFirst:false,houseFree:{k:"attack",s:"attack",b:"guard",g:"guard"},   // シーズン4：首席と先生の絵違い（本気の戦い）。寮わけの水晶で決まった寮のパスが無料
+  normal:[{type:"crystal",n:100,label:"💎100"},{type:"ticket",kind:"magic",n:1,label:"🔮魔法の券1枚"},
+          {type:"crystal",n:100,label:"💎100"},{type:"shard",n:50,label:"🔹かけら50"}],
+  lanes:{
+   attack:{name:"紅竜と翠鷹のパス",accent:"#ff9a6a",bg:"#2a1210",
+    rw:{3:"s4tsb",6:"s4tkb",9:"s4s4b",12:"s4tsb",15:"s4tkb",18:"s4s4b",21:"s4k4b",24:"s4k4b",27:"s4s4b",30:"s4k4b"}},
+   guard:{name:"蒼鯨と岩亀のパス",accent:"#7ac8ff",bg:"#0a1a2a",
+    rw:{3:"s4tbb",6:"s4tgb",9:"s4b4b",12:"s4tbb",15:"s4tgb",18:"s4b4b",21:"s4g4b",24:"s4g4b",27:"s4b4b",30:"s4g4b"}}}}
 ];
 const PASS_PT={win:20,lose:10,task:10};
-function passSeason(day){day=day||todayStr();return SEASONS.find(x=>(!x.start||day>=x.start)&&(!x.end||day<=x.end))||null}
+function passSeason(day){day=day||todayStr();const cur=SEASONS.find(x=>(!x.start||day>=x.start)&&(!x.end||day<=x.end))||null;
+ // 12/29：今のパスを両方とも最後まで終えた人は、次のシーズン（early）を先に始められる
+ if(cur){const nx=SEASONS.find(x=>x.early&&x.start>day);if(nx){if(store.get("cmPassEarly")===nx.id)return nx;if(passDoneAll(cur)){store.set("cmPassEarly",nx.id);return nx}}}
+ return cur}
+function passDoneAll(se){let st=null;try{st=JSON.parse(store.get("cmPass")||"null")}catch(e){}
+ if(!st||st.sid!==se.id)return false;if((st.pts||0)<se.tiers*se.ptPer)return false;
+ return Object.keys(se.lanes).every(k=>st.open&&st.open[k]&&(st.got[k]||[]).length>=se.tiers)}
 function passState(){const se=passSeason();if(!se)return null;
  let st=null;try{st=JSON.parse(store.get("cmPass")||"null")}catch(e){}
  if(!st||st.sid!==se.id||st.v!==2)st={sid:se.id,v:2,pts:0,open:{},got:{common:[]},freeUsed:false,view:null};
@@ -9487,7 +9600,14 @@ function passNormal(se,L,i){let k=0;for(let j=1;j<i;j++)if(!L.rw[j])k++;return s
 function passReady(st){const se=passSeason();if(!se||!st)return 0;const t=passTierN(st);let n=0;
  Object.keys(se.lanes).forEach(k=>{if(!st.open[k])return;for(let i=1;i<=t;i++)if(!st.got[k].includes(i))n++});
  return n}
-function passFreeLeft(se,st){return !!(se.freeFirst&&!st.freeUsed)}
+function passFreeLeft(se,st,k){if(se.houseFree){const h=store.get("cmHouse"),L=h&&se.houseFree[h];if(!L||st.freeUsed||st.open[L])return false;return k?k===L:true}
+ return !!(se.freeFirst&&!st.freeUsed)}
+// シーズン4：寮のパスが無料になる案内
+function passHouseNote(se,st){if(!se.houseFree)return"";const h=store.get("cmHouse");
+ if(!h){const on=(()=>{try{const e=eventById("luminaria");return !!(e&&eventInPeriod(e))}catch(x){return false}})();
+  return '<div class="passHouse"><span>🔮</span><div><b>自分の寮のパスが無料！</b><small>課外授業の「寮わけの水晶」で寮を決めると、その寮のパスを無料で解放できる'+(on?'':'（課外授業の期間外）')+'</small></div>'+(on?'<button type="button" onclick="openEvents();openEventDetail(\'luminaria\')">水晶へ</button>':'')+'</div>'}
+ const o=LM_HOUSE[h],L=se.lanes[se.houseFree[h]];
+ return '<div class="passHouse on" style="--lc:'+o.c+'"><span>'+o.ic+'</span><div><b>'+o.n+'のきみは「'+L.name+'」が無料！</b><small>'+(st.open[se.houseFree[h]]||st.freeUsed?'無料の解放は使いました':(st.view===se.houseFree[h]?'上のボタンから無料で解放できる':'上で「'+L.name+'」に切りかえると、無料で解放できる'))+'</small></div></div>'}
 function renderPassBanner(){const b=$("passBanner");if(!b)return;const se=passSeason(),st=passState();
  const show=!!(se&&player&&isIntroDone());b.classList.toggle("hide",!show);if(!show)return;
  $("passBnSub").textContent="シーズンパス　"+se.name.replace(/^シーズン\d+/,"").trim();
@@ -9498,11 +9618,11 @@ function renderPassBanner(){const b=$("passBanner");if(!b)return;const se=passSe
 function openPass(){const se=passSeason();if(!se)return log2Toast("今はシーズンパスの期間ではありません");
  hideAll();$("pass").classList.remove("hide");$("app").scrollTop=0;sfx("sel");renderPass()}
 function passView(k){const st=passState();if(!st)return;st.view=k;passSave(st);sfx("sel");renderPass()}
-function passAskUnlock(k){const se=passSeason(),st=passState();if(!se||!st||st.open[k])return;const L=se.lanes[k],free=passFreeLeft(se,st);
- $("passUnlockTxt").innerHTML='<b>'+L.name+'</b>を解放しますか？<br>'+(free?'キャンペーン中なので<b>無料</b>です（無料は1つだけ）':'<b>💎'+se.unlockCost+'</b>を使います（今 💎'+crystal+'）')
+function passAskUnlock(k){const se=passSeason(),st=passState();if(!se||!st||st.open[k])return;const L=se.lanes[k],free=passFreeLeft(se,st,k);
+ $("passUnlockTxt").innerHTML='<b>'+L.name+'</b>を解放しますか？<br>'+(free?(se.houseFree?'自分の寮のパスなので<b>無料</b>です':'キャンペーン中なので<b>無料</b>です（無料は1つだけ）'):'<b>💎'+se.unlockCost+'</b>を使います（今 💎'+crystal+'）')
   +'<br><small>あとから解放しても、過ぎた段のカードもさかのぼってもらえます</small>';
  $("passUnlockGo").onclick=()=>passUnlock(k);$("passUnlockPop").classList.add("show");sfx("sel")}
-function passUnlock(k){const se=passSeason(),st=passState();if(!se||!st||st.open[k])return;const free=passFreeLeft(se,st);
+function passUnlock(k){const se=passSeason(),st=passState();if(!se||!st||st.open[k])return;const free=passFreeLeft(se,st,k);
  if(!free){if(crystal<se.unlockCost){log2Toast("クリスタルが足りません（💎"+se.unlockCost+"必要）");sfx("hit");return}
   crystal-=se.unlockCost;saveCrystal();renderCrystalDisplays()}
  else st.freeUsed=true;
@@ -9510,14 +9630,15 @@ function passUnlock(k){const se=passSeason(),st=passState();if(!se||!st||st.open
  log2Toast("🎟 "+se.lanes[k].name+"を解放しました");renderPass()}
 function passDaysLeft(se){const a=se.end.split("-").map(Number);const end=new Date(a[0],a[1]-1,a[2]+1);return Math.max(0,Math.ceil((end-new Date())/864e5))}
 function renderPass(){const se=passSeason(),st=passState();if(!se||!st)return;
- const k=st.view,L=se.lanes[k],fc=by(L.rw[se.tiers]),opened=!!st.open[k],free=passFreeLeft(se,st);
+ const k=st.view,L=se.lanes[k],fc=by(L.rw[se.tiers]),opened=!!st.open[k],free=passFreeLeft(se,st,k);
  const root=$("pass");root.style.setProperty("--pa",L.accent);root.style.setProperty("--phBg",L.bg);
  $("passTitle").textContent=se.name;$("passLeft").textContent="のこり "+passDaysLeft(se)+"日";
  $("passFinalImg").style.backgroundImage="url("+(CARD_IMAGES[fc.id]||"")+")";
  $("passFinalLbl").textContent=L.name+"　30段の報酬";
  $("passFinalName").textContent=fc.name.replace(" ","\n");
  $("passLanes").innerHTML=Object.entries(se.lanes).map(([kk,LL])=>'<button type="button" class="'+(kk==k?"on":"")+'" onclick="passView(\''+kk+'\')">'+LL.name.replace("のシーズンパス","")+(st.open[kk]?" ✓":" 🔒")+'</button>').join("")
-  +(opened?'<div class="phOpen">解放済み</div>':'<button type="button" class="phUnlock" onclick="passAskUnlock(\''+k+'\')">'+(free?'キャンペーン：無料で解放':'💎'+se.unlockCost+'で解放')+'</button>');
+  +(opened?'<div class="phOpen">解放済み</div>':'<button type="button" class="phUnlock" onclick="passAskUnlock(\''+k+'\')">'+(free?(se.houseFree?'寮の特典：無料で解放':'キャンペーン：無料で解放'):'💎'+se.unlockCost+'で解放')+'</button>')
+  +passHouseNote(se,st);
  const t=passTierN(st),pt=st.pts||0;
  $("passTier").textContent=t+"段";
  $("passFill").style.width=Math.min(100,pt/(se.tiers*se.ptPer)*100)+"%";
@@ -11660,7 +11781,7 @@ function devComplete(){if(!devCompShow())return;store.set("cmDevComp","1");devCo
  // 開催中のイベント：ボス・ミッションをぜんぶ達成して受け取る
  eventsActive().forEach(e=>{try{
   if(e.missions){const st=evMisOf(e.id);st.wins=Math.max(st.wins||0,99);st.fast=1;st.spell=1;st.lsAwake=1;st.bestStreak=Math.max(st.bestStreak||0,99);st.f=st.f||{};
-   e.missions.forEach(m=>{if(m.type=="flag")st.f[m.key]=1;else if(m.type=="cnt")st.f[m.key]=Math.max(st.f[m.key]||0,m.goal)});
+   e.missions.forEach(m=>{if(m.type=="flag4")m.keys.forEach(k=>st.f[k]=1);if(m.type=="flag")st.f[m.key]=1;else if(m.type=="cnt")st.f[m.key]=Math.max(st.f[m.key]||0,m.goal)});
    st.stWin=st.stWin||{};(e.stages||[]).forEach(x=>st.stWin[x.id]=1);evMisSave(e.id,st);
    e.missions.filter(m=>!m.daily).forEach(m=>{if(!evMisGot(e,m)){st.got=st.got||[];st.got.push(m.id);if(m.tk){const k=eventTicket(e);tk[k]=(tk[k]||0)+m.tk}else gem+=(m.reward||0)}});
    evMisSave(e.id,st)}
@@ -11701,6 +11822,40 @@ function nyGiveCr(why){const m=ownedMap(),un=NY.crs.filter(id=>!(m[id]>0));let i
  if(!id){addCrystal(500,why+"（CRはそろっているので💎）");return null}
  m[id]=(m[id]||0)+1;store.set("cmOwned",JSON.stringify(m));const c=by(id);log2Toast("🎁 "+why+"："+(c?c.name:"")+"（CR）を手に入れた！");sfx("jackpot");return id}
 function nyMisCnt(k,n){try{const ms=evMisOf("newyear");ms.f=ms.f||{};ms.f[k]=(ms.f[k]||0)+n;evMisSave("newyear",ms)}catch(e){}}
+// ===== 王立魔法学校ルミナリア：寮わけの水晶（5問・やり直しなし）。決まった寮の称号「〇〇の子」がもらえる =====
+const LM_HOUSE={k:{n:"紅竜寮",ic:"🐉",c:"#ff7a5a",d:"炎の竜の寮。勇気と情熱で、まっすぐ突き進む。"},b:{n:"蒼鯨寮",ic:"🐋",c:"#6ab8ff",d:"水の鯨の寮。やさしさと知恵で、仲間を包みこむ。"},s:{n:"翠鷹寮",ic:"🦅",c:"#6ae0a0",d:"風の鷹の寮。自由と好奇心で、どこまでも飛んでいく。"},g:{n:"岩亀寮",ic:"🐢",c:"#d8b870",d:"大地の亀の寮。ねばり強さで、何があっても動かない。"}};
+const LM_Q=[
+ {q:"休みの日にすることは？",a:[["k","体を動かして、思いきり遊ぶ"],["b","本を読んだり、音楽を聞いたり"],["s","行ったことのない場所へ出かける"],["g","家でのんびり、いつもの過ごし方"]]},
+ {q:"友だちがこまっていたら？",a:[["b","話をじっくり聞く"],["k","すぐにかけつける"],["g","解決するまで、そばにいる"],["s","気分転換に、外へ連れ出す"]]},
+ {q:"好きな天気は？",a:[["s","風が気持ちいい晴れの日"],["g","おだやかな曇りの日"],["k","カンカン照りの夏の日"],["b","しとしと降る雨の日"]]},
+ {q:"魔法がひとつ使えるなら？",a:[["g","何でも守れる大地の盾"],["s","空を飛べる風"],["b","傷をいやす水"],["k","何でも燃やせる炎"]]},
+ {q:"勝負で大事なのは？",a:[["k","気合いと勢い"],["s","スピードと思いきり"],["b","よく考えた作戦"],["g","最後まであきらめない粘り"]]}];
+let lmAns=[];
+function lmHouseHtml(){const h=store.get("cmHouse");
+ if(h&&LM_HOUSE[h]){const o=LM_HOUSE[h];return '<section class="lmHouse on" style="--lc:'+o.c+'"><span class="ic">'+o.ic+'</span><div><small>きみの寮</small><b>'+o.n+'</b><em>称号「'+o.n.replace("寮","")+'の子」</em></div></section>'}
+ return '<button type="button" class="lmHouse" onclick="lmOpen()"><span class="ic">🔮</span><div><small>寮わけの水晶</small><b>きみの寮を決めよう</b><em>5つの質問に答えると、4つの寮のどれかに決まる（やり直しはできない）</em></div><span class="go">›</span></button>'}
+function lmOpen(){if(store.get("cmHouse"))return;lmAns=[];lmShow();sfx("sel")}
+function lmShow(){let ov=$("lmOv");if(!ov){ov=document.createElement("div");ov.id="lmOv";ov.className="pov";document.body.appendChild(ov)}
+ const i=lmAns.length;
+ if(i<LM_Q.length){const q=LM_Q[i];
+  ov.innerHTML='<div class="confirmBox lmBox"><div class="lmOrb">🔮</div><div class="lmStep">質問 '+(i+1)+' / '+LM_Q.length+'</div><h3>'+q.q+'</h3><div class="lmAns">'+q.a.map(x=>'<button type="button" onclick="lmPick(\''+x[0]+'\')">'+x[1]+'</button>').join("")+'</div>'
+   +(i==0?'<div class="confirmBtns"><button type="button" class="sec" onclick="lmClose()">あとで</button></div>':'')+'</div>'}
+ else{const sc={k:0,b:0,s:0,g:0};lmAns.forEach(x=>sc[x]++);const mx=Math.max(...Object.values(sc)),top=Object.keys(sc).filter(k=>sc[k]==mx),h=top[Math.random()*top.length|0],o=LM_HOUSE[h];
+  store.set("cmHouse",h);   // 先に決めて保存（とちゅうで閉じてもやり直しにならない）
+  // ためてから発表：水晶がふるえて、4つの寮が順番に光り、だんだん遅くなって止まる
+  ov.innerHTML='<div class="confirmBox lmBox"><div class="lmStep">水晶が、きみの答えを読んでいる……</div><div class="lmSpinBox"><div class="lmSpin lmGlow lmShake" id="lmSpin">🔮</div></div><h3 id="lmSpinTx">……</h3></div>';ov.classList.add("show");
+  const keys=["k","b","s","g"];let i=0,d=90;const msgs=["……","まだ光っている……","もうすぐ……！"];let t=0;
+  const step=()=>{const el=$("lmSpin");if(!el)return;const kk=keys[i++%4],hh=LM_HOUSE[kk];el.textContent=hh.ic;el.style.filter="drop-shadow(0 0 18px "+hh.c+")";sfx("sel");t+=d;
+   $("lmSpinTx").textContent=msgs[Math.min(2,Math.floor(t/1300))];
+   if(t<3600){d=Math.min(420,d*1.12);setTimeout(step,d)}else{el.textContent=o.ic;el.style.filter="drop-shadow(0 0 30px "+o.c+")";setTimeout(()=>{const f=document.createElement("div");f.className="lmFlash";document.body.appendChild(f);setTimeout(()=>f.remove(),800);lmReveal(h)},700)}};
+  setTimeout(step,500);return}
+ ov.classList.add("show")}
+function lmReveal(h){const ov=$("lmOv"),o=LM_HOUSE[h];try{titleCheck()}catch(e){}sfx("win");
+  let pn="";try{const se=SEASONS.find(x=>x.houseFree);if(se)pn='<div class="lmTitle">🎟 シーズンパス「'+se.lanes[se.houseFree[h]].name+'」が無料で解放できる！</div>'}catch(e){}
+  ov.innerHTML='<div class="confirmBox lmBox lmRes" style="--lc:'+o.c+'"><div class="lmOrb on">'+o.ic+'</div><div class="lmStep">水晶が光った……！</div><h3>きみは <b>'+o.n+'</b></h3><p>'+o.d+'</p><div class="lmTitle">🏅 称号「'+o.n.replace("寮","")+'の子」を手に入れた</div>'+pn+'<div class="confirmBtns"><button type="button" onclick="lmClose()">OK</button></div></div>';
+ ov.classList.add("show")}
+function lmPick(h){lmAns.push(h);sfx("sel");lmShow()}
+function lmClose(){const ov=$("lmOv");if(ov)ov.classList.remove("show");try{renderEventDetail()}catch(e){}}
 function nyTopHtml(){return '<div class="nyTop">'+nySugoHtml()+nyOmiHtml()+'</div>'}
 function nySugoHtml(){const o=nySt(),pos=o.pos||0,t=todayStr(),got=o.dDay===t?(o.dGot||0):0;
  let cells='';for(let i=0;i<=30;i++){const q=nySq(NY_SUGO[i]);cells+='<div class="nyC'+(i==pos?' on':'')+(i==30?' goal':'')+(i==0?' st':'')+'" id="nyC'+i+'"><i>'+q.ic+'</i><span>'+q.tx+'</span>'+(i==pos?'<b class="nyPin">🐑</b>':'')+'</div>'}
