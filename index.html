@@ -2371,6 +2371,11 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 #menu.homeB .m4pair .m4.big .m4em{display:inline;font-size:18px;position:relative;z-index:1}
 #menu.homeB .m4pair .m4.big{flex-direction:row;flex-wrap:wrap;gap:0 6px}
 #menu.homeB .m4pair .m4.big .m4nm{font-size:19px}
+/* ボタンの文字の影：黒くぼかした影をやめて、ボタンと同じ色の濃いふちにする（12/28） */
+#menu.homeB .m4pair .m4.big .m4nm,#menu.homeB .m4pair .m4.big .m4em{text-shadow:0 2px 0 #7a1008,0 0 3px #7a1008}
+#menu.homeB .m4pair .m4.big .m4sub{text-shadow:0 1px 0 #7a1008;opacity:.95}
+#menu.homeB .m4pair .m4.big.friendT .m4nm,#menu.homeB .m4pair .m4.big.friendT .m4em{text-shadow:0 2px 0 #0a2a7a,0 0 3px #0a2a7a}
+#menu.homeB .m4pair .m4.big.friendT .m4sub{text-shadow:0 1px 0 #0a2a7a}
 #menu.homeB .m4pair .m4.big .m4sub{flex:0 0 100%;font-size:10px}
 #menu.homeB .hmSide{position:absolute;left:6px;top:var(--hmTop,112px);height:var(--hmSideH,400px);width:58px;z-index:4;display:flex;flex-direction:column;gap:8px;padding:4px;margin:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;grid-template-columns:none}
 #menu.homeB .hmSide::-webkit-scrollbar{display:none}
@@ -2659,7 +2664,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.74.3</div>
+ <div class="tVer" id="tVer">ver.5.74.4</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3361,7 +3366,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.74.3</div>
+  <div class="aboutVer" id="aboutVer">ver.5.74.4</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
