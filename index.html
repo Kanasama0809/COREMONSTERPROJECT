@@ -110,6 +110,7 @@ body.calm .card.shockC{animation:none}
 body.hasTab .foot{bottom:var(--tabH);padding-bottom:8px}
 body.hasTab .foot button[onclick="menu()"]{display:none}
 body.hasTab .foot:has(> button[onclick="menu()"]:only-child){display:none}
+body.hasTab #app>div:has(> .foot > button[onclick="menu()"]:only-child){padding-bottom:12px!important}   /* 戻るが消えるときは、その分の余白もなくす（12/29） */
 body.hasTab #app{padding-bottom:calc(var(--tabH) + 8px)}
 body.hasTab #menu{height:calc(100dvh - 20px - var(--tabH))}
 /* ホーム：3つのボタン */
@@ -2539,8 +2540,8 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .gpHero .tg.ev{background:#ff5a7a}.gpHero .tg.sp{background:#c9962a;color:#2a1a00}
 .gpHd{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}.gpHd h2{margin:0;font-size:21px;line-height:1.2;text-shadow:0 2px 6px #000}.gpHd div{font-size:12px;color:#dfe8f5;margin-top:2px;text-shadow:0 1px 4px #000}
 .gPage .gBody{margin-top:10px;padding:12px;border-radius:16px;background:#0b1226d9;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.gPage{padding-bottom:190px}
-.gpPull{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100vw - 16px),540px);box-sizing:border-box;bottom:calc(var(--tabH,64px) + 8px);z-index:20;margin:0;padding:10px 10px 10px;border-radius:16px;background:#0a0f1ef2;border:1px solid #ffd76a66;box-shadow:0 -4px 18px #000a}
+.gPage{padding-bottom:0}
+.gpPull{position:relative;width:100%;box-sizing:border-box;z-index:2;margin:10px 0 0;padding:10px 10px 10px;border-radius:16px;background:#0a0f1ef2;border:1px solid #ffd76a66;box-shadow:0 -4px 18px #000a}
 .gHave{text-align:center;font-size:13px;font-weight:800;color:#dfe8f5;margin:0 0 8px}.gHave b{color:#ffd24a;font-size:17px}
 .gpPull .free10Row{margin-bottom:8px}
 /* 引いたあと：いつも画面いっぱい・まん中に出す */
@@ -2565,6 +2566,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .gachaBlur>div.on{opacity:1}
 #gacha.gList:not(.shopMode) .gachaBlur{display:block}
 #gacha>*:not(.gachaBlur){position:relative;z-index:1}
+#gacha>.foot{position:fixed;z-index:6}   /* 戻るは画面の下に固定（ほかの画面と同じ） */
 #gacha .foot{z-index:3}
 .gvH{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-size:13px;font-weight:900;letter-spacing:.05em;color:#fff}
 .gvH::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffffff55,#fff0)}
@@ -2684,7 +2686,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.75.0</div>
+ <div class="tVer" id="tVer">ver.5.75.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3386,7 +3388,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.75.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.75.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -8113,6 +8115,9 @@ function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPoo
   +gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div>'
   +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc" onclick="showD(by(\''+c.id+'\'),\'codex\')"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
     :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
+  +'</div>'
+  +'<div class="gpPull"><div class="gHave">'+gachaHaveHtml(G)+'</div>'+gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div></div>'   // 引く窓は目玉カードのすぐ下（12/29）
+  +'<div class="gBody">'
   +(!pool.length?'':'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>')
   +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
   +'</div></section>'}
@@ -8146,10 +8151,12 @@ function gachaPageHtml(G){const art=gachaArtUrl(G),pool=gachaPool(G),own=pool.fi
   +(G.pity?'<div class="gvPity"><div><span>'+pityLabel(G)+'確定まで</span><span>あと <b>'+pityLeft(G)+'</b> 回</span></div><div class="gvBar"><i style="width:'+Math.max(0,Math.min(100,(G.pity.n-pityLeft(G))/G.pity.n*100))+'%"></i></div></div>':"")
   +(feat.length?'<div class="gvSec"><span>目玉カード</span><button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合 ›</button></div><div class="gvPick">'+feat.map(c=>'<div class="gvPc" onclick="showD(by(\''+c.id+'\'),\'codex\')"><img src="'+CARD_IMAGES[c.id]+'" alt="" loading="lazy"><span><i class="gvR r-'+c.rarity+'">'+c.rarity+'</i><br>'+escH(c.name)+'</span></div>').join("")+'</div>'
     :'<button class="rateLink" onclick="openRatesFor(\''+G.id+'\')">提供割合</button>')
+  +'</div>'
+  +'<div class="gpPull"><div class="gHave">'+gachaHaveHtml(G)+'</div>'+gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div></div>'   // 引く窓は目玉カードのすぐ下（12/29）
+  +'<div class="gBody">'
   +(!pool.length?'':'<div class="gvSec"><span>集まりぐあい</span></div><div class="gvCol"><div class="gvBar"><i style="width:'+(pool.length?own/pool.length*100:0)+'%"></i></div><b>'+own+' / '+pool.length+'</b></div>')
   +'<div class="gvRates">'+["CR","UR","SR","R","N"].filter(r=>cnt[r]).map(r=>'<span><i class="gvR r-'+(r=="CR"&&!crRevealed()?"Q":r)+'">'+(r=="CR"&&!crRevealed()?"？？":r)+'</i><b>'+cnt[r]+'種</b></span>').join("")+'</div>'
   +'</div>'
-  +'<div class="gpPull"><div class="gHave">'+gachaHaveHtml(G)+'</div>'+gachaFree10Html(G)+'<div class="gBtns">'+gachaBlockBtns(G)+'</div></div>'
   +'</section>'}
 function renderGachaList(){
  const box=$("gachaList");if(!box)return;
