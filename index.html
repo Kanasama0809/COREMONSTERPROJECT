@@ -2686,7 +2686,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.75.1</div>
+ <div class="tVer" id="tVer">ver.5.75.2</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3388,7 +3388,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.75.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.75.2</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -5422,15 +5422,15 @@ const EVENTS=[
    story:"王立魔法学校ルミナリアの課外授業。\n4つの寮の先生が、きみの魔法の腕前を試そうと待っている。\n4人とも認めさせたら――最後は、国を救った英雄、校長アルヴェインの番だ。",
    aggro:1,deck:["s4al", "s4alcr", "s4tk", "s4tb", "s4ts", "s4tg", "s4k4", "s4s4", "s4b4", "s4g4", "s4k3", "s4k3", "s4s3", "s4s3", "s4b3", "s4b3", "s4g3", "s4g3", "s4s2", "s4b2", "gabriel", "gabriel", "chantprep", "chantprep", "library", "library", "shokei", "shokei", "b2v34", "b2v34"]},
   stages:[
-   {id:"tk",label:"紅竜寮",name:"炎術教授 ヴォルカ",card:"s4tk",ticket:1,hp:10000,theme:["#8a2a1a","#1a0806"],accent:"#ffb08a",
+   {id:"tk",label:"紅竜寮",name:"炎術教授 ヴォルカ",tagline:"紅竜寮の先生",ico:"🐉",card:"s4tk",ticket:1,hp:10000,theme:["#8a2a1a","#1a0806"],accent:"#ffb08a",
     sub:"突撃と感電で攻める、炎の授業",line:"「教科書は燃やしていい！ 炎は体で覚えろ！」",deck:["s4tk", "s4tk", "s4k1", "s4k1", "s4k2", "s4k2", "s4k3", "s4k3", "s4k4", "s4k4", "s4s3", "s4s3", "s4s4", "s4s4", "s4s2", "s4s2", "s4s1", "s4s1", "kaendan", "kaendan", "b2v37", "b2v37", "b2v35", "b2v35", "allcharge", "allcharge", "chantprep", "chantprep", "library", "library"]},
-   {id:"tb",label:"蒼鯨寮",name:"水術教授 マリエル",card:"s4tb",ticket:1,hp:10000,theme:["#1a3a7a","#060a1a"],accent:"#a8d8ff",
+   {id:"tb",label:"蒼鯨寮",name:"水術教授 マリエル",tagline:"蒼鯨寮の先生",ico:"🐋",card:"s4tb",ticket:1,hp:10000,theme:["#1a3a7a","#060a1a"],accent:"#a8d8ff",
     sub:"凍結と守りの、水の授業",line:"「あわてないで。水は、待つ人の味方よ」",deck:["s4tb", "s4tb", "s4b1", "s4b1", "s4b2", "s4b2", "s4b3", "s4b3", "s4b4", "s4b4", "s4g3", "s4g3", "s4g4", "s4g4", "s4g2", "s4g2", "s4g1", "s4g1", "b2f36", "b2f36", "b2f41", "b2f41", "library", "library", "chantprep", "chantprep", "b2v49", "b2v49", "b2c40", "b2c40"]},
-   {id:"ts",label:"翠鷹寮",name:"風術教授 ハヤブサ",card:"s4ts",ticket:1,hp:10000,theme:["#1a6a4a","#06140e"],accent:"#a8ffd0",
+   {id:"ts",label:"翠鷹寮",name:"風術教授 ハヤブサ",tagline:"翠鷹寮の先生",ico:"🦅",card:"s4ts",ticket:1,hp:10000,theme:["#1a6a4a","#06140e"],accent:"#a8ffd0",
     sub:"二回攻撃と速さの、風の授業",line:"「遅い。風は、待ってくれないぞ」",deck:["s4ts", "s4ts", "s4s1", "s4s1", "s4s2", "s4s2", "s4s3", "s4s3", "s4s4", "s4s4", "s4k3", "s4k3", "s4k4", "s4k4", "s4k2", "s4k2", "s4k1", "s4k1", "b2c35", "b2c35", "kaendan", "kaendan", "library", "library", "chantprep", "chantprep", "b3m97", "b3m97", "b2c49", "b2c49"]},
-   {id:"tg",label:"岩亀寮",name:"土術教授 ゴルドム",card:"s4tg",ticket:1,hp:12000,theme:["#5a4a2a","#140e06"],accent:"#e0d0a0",
+   {id:"tg",label:"岩亀寮",name:"土術教授 ゴルドム",tagline:"岩亀寮の先生",ico:"🐢",card:"s4tg",ticket:1,hp:12000,theme:["#5a4a2a","#140e06"],accent:"#e0d0a0",
     sub:"守護でかためる、大地の授業",line:"「ふぉっふぉ。山を動かせたら、合格じゃよ」",deck:["s4tg", "s4tg", "s4g1", "s4g1", "s4g2", "s4g2", "s4g3", "s4g3", "s4g4", "s4g4", "s4b3", "s4b3", "s4b4", "s4b4", "s4b2", "s4b2", "s4b1", "s4b1", "hn29", "hn29", "hn27", "hn27", "b3s08", "b3s08", "daichi", "daichi", "library", "library", "chantprep", "chantprep"]},
-   {id:"al",label:"校長",name:"大魔導師 アルヴェイン",card:"s4al",ticket:3,hp:15000,theme:["#5a2a8a","#120620"],accent:"#e8d0ff",needWin:["tk","tb","ts","tg"],needLabel:"先生4人に勝つと挑戦できる",crystal:300,shard:150,
+   {id:"al",label:"校長",name:"大魔導師 アルヴェイン",tagline:"ルミナリアの校長",ico:"🔮",card:"s4al",ticket:3,hp:15000,theme:["#5a2a8a","#120620"],accent:"#e8d0ff",needWin:["tk","tb","ts","tg"],needLabel:"先生4人に勝つと挑戦できる",crystal:300,shard:150,
     sub:"呪文をあやつる、英雄の授業",line:"「よくここまで来たね。では、最後の授業を始めよう」",deck:["s4al", "s4alcr", "s4tk", "s4tb", "s4ts", "s4tg", "s4k4", "s4s4", "s4b4", "s4g4", "s4k3", "s4k3", "s4s3", "s4s3", "s4b3", "s4b3", "s4g3", "s4g3", "s4s2", "s4b2", "gabriel", "gabriel", "chantprep", "chantprep", "library", "library", "shokei", "shokei", "b2v34", "b2v34"]}],
   reward:{ticket:1,dailyCap:20,crystal:100,shard:50}},
  // ===== 12/24〜12/31「聖夜の最強ボス戦」：単発。ボスはHP30000・デッキ60枚。6ターン目に必ず神狂鐘。3体の召喚でカットイン =====
@@ -5971,7 +5971,7 @@ function startEventBattle(sid){
  if(st.needWin&&!stageWon(e,st.needWin)){log2Toast(st.needLabel||("先に「"+((eventStage(e,st.needWin)||{}).label||"ふつう")+"」に勝とう"));return}
  eventBattleId=e.id;eventStageId=st.id;
  if(e.id=="makina")mkDaily("try",1);
- prematch({id:"ev_"+e.id+"_"+st.id,name:st.name||b.name,tagline:b.tagline||"時は我が味方",aggro:b.aggro,hp:st.hp||undefined,pmArt:b.pmArt||null,
+ prematch({id:"ev_"+e.id+"_"+st.id,name:st.name||b.name,tagline:st.tagline||b.tagline||"時は我が味方",aggro:b.aggro,hp:st.hp||undefined,pmArt:b.pmArt||null,
         bossCard:st.card||b.card||null,bossLine:st.line||b.line||"",       // ルーレットの前にボスのカードを大きく出す
         deck:stageDeck(e,st),smart:(st.smart||b.smart)?1:undefined});
 }
@@ -6616,7 +6616,7 @@ function rankPool(ti){const L=[...PERSONALITIES,...RANK_CPUS];
  if(ti>=3){[eventById("chronoga"),eventById("halloween")].forEach(e=>{if(!e)return;eventStages(e).filter(st=>!st.plain&&eventStages(e).length>1).forEach(st=>L.push(rankEvOpp(e,st)))});
   DR_KEYS.forEach(k=>L.push({id:"rk_dra_"+k,name:DR[k].a.name,tagline:"覚醒した龍の力を見せてやろう",aggro:DR[k].a.aggro,bossCard:DR[k].a.card,bossLine:"「グオオオオ……！」",deck:[...DR_DECK[k+"_a"]]}))}
  return L}
-function rankEvOpp(e,st){const b=e.boss;return {id:"rk_ev_"+e.id+"_"+st.id,name:st.name||b.name,tagline:b.tagline||"",aggro:b.aggro,bossCard:st.card||b.card||null,bossLine:b.line||"",deck:stageDeck(e,st)}}
+function rankEvOpp(e,st){const b=e.boss;return {id:"rk_ev_"+e.id+"_"+st.id,name:st.name||b.name,tagline:st.tagline||b.tagline||"",aggro:b.aggro,bossCard:st.card||b.card||null,bossLine:b.line||"",deck:stageDeck(e,st)}}
 function openRank(){if(!isIntroDone())return;const r=rankRoll();hideAll();$("rank").classList.remove("hide");$("app").scrollTop=0;renderRank();syncTab();
  if(r&&r.g)try{log2Toast("先月の最終ランク「"+r.name+"」 💎+"+r.g)}catch(e){}}
 function rankNextWin(o){return 10+Math.min(20,5*o.streak)}   // 次に勝ったときのpt（今の連勝数から）
