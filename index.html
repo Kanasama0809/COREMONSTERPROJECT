@@ -2686,7 +2686,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.75.4</div>
+ <div class="tVer" id="tVer">ver.5.76.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3388,7 +3388,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.75.4</div>
+  <div class="aboutVer" id="aboutVer">ver.5.76.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3640,6 +3640,8 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"id": "b3m39cr", "type": "monster", "cost": 6, "name": "鋼鉄の守護騎士", "rarity": "CR", "atk": 3000, "def": 6000, "text": "守護。【リンク「マキナ」】：自分のほかのモンスター全てのDEF+1000", "link": ["マキナ"], "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}], "guard": 1, "pack": 106, "sortName": "こうてつのしゅごきし", "baseId": "b3m39", "fs": 1},
 {"id": "lk07cr", "type": "monster", "cost": 6, "name": "王の側近 ブラフ", "rarity": "CR", "atk": 4000, "def": 4000, "text": "登場時、【博打】表：相手のモンスター1体を破壊する／裏：次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "onActs": [{"a": "gamble", "h": [{"a": "kill"}], "t": [{"a": "debuffOne", "atk": 2000}]}], "gamble": 1, "pack": 106, "sortName": "おうのそっきんぶらふ", "baseId": "lk07", "fs": 1},
 {"id": "hn09cr", "type": "monster", "cost": 5, "name": "仮面の商人 ムッシュ・マスク", "rarity": "CR", "atk": 2500, "def": 3500, "text": "登場時、自分の山札を2枚ドローし、自分のHPを-1000する。さらに、相手の手札を1枚ランダムに捨てさせる", "onActs": [{"a": "draw", "n": 2}, {"a": "selfDmg", "x": 1000}, {"a": "discardEnemy", "n": 1}], "pack": 106, "sortName": "かめんのしょうにんむっしゅますく", "baseId": "hn09", "fs": 1},
+{"type": "monster", "id": "s4ck", "name": "神の領域 コック・フェデリコ", "sortName": "かみのりょういきこっくふぇでりこ", "cost": 4, "atk": 3000, "def": 2000, "text": "登場時、相手プレイヤーに、自分の手札の枚数×1000ダメージ（最大3000）", "rarity": "SR", "onActs": [{"a": "dmgHand", "per": 1000, "max": 3000}], "pack": 0, "promo": 1, "event": 1, "passS": "s4"},
+{"type": "monster", "id": "s4lb", "name": "司書 マイク・グラディーン", "sortName": "ししょまいくぐらでぃーん", "cost": 4, "atk": 1500, "def": 3500, "text": "登場時、山札からランダムな呪文を1枚手札に加える。【リンク「首席」】：その呪文のコストを0にする", "rarity": "SR", "onActs": [{"a": "searchSpell", "free0": "link"}], "link": ["首席"], "pack": 0, "promo": 1, "event": 1, "passS": "s4"},
 {"type": "monster", "id": "s4k1", "name": "見習い炎術師 リオ", "sortName": "みならいえんじゅつしりお", "cost": 2, "atk": 1000, "def": 1000, "text": "突撃。【リンク「首席」】：ATK+1000", "rarity": "R", "charge": 1, "link": ["首席"], "pas": [{"if": "link", "atk": 1000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
 {"type": "monster", "id": "s4s1", "name": "つむじ風の新入生 フウタ", "sortName": "つむじかぜのしんにゅうせいふうた", "cost": 2, "atk": 1500, "def": 500, "text": "突撃。攻撃時、自分の山札を1枚ドローする", "rarity": "R", "charge": 1, "atkEff": "draw1", "house": "s", "pack": 107, "promo": 1, "event": 1, "lm": 1},
 {"type": "monster", "id": "s4k2", "name": "紅蓮のスカーレット", "sortName": "ぐれんのすかーれっと", "cost": 3, "atk": 2000, "def": 1500, "text": "突撃。【連撃2】ATK+1000", "rarity": "R", "charge": 1, "pas": [{"if": "ren2", "atk": 1000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
@@ -8958,6 +8960,7 @@ function doActs(acts,side,src,opt){if(!S||!acts)return;const os=b2Other(side),MB
   case"freezeSelf":{const i=MB.findIndex(m=>m&&src&&m.uid===src.uid);if(i>=0){MB[i].lazy=1;log(MB[i].name+"はダルくて、次のターン攻撃できない")}break}   // 凍結ではない（氷にならず、守護もできる）
   case"shock":EB.forEach((m,i)=>{if(m)applyShock(os,i,a.x,nm)});break;
   case"dmg":heroDmg(os,a.x,side);break;
+  case"dmgHand":{const H=side=="p"?S.ph:S.ch,n=Math.min(a.max,H.length*a.per);if(n>0)heroDmg(os,n,side);else log(nm+"：手札がない");break}   // コック・フェデリコ
   case"selfDmg":heroDmg(side,a.x,side);break;
   case"bothDmg":heroDmg(os,a.x,side);heroDmg(side,a.x,side);break;
   case"heal":healHero(side,a.x);break;
@@ -9105,6 +9108,7 @@ function b2CpuGate(c){const A=c.acts||[],EB=S.pb,MB=S.cb,en=EB.filter(Boolean).l
   case"kill":if(EB.some(m=>m&&(a.maxCost==null||m.cost<=a.maxCost)&&(a.maxDef==null||df(m,"p")<=a.maxDef)))ok=true;break;
   case"killAll":{const f=(m,sd)=>m&&(a.maxCost==null||m.cost<=a.maxCost)&&(a.maxDef==null||df(m,sd)<=a.maxDef)&&(!a.evenCost||((m.cost||0)%2==0));const th=EB.filter(m=>f(m,"p")).length,mi=a.both?MB.filter(m=>f(m,"c")).length:0;if(th>=1&&th>mi)ok=true;break}
   case"dmg":ok=true;break;
+  case"dmgHand":if(S.ch.length>=1)ok=true;break;
   case"heal":if(S.chp<=7000)ok=true;break;
   case"draw":if(S.ch.length<=4)ok=true;break;
   case"buffAll":case"buffOne":case"buffTwo":if(mn>0&&(a.def||MB.some(m=>m&&(!m.used||a.charge))))ok=true;break;
@@ -9577,9 +9581,9 @@ const SEASONS=[
           {type:"crystal",n:100,label:"💎100"},{type:"shard",n:50,label:"🔹かけら50"}],
   lanes:{
    attack:{name:"紅竜と翠鷹のパス",accent:"#ff9a6a",bg:"#2a1210",
-    rw:{3:"s4tsb",6:"s4tkb",9:"s4s4b",12:"s4tsb",15:"s4tkb",18:"s4s4b",24:"s4k4b",30:"s4k4b"}},
+    rw:{3:"s4tsb",6:"s4tkb",9:"s4s4b",12:"s4tsb",15:"s4tkb",18:"s4s4b",21:"s4ck",24:"s4k4b",27:"s4ck",30:"s4k4b"}},
    guard:{name:"蒼鯨と岩亀のパス",accent:"#7ac8ff",bg:"#0a1a2a",
-    rw:{3:"s4tbb",6:"s4tgb",9:"s4b4b",12:"s4tbb",15:"s4tgb",18:"s4b4b",24:"s4g4b",30:"s4g4b"}}}}
+    rw:{3:"s4tbb",6:"s4tgb",9:"s4b4b",12:"s4tbb",15:"s4tgb",18:"s4b4b",21:"s4lb",24:"s4g4b",27:"s4lb",30:"s4g4b"}}}}
 ];
 const PASS_PT={win:20,lose:10,task:10};
 function passSeason(day){day=day||todayStr();const cur=SEASONS.find(x=>(!x.start||day>=x.start)&&(!x.end||day<=x.end))||null;
