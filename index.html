@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-title" content="コアモン">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
  --bg0:#050b18;--bg1:#0a1830;--line:#2ab6ff;--cyan:#4ee3ff;--cyan2:#7fe0ff;
@@ -2676,6 +2676,37 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .xmCut.boss.on .big{animation:big .45s .6s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes big{to{opacity:1;transform:scale(1)}}
 .xmCut .skip{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);font-size:11px;color:#fff9;opacity:0}.xmCut.on .skip{opacity:1}
 .xmCut.sec .art{box-shadow:0 0 0 4px #ff4a6a,0 0 70px #ff2a4a,0 0 140px #ff9aa8}.xmCut.sec .big{color:#ff6a80;text-shadow:0 0 20px #ff2a4a,0 4px 0 #5a0018}.xmCut.sec .rays{background:repeating-conic-gradient(from 0deg,#ff4a6a44 0 6deg,transparent 6deg 18deg)}.xmCut.sec .dim{background:#1a0008}
+
+/* 新しいカードデザイン（12/29）：飾り文字。うしろに濃いふち＋前に色のグラデーション */
+.fz{position:absolute;z-index:6;font-family:"Cinzel Decorative","Dela Gothic One",serif;font-weight:700;font-style:italic;line-height:1;letter-spacing:-.02em;padding:0 .14em 0 .04em;white-space:nowrap;pointer-events:none}
+.fz::before{content:attr(data-t);position:absolute;left:0;top:0;padding:inherit;color:#0d0a1e;-webkit-text-stroke:.2em #0d0a1e;z-index:-1;filter:drop-shadow(0 0 .12em #000c)}
+.fz span{background:linear-gradient(180deg,var(--g1,#fff) 8%,var(--g2,#ccd) 48%,var(--g3,#889) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em;margin-right:-.1em}
+.gCard.n,.rar-n{--g1:#f4f6fa;--g2:#b4bfd0;--g3:#6a7890}.gCard.r,.rar-r{--g1:#eaf7ff;--g2:#5fb4ff;--g3:#1a5fd6}.gCard.sr,.rar-sr{--g1:#f7eaff;--g2:#c788ff;--g3:#7a1fd6}
+.gCard.ur,.rar-ur{--g1:#fff7c8;--g2:#ffcf3a;--g3:#d98a00}.gCard.cr,.rar-cr{--g1:#eaffff;--g2:#4fe6ff;--g3:#0a8fc0}
+.fz.gcCs,.fz.d2cs{--g1:#fffbe0;--g2:#ffd85a;--g3:#f08a00}
+.gCardFront{container-type:inline-size}
+.fz.gcCs{top:2cqw;left:4cqw;font-size:26cqw}.fz.gcRr{top:4cqw;right:3cqw;font-size:19cqw}
+.dc.dc2{width:min(90vw,360px);color:#eaf3ff;display:flex;flex-direction:column;gap:10px}
+.dc2 .d2art{position:relative;width:100%;height:min(46vh,90vw,360px);border-radius:16px;overflow:hidden;background:#0b1626;box-shadow:0 0 0 2px var(--rc,#9aa8bc),0 0 18px color-mix(in srgb,var(--rc,#9aa8bc) 55%,#0000);pointer-events:auto}
+.dc2 .d2art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.dc2 .d2ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px}
+.dc2 .d2rar{top:8px;right:8px;font-size:30px}
+.dc2 .d2pan{border-radius:16px;padding:10px 12px 12px;background:#0d1e33;box-shadow:inset 0 0 0 1px #ffffff22,0 6px 18px #000a;pointer-events:auto}
+.dc2 .d2nm .dep{display:block;font-size:12px;font-weight:800;color:#ffd98a;line-height:1.3}
+.dc2 .d2nm .dnm{display:block;font-family:'Dela Gothic One',sans-serif;font-size:22px;line-height:1.2;color:#fff}
+.dc2 .d2box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}
+.dc2 .bx2{border-radius:12px;padding:5px 4px 6px;text-align:center;background:#081528;box-shadow:inset 0 0 0 1px #ffffff1e}
+.dc2 .bx2 small{display:block;font-size:10px;color:#9fb6d6;font-weight:800}
+.dc2 .bx2 b{display:block;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:20px;line-height:1.2}
+.dc2 .bx2.c b{color:#ffd24a}.dc2 .bx2.a b{color:#ff7a6a}.dc2 .bx2.d b{color:#6aaeff}.dc2 .bx2.s b{color:#c9a8ff}
+.dc2 .d2ab{font-size:13px;line-height:1.6;color:#eaf3ff;background:#081528;border-radius:12px;padding:8px 10px;box-shadow:inset 0 0 0 1px #ffffff1e}
+.dc2 .d2ab .kw{color:#8fd2ff}
+.dc2 .newRibbon{top:-14px}
+.d2nm x-rb{position:relative;display:inline-block}
+.d2nm x-rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;font-size:.45em;font-weight:700;color:#9fb6d6;line-height:1;letter-spacing:0;margin-bottom:1px;font-family:-apple-system,sans-serif}
+.d2nm .dep x-rt{font-size:.7em}
+.d2nm .hasRb,.d2nm .dep{padding-top:.55em}.d2nm .dep+.dnm{padding-top:0}
+.d2nm .dnm.hasRb{padding-top:.5em}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2686,7 +2717,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.77.0</div>
+ <div class="tVer" id="tVer">ver.5.78.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3388,7 +3419,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.77.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.78.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -7953,7 +7984,7 @@ function renderGachaGrid(){
   d.className="gCard "+c.rarity.toLowerCase()+(opened?" flipped":"")+(gachaShard[i]?" shard":"");
   if(gachaFly){d.classList.add("flyIn");d.style.animationDelay=(i*70)+"ms"}
   const sv=slotSleeve();
-  d.innerHTML=`<div class="gCardInner"><div class="gCardFace gCardBack${sv=="std"?"":" slvBack "+slvCls(sv)}"></div><div class="gCardFace gCardFront">${face}${shardMark}</div></div>`;
+  d.innerHTML=`<div class="gCardInner"><div class="gCardFace gCardBack${sv=="std"?"":" slvBack "+slvCls(sv)}"></div><div class="gCardFace gCardFront">${face}${c.gItem?"":fzH("gcCs",c.cost)+fzH("gcRr",c.rarity||"N")}${shardMark}</div></div>`;
   d.onclick=()=>flipGachaCard(i);
   g.appendChild(d)})}
 function flipGachaCard(i,quiet,silent){const c=gachaBatch[i];
@@ -7982,7 +8013,7 @@ function flipGachaCard(i,quiet,silent){const c=gachaBatch[i];
   return}
  openGachaDetail(i)}
 function openGachaDetail(i){const c=gachaBatch[i];
- showD(c);
+ showD2(c);
  const ribbon=document.createElement("div");ribbon.className="newRibbon";ribbon.textContent=gachaNew[i]?"NEW!!":"GET!";
  $("dc").appendChild(ribbon);try{fitDetail()}catch(e){}}
 let gachaRareQueue=null;
@@ -7991,7 +8022,7 @@ function showRareCard(entry){const{card,isNew}=entry;
  document.body.appendChild(flash);
  gachaFanfare(card);
  setTimeout(()=>flash.remove(),card.rarity=="CR"?1150:650);
- showD(card);
+ showD2(card);
  const ribbon=document.createElement("div");ribbon.className="newRibbon";ribbon.textContent=isNew?"NEW!!":"GET!";
  $("dc").appendChild(ribbon);try{fitDetail()}catch(e){}}
 function advanceRareQueue(){
@@ -10573,6 +10604,16 @@ function showD(c,ctx){const img=CARD_IMAGES[c.id];
  if(blockAsk)$("blockPop").classList.remove("show"); // 守護中は詳細を見る間ポップを隠す
  $("ov").classList.add("show");
  try{dNameFit();fitDetail();requestAnimationFrame(()=>{try{dNameFit();fitDetail()}catch(e){}})}catch(e){}}
+// 新しいカードデザイン（12/29・ガチャでおためし）：飾り文字（コスト・レア度）と、絵の下に情報パネルの詳細
+function fzH(cls,t){return `<div class="fz ${cls}" data-t="${t}"><span>${t}</span></div>`}
+function showD2(c){const img=CARD_IMAGES[c.id]||(c.baseId&&CARD_IMAGES[c.baseId]),r=(c.rarity||"N").toLowerCase();
+ $("dc").className="dc dc2 rar-"+r;$("ov").classList.remove("acqOn");
+ const box=(cl,lb,v,sp)=>`<div class="bx2 ${cl}"${sp?' style="grid-column:span 2"':''}><small>${lb}</small><b>${v}</b></div>`;
+ $("dc").innerHTML=`<div class=d2art>${img?`<img src="${img}">`:`<div class=d2ph>${c.type=="monster"?"👾":"✨"}</div>`}${fzH("d2rar",c.rarity||"N")}</div>
+  <div class=d2pan><div class=d2nm>${dNameHtml(c)}</div><div class=d2box>${box("c","コスト",c.cost)}${c.type=="monster"?box("a","⚔️ ATK",c.atk)+box("d","🛡️ DEF",c.def):box("s","しゅるい","呪文",1)}</div>
+  <div class=d2ab>${markTerms(c.text)||"効果なし"}${termNotes(c)}</div></div>`;
+ if(blockAsk)$("blockPop").classList.remove("show");
+ $("ov").classList.add("show")}
 function showDById(id){const c=by(id);if(c){showD(c);$("ov").classList.add("topmost")}}
 /* ===== 図鑑：カードの入手方法 =====
    カードごとに、実際のデータから調べる（名前やレア度からは決めない）。
