@@ -2717,7 +2717,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.78.3</div>
+ <div class="tVer" id="tVer">ver.5.78.4</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3419,7 +3419,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.78.3</div>
+  <div class="aboutVer" id="aboutVer">ver.5.78.4</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3555,7 +3555,7 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type":"monster","id":"p15","name":"はじまりの戦士","cost":5,"atk":3000,"def":2500,"text":"","sortName":"はじまりのせんし","rarity":"N","pack":0,"promo":1},
 {"type":"spell","id":"idolwinkp","name":"アイドルのウィンク","sortName":"あいどるのうぃんく","cost":3,"atk":0,"def":0,"text":"次の自分のターンの開始まで、自分のモンスター1体のATKとDEFを+2000する","eff":"targetAllyAtkDef2000","rarity":"R","pack":0,"promo":1,"baseId":"idolwink"},
 /* ===== プロモ弾：時間の神クロノガ（イベント報酬）===== */
-{"type":"monster","id":"chronoga","name":"時間の神 クロノガ","sortName":"じかんのかみくろのが","cost":6,"atk":4000,"def":3000,"text":"このモンスターが破壊される時、自分の山札を5枚墓地に置き、破壊を無効にする（自分のターン開始時に、また使えるようになる）","millGuard":5,"rarity":"UR","pack":90,"promo":1,"event":1},
+{"type":"monster","id":"chronoga","name":"時間の神 クロノガ","sortName":"じかんのかみくろのが","cost":6,"atk":4000,"def":3000,"text":"1ターンに1回、このモンスターが破壊される時、自分の山札を5枚墓地に置き、破壊を無効にする","millGuard":5,"rarity":"UR","pack":90,"promo":1,"event":1},
 {"type": "monster", "id": "hw01", "name": "パンプキング", "sortName": "ぱんぷきんぐ", "cost": 6, "atk": 4000, "def": 4500, "text": "守護。このモンスターが場にいる間、相手のモンスターは突撃を使えない（出したターンは攻撃できない）", "guard": 1, "rarity": "UR", "lore": "かぼちゃ畑の古城に住む、ハロウィンの夜だけの王。客人には優しいが、門をくぐる無礼者には容赦しない。", "pack": 91, "promo": 1, "event": 1, "noEnemyCharge": 1},
 {"type": "monster", "id": "hw01cr", "name": "パンプキング", "sortName": "ぱんぷきんぐ", "cost": 6, "atk": 4000, "def": 4500, "text": "守護。このモンスターが場にいる間、相手のモンスターは突撃を使えない（出したターンは攻撃できない）", "guard": 1, "rarity": "CR", "baseId": "hw01", "lore": "一年に一夜だけ、王は人の姿で城を出る。脇に抱えた灯りは、迷い込んだ子どもたちを家へ帰すためのもの。", "pack": 91, "promo": 1, "event": 1, "noEnemyCharge": 1},
 {"type": "spell", "id": "hw02", "name": "かぼちゃのチャチャチャ", "sortName": "かぼちゃのちゃちゃちゃ", "cost": 5, "text": "相手プレイヤーにターン数×500ダメージ（最大5000）", "eff": "turnBurn", "rarity": "SR", "pack": 91, "promo": 1, "event": 1},
@@ -3688,7 +3688,7 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "s4b3", "name": "蒼鯨の監督生 アクア", "sortName": "そうげいのかんとくせいあくあ", "cost": 4, "atk": 2000, "def": 3000, "text": "守護。【リンク「鯨」】：自分のほかのモンスター全てのDEF+1000", "rarity": "SR", "guard": 1, "link": ["鯨"], "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}], "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
 {"type": "monster", "id": "s4g3", "name": "岩亀の監督生 ガルド", "sortName": "がんきのかんとくせいがるど", "cost": 5, "atk": 2000, "def": 4000, "text": "守護。自分の他の守護モンスターのDEFを+1000する", "rarity": "SR", "guard": 1, "guardDefAura": 1000, "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
 {"type": "monster", "id": "s4b4", "name": "鯨歌の首席 ルーナ", "sortName": "げいかのしゅせきるーな", "cost": 6, "atk": 3500, "def": 4500, "text": "登場時、相手のモンスター全てを【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "all"}], "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
-{"type": "monster", "id": "s4g4", "name": "不動の首席 テラノア", "sortName": "ふどうのしゅせきてらのあ", "cost": 7, "atk": 3500, "def": 6000, "text": "守護。このモンスターが破壊される時、自分の山札を3枚墓地に置き、破壊を無効にする（自分のターン開始時に、また使えるようになる）", "rarity": "UR", "guard": 1, "millGuard": 3, "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
+{"type": "monster", "id": "s4g4", "name": "不動の首席 テラノア", "sortName": "ふどうのしゅせきてらのあ", "cost": 7, "atk": 3500, "def": 6000, "text": "守護。1ターンに1回、このモンスターが破壊される時、自分の山札を3枚墓地に置き、破壊を無効にする", "rarity": "UR", "guard": 1, "millGuard": 3, "house": "g", "pack": 107, "promo": 1, "event": 1, "lm": 1},
 {"type": "monster", "id": "s4tk", "name": "炎術教授 ヴォルカ", "sortName": "えんじゅつきょうじゅゔぉるか", "cost": 6, "atk": 4000, "def": 3500, "text": "突撃。登場時、相手のモンスター1体に【感電2000】を与える", "rarity": "UR", "charge": 1, "onActs": [{"a": "shock", "x": 2000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
 {"type": "monster", "id": "s4tb", "name": "水術教授 マリエル", "sortName": "すいじゅつきょうじゅまりえる", "cost": 6, "atk": 3000, "def": 4500, "text": "登場時、相手のモンスター2体を【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "two"}], "house": "b", "pack": 107, "promo": 1, "event": 1, "lm": 1},
 {"type": "monster", "id": "s4ts", "name": "風術教授 ハヤブサ", "sortName": "ふうじゅつきょうじゅはやぶさ", "cost": 6, "atk": 4000, "def": 3000, "text": "突撃。二回攻撃", "rarity": "UR", "charge": 1, "double": 1, "house": "s", "pack": 107, "promo": 1, "event": 1, "lm": 1},
@@ -3700,7 +3700,7 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "s4tkb", "name": "炎術教授 ヴォルカ", "sortName": "えんじゅつきょうじゅゔぉるか", "cost": 6, "atk": 4000, "def": 3500, "text": "突撃。登場時、相手のモンスター1体に【感電2000】を与える", "rarity": "UR", "charge": 1, "onActs": [{"a": "shock", "x": 2000}], "house": "k", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4tk", "passS": "s4"},
 {"type": "monster", "id": "s4tsb", "name": "風術教授 ハヤブサ", "sortName": "ふうじゅつきょうじゅはやぶさ", "cost": 6, "atk": 4000, "def": 3000, "text": "突撃。二回攻撃", "rarity": "UR", "charge": 1, "double": 1, "house": "s", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4ts", "passS": "s4"},
 {"type": "monster", "id": "s4b4b", "name": "鯨歌の首席 ルーナ", "sortName": "げいかのしゅせきるーな", "cost": 6, "atk": 3500, "def": 4500, "text": "登場時、相手のモンスター全てを【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "all"}], "house": "b", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4b4", "passS": "s4"},
-{"type": "monster", "id": "s4g4b", "name": "不動の首席 テラノア", "sortName": "ふどうのしゅせきてらのあ", "cost": 7, "atk": 3500, "def": 6000, "text": "守護。このモンスターが破壊される時、自分の山札を3枚墓地に置き、破壊を無効にする（自分のターン開始時に、また使えるようになる）", "rarity": "UR", "guard": 1, "millGuard": 3, "house": "g", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4g4", "passS": "s4"},
+{"type": "monster", "id": "s4g4b", "name": "不動の首席 テラノア", "sortName": "ふどうのしゅせきてらのあ", "cost": 7, "atk": 3500, "def": 6000, "text": "守護。1ターンに1回、このモンスターが破壊される時、自分の山札を3枚墓地に置き、破壊を無効にする", "rarity": "UR", "guard": 1, "millGuard": 3, "house": "g", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4g4", "passS": "s4"},
 {"type": "monster", "id": "s4tbb", "name": "水術教授 マリエル", "sortName": "すいじゅつきょうじゅまりえる", "cost": 6, "atk": 3000, "def": 4500, "text": "登場時、相手のモンスター2体を【凍結】する", "rarity": "UR", "onActs": [{"a": "freeze", "t": "two"}], "house": "b", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4tb", "passS": "s4"},
 {"type": "monster", "id": "s4tgb", "name": "土術教授 ゴルドム", "sortName": "どじゅつきょうじゅごるどむ", "cost": 6, "atk": 2500, "def": 6000, "text": "守護。自分のほかのモンスター全てのDEF+1000", "rarity": "UR", "guard": 1, "pas": [{"aDef": 1000, "aTo": "others"}], "house": "g", "pack": 0, "promo": 1, "event": 1, "lm": 1, "baseId": "s4tg", "passS": "s4"},
 {"type": "monster", "id": "ny01cr", "name": "メェ〜ジン", "sortName": "めぇーじん", "cost": 7, "atk": 4000, "def": 5500, "text": "守護。登場時、相手のモンスター全てを【凍結】する。自分のターン開始時、自分のHPを+1000する", "rarity": "CR", "guard": 1, "onActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "heal", "x": 1000}], "pack": 104, "promo": 1, "event": 1, "ny": 1, "baseId": "ny01", "lore": "「よい夢を見た者には、よい一年が来る。……さあ、目を閉じてごらん」"},
@@ -4040,7 +4040,7 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"id": "bd_snow", "type": "monster", "cost": 8, "name": "覚醒 スノードラゴン", "rarity": "UR", "atk": 6000, "def": 6000, "text": "自分のターン開始時、相手のモンスター1体を【凍結】する。このモンスターが破壊された時、相手のモンスター全てを【凍結】する", "deathActs": [{"a": "freeze", "t": "all"}], "startActs": [{"a": "freeze", "t": "one"}], "pack": 99, "bossOnly": 1, "baseId": "b2f02", "imgOf": "b2f02_cr", "promo": 1},
 {"id": "bd_tornado", "type": "monster", "cost": 7, "name": "覚醒 トルネードラゴン", "rarity": "UR", "atk": 6000, "def": 4000, "text": "突撃。登場時、相手のコスト4以下のモンスター1体を破壊する", "charge": 1, "onActs": [{"a": "kill", "maxCost": 4}], "pack": 99, "bossOnly": 1, "baseId": "b2c03", "imgOf": "b2c03_crp", "promo": 1},
 {"id": "bd_volbriza", "type": "monster", "cost": 8, "name": "覚醒 氷雷龍ボルブリザ", "rarity": "UR", "atk": 7000, "def": 7000, "text": "登場時、相手のモンスター全てを【凍結】する。このモンスターが破壊された時、相手のモンスター全てに【感電2000】を与える", "onActs": [{"a": "freeze", "t": "all"}], "pack": 99, "deathActs": [{"a": "shock", "t": "all", "x": 2000}], "bossOnly": 1, "baseId": "b2c01", "imgOf": "b2c01_cr", "promo": 1},
-{"type":"monster","id":"chronoga_cr","name":"時間の神 クロノガ","sortName":"じかんのかみくろのが","cost":6,"atk":4000,"def":3000,"text":"このモンスターが破壊される時、自分の山札を5枚墓地に置き、破壊を無効にする（自分のターン開始時に、また使えるようになる）","millGuard":5,"rarity":"CR","pack":90,"promo":1,"event":1,"baseId":"chronoga","lore":"砂は落ちるものではなく、還るもの。神殿の砂時計が逆さに流れはじめたとき、時の神は長い眠りから目を覚ました。"},
+{"type":"monster","id":"chronoga_cr","name":"時間の神 クロノガ","sortName":"じかんのかみくろのが","cost":6,"atk":4000,"def":3000,"text":"1ターンに1回、このモンスターが破壊される時、自分の山札を5枚墓地に置き、破壊を無効にする","millGuard":5,"rarity":"CR","pack":90,"promo":1,"event":1,"baseId":"chronoga","lore":"砂は落ちるものではなく、還るもの。神殿の砂時計が逆さに流れはじめたとき、時の神は長い眠りから目を覚ました。"},
 {"type":"monster","id":"pv01","name":"刻ノ民","sortName":"ときのたみ","cost":2,"atk":1000,"def":1000,"text":"登場時、自分の山札を2枚墓地に置く","on":"selfMill2","rarity":"R","pack":90,"promo":1,"event":1},
 {"type":"monster","id":"pv02","name":"刻ノ守人","sortName":"ときのもりびと","cost":3,"atk":2000,"def":2000,"text":"守護。登場時、自分の山札を2枚墓地に置く","guard":1,"on":"selfMill2","rarity":"R","pack":90,"promo":1,"event":1},
 {"type":"monster","id":"pv03","name":"刻ノ尖兵","sortName":"ときのせんぺい","cost":5,"atk":0,"def":0,"text":"突撃。このモンスターのATKとDEFは、自分の墓地のカードの枚数×300になる","charge":1,"graveAtk":300,"graveDef":300,"rarity":"SR","pack":90,"promo":1,"event":1},
@@ -4234,7 +4234,7 @@ const BOSS_CARDS=[
  {"type": "monster", "id": "b_hw01", "name": "覚醒 パンプキング", "sortName": "かくせいぱんぷきんぐ", "cost": 6, "atk": 5000, "def": 5500, "text": "守護。このモンスターが場にいる間、相手のモンスターは突撃を使えない（出したターンは攻撃できない）", "guard": 1, "rarity": "UR", "imgOf": "hw01", "noEnemyCharge": 1},
  {"type": "monster", "id": "b_hw05", "name": "覚醒 フランケンドーシュタイン", "sortName": "かくせいふらんけんどーしゅたいん", "cost": 4, "atk": 3000, "def": 3500, "text": "突撃を持つモンスターに攻撃された時、DEFを+2500して戦う", "vsCharge": 2500, "rarity": "SR", "imgOf": "hw05"},
  {"type": "monster", "id": "b_hw06", "name": "覚醒 おおかみおかみ", "sortName": "かくせいおおかみおかみ", "cost": 3, "atk": 2500, "def": 2500, "text": "相手がモンスターを召喚するたび、相手プレイヤーに500ダメージ", "summonTax": 500, "rarity": "R", "imgOf": "hw06"},
- {"type":"monster","id":"b_chronoga","name":"覚醒 時間の神 クロノガ","sortName":"かくせいじかんのかみくろのが","cost":5,"atk":5000,"def":4000,"text":"このモンスターが破壊される時、自分の山札を5枚墓地に置き、破壊を無効にする（自分のターン開始時に、また使えるようになる）","millGuard":5,"rarity":"UR","imgOf":"chronoga"},
+ {"type":"monster","id":"b_chronoga","name":"覚醒 時間の神 クロノガ","sortName":"かくせいじかんのかみくろのが","cost":5,"atk":5000,"def":4000,"text":"1ターンに1回、このモンスターが破壊される時、自分の山札を5枚墓地に置き、破壊を無効にする","millGuard":5,"rarity":"UR","imgOf":"chronoga"},
  {"type":"monster","id":"b_pv01","name":"覚醒 刻ノ民","sortName":"かくせいときのたみ","cost":2,"atk":2000,"def":2000,"text":"登場時、自分の山札を2枚墓地に置く","on":"selfMill2","rarity":"R","imgOf":"pv01"},
  {"type":"monster","id":"b_pv02","name":"覚醒 刻ノ守人","sortName":"かくせいときのもりびと","cost":3,"atk":2500,"def":3500,"text":"守護。登場時、自分の山札を2枚墓地に置く","guard":1,"on":"selfMill2","rarity":"R","imgOf":"pv02"},
  {"type":"monster","id":"b_pv03","name":"覚醒 刻ノ尖兵","sortName":"かくせいときのせんぺい","cost":4,"atk":0,"def":0,"text":"突撃。このモンスターのATKとDEFは、自分の墓地のカードの枚数×400になる","charge":1,"graveAtk":400,"graveDef":400,"rarity":"SR","imgOf":"pv03"},
@@ -11225,7 +11225,7 @@ function clearHalloween(side){if(!S)return;
  if(S.curseBy===side){[S.pb,S.cb].forEach(B=>B.forEach(m=>{if(m){m.curse=0;m.curseDef=0}}));S.curseBy=null}
  if(S.webBy===side){S.web=null;S.webBy=null}}
 function resetBoard(side){if(S){S.atkN=S.atkN||{};S.atkN[side]=0}S.logPh="ターンのはじめ";S.logSrc=null;clearHalloween(side);if(!(S.coop&&side==="p"))frzExpire(side);   // 凍結させた側のターンの初めに溶ける（協力のA・Bは coopResetOwner で）
- if(side=="p")S.pMillUsed=false;else S.cMillUsed=false;
+ S.pMillUsed=false;S.cMillUsed=false;   // 破壊の肩代わり（クロノガ・テラノア）は、自分のターンでも相手のターンでも、各ターン1回ずつ（12/29）
  // 守護の「このターンかばった」印を、お互いぶん戻す
  [S.pb,S.cb].forEach(B=>B.forEach(m=>{if(m)m.guardTurn=false}));const B=side=="p"?S.pb:S.cb;
  B.forEach(m=>{if(!m)return;const b=by(m.id)||{};
