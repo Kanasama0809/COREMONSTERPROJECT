@@ -2744,7 +2744,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.79.0</div>
+ <div class="tVer" id="tVer">ver.5.79.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3446,7 +3446,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.79.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.79.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -7707,7 +7707,8 @@ function renderCodex(){
 const GACHA_TABLE=[{r:"N",w:55},{r:"R",w:30},{r:"SR",w:11},{r:"UR",w:3.5},{r:"CR",w:0.5}];
 let gachaShow=[];   // 裏に見せるレア度（12/29）：URやCRは、ときどき1つ下に見せておいて、めくる時に昇格する
 function gShowOf(c){const r=(c.rarity||"N").toLowerCase();if(c.gItem)return "r";if(r=="ur"&&Math.random()<.35)return "sr";if(r=="cr"&&Math.random()<.5)return "ur";return r=="n"?"r":r}
-function gTapCard(i,d){if(gachaOpened[i]||d.dataset.busy)return;const c=gachaBatch[i],r=(c.rarity||"N").toLowerCase();
+function gTapCard(i,d){if(d.dataset.busy)return;if(gachaOpened[i]){flipGachaCard(i);return}   // めくったカードは、タップで詳細
+ const c=gachaBatch[i],r=(c.rarity||"N").toLowerCase();
  if(!c.gItem&&gachaShow[i]!==r&&(r=="ur"||r=="cr")){d.dataset.busy=1;d.classList.add("gPromo");sfx("cast");
   setTimeout(()=>{gachaShow[i]=r;d.dataset.s=r},450);setTimeout(()=>{d.classList.remove("gPromo");delete d.dataset.busy;flipGachaCard(i);gAllCheck()},1100);return}
  flipGachaCard(i);gAllCheck()}
