@@ -2691,7 +2691,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .dc2 .d2art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}   /* 今までのカードと同じ、たて長(0.72)の絵 */
 .dc2 .d2ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px}
 .dc2 .d2rar{top:6px;right:6px;font-size:26px}
-.dc2 .d2pan{border-radius:16px;padding:10px 12px 12px;background:#0d1e33;box-shadow:inset 0 0 0 1px #ffffff22,0 6px 18px #000a;pointer-events:auto}
+.dc2 .d2pan{border-radius:16px;padding:16px 12px 12px;background:#0d1e33;box-shadow:inset 0 0 0 1px #ffffff22,0 6px 18px #000a;pointer-events:auto}
 .dc2 .d2nm .dep{display:block;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:13px;color:#ffd98a;line-height:1.3}
 .dc2 .d2nm .dnm{display:block;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:25px;line-height:1.2;color:#fff}
 .dc2 .d2box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}
@@ -2734,6 +2734,16 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .gRays.gsr{background:repeating-conic-gradient(#b56bff66 0 5deg,#0000 5deg 15deg)}.gRays.gur{background:repeating-conic-gradient(#ffd24a77 0 5deg,#0000 5deg 15deg)}.gRays.gcr{background:repeating-conic-gradient(#ffffff77 0 5deg,#0000 5deg 15deg)}
 .gRays.on{opacity:.55}
 @keyframes gRaySpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* 対戦中の新しい詳細（12/29）：レア度なし、変わった数字は色（得は緑・損は赤。コストは下がると緑）、今の状態 */
+.dcB .d2art{box-shadow:0 0 0 2px #9fb6d6,0 0 14px #0008}
+.dc2 .bx2 i{display:block;font-style:normal;font-size:10px;font-weight:800;line-height:1.2}
+.dc2 .bx2.up{box-shadow:inset 0 0 0 1.5px #5dff9a88,0 0 8px #5dff9a44}.dc2 .bx2.up b,.dc2 .bx2.up i{color:#5dff9a}
+.dc2 .bx2.dn{box-shadow:inset 0 0 0 1.5px #ff6a7a88}.dc2 .bx2.dn b,.dc2 .bx2.dn i{color:#ff6a7a}
+.dc2 .d2st{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 7px}
+.dc2 .d2st span{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#16294a;box-shadow:inset 0 0 0 1px #ffffff2a}
+.dc2 .d2st .ice{background:#0f3c5c;color:#bfefff}.dc2 .d2st .ok{background:#123d2a;color:#9dffc4}.dc2 .d2st .bad{background:#4a1520;color:#ffb3bd}
+.dc2 .d2ab .b3cond{border-radius:6px;padding:0 3px}.dc2 .d2ab .b3cond.on{background:#123d2a;color:#9dffc4}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2744,7 +2754,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.80.0</div>
+ <div class="tVer" id="tVer">ver.5.80.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3446,7 +3456,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.80.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.80.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -10631,7 +10641,8 @@ function b3Overlay(e,B,side){const R=e.getBoundingClientRect();if(!R.width)retur
  e.appendChild(L)}
 function getSel(){if(selH!=null)return coopDispHand()[selH];if(selA!=null)return S.pb[selA];if(selE!=null)return S.cb[selE];return null}
 function detailSel(){const c=getSel();if(c)showD(c)}
-function showD(c,ctx){const gm=$("game");if(!(gm&&!gm.classList.contains("hide"))){showD2(c,ctx);return}   // 対戦の外（図鑑・デッキ・ガチャなど）は新しい詳細（12/29）。対戦中は今までの詳細
+function showD(c,ctx){const gm=$("game");if(!(gm&&!gm.classList.contains("hide"))){showD2(c,ctx);return}   // 対戦の外（図鑑・デッキ・ガチャなど）は新しい詳細（12/29）
+ if(S&&typeof showDBattle=="function"){try{showDBattle(c);return}catch(e){}}   // 対戦中も新しい詳細（レア度なし・変わった数字と今の状態つき）
  const img=CARD_IMAGES[c.id];
  $("dc").className="dc"+(c.type=="spell"?" spellface":"")+(c.rarity=="CR"?" cr":"")+rarityEdge(c)
   +" rar-"+(c.rarity||"N").toLowerCase();
@@ -10655,6 +10666,21 @@ function showD2(c,ctx){const img=CARD_IMAGES[c.id]||(c.baseId&&CARD_IMAGES[c.bas
  $("dc").innerHTML=`<div class=d2art>${img?`<img src="${img}">`:`<div class=d2ph>${c.type=="monster"?"👾":"✨"}</div>`}${fzH("d2rar",c.rarity||"N")}</div>
   <div class=d2pan><div class=d2nm>${dNameHtml(c)}</div><div class=d2box>${box("c","コスト",c.cost)}${c.type=="monster"?box("a","⚔️ ATK",c.atk)+box("d","🛡️ DEF",c.def):box("s","じゅもん","呪文",1)}</div>
   <div class=d2ab>${markTerms(c.text)||"効果なし"}${termNotes(c)}</div></div>${btns}`;
+ if(blockAsk)$("blockPop").classList.remove("show");
+ $("ov").classList.add("show")}
+function showDBattle(c){const img=CARD_IMAGES[c.id]||(c.baseId&&CARD_IMAGES[c.baseId]),o=by(c.id)||c;
+ const sd=sideOfMon(c),side=sd||(S.ph&&S.ph.includes(c)?"p":(S.ch&&S.ch.includes(c)?"c":null)),onB=!!sd;
+ const A=onB?at(c,sd):(c.atk||0),D=onB?df(c,sd):(c.def||0),C=(side&&!onB)?ec(c,side):(c.cost||0);
+ const box=(cl,lb,v,m,good,sp)=>`<div class="bx2 ${cl}${m?(good?" up":" dn"):""}"${sp?' style="grid-column:span 2"':''}><small>${lb}</small><b>${v}</b>${m?`<i>${m>0?"▲"+m:"▼"+(-m)}</i>`:""}</div>`;
+ const dc=C-(o.cost||0),da=A-(o.atk||0),dd=D-(o.def||0);
+ const ch=[];if(onB){if(isFrozen(c))ch.push(["❄️ 凍結","ice"]);if(c.shock)ch.push(["⚡ 感電"+c.shock,"bad"]);
+  try{if(c.link&&linkOn(c,sd))ch.push(["🔗 リンク発動中","ok"])}catch(e){}try{const n=c.chain?chainN(c,sd):0;if(n>0)ch.push(["⛓️ チェイン "+n+"体","ok"])}catch(e){}
+  if(sd=="p"&&c.used)ch.push(["攻撃ずみ",""])}
+ $("dc").className="dc dc2 dcB rar-"+(c.rarity||"N").toLowerCase();$("ov").classList.remove("acqOn");
+ $("dc").innerHTML=`<div class=d2art>${img?`<img src="${img}">`:`<div class=d2ph>${c.type=="monster"?"👾":"✨"}</div>`}</div>
+  <div class=d2pan><div class=d2nm>${dNameHtml(c)}</div><div class=d2box>${box("c","コスト",C,dc,dc<0)}${c.type=="monster"?box("a","⚔️ ATK",A,onB?da:0,da>0)+box("d","🛡️ DEF",D,onB?dd:0,dd>0):box("s","じゅもん","呪文",0,0,1)}</div>
+  ${ch.length?`<div class=d2st>${ch.map(([t,k])=>`<span class="${k}">${t}</span>`).join("")}</div>`:""}
+  <div class=d2ab>${(S.pb&&b3EffHtml(c,sd))||markTerms(c.text)||"効果なし"}${termNotes(c)}</div></div>`;
  if(blockAsk)$("blockPop").classList.remove("show");
  $("ov").classList.add("show")}
 function showDById(id){const c=by(id);if(c){showD(c);$("ov").classList.add("topmost")}}
