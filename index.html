@@ -2750,6 +2750,12 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .ctile .fz.tcs{top:2cqw;left:5cqw;font-size:27cqw;--g1:#fffbe0;--g2:#ffd85a;--g3:#f08a00}
 .ctile .fz.trr{top:4cqw;right:4cqw;font-size:19cqw}
 .ctile.unowned .fz{filter:grayscale(1) brightness(.8)}
+
+/* ありがとうパック：11枚目だけ特別（12/30） */
+.gCard.gEleven{position:relative}
+.gCard.gEleven::before{content:"11枚目";position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;color:#ffd86a;white-space:nowrap;text-shadow:0 0 6px #ff9a3a;z-index:4}
+.gCard.gEleven:not(.flipped) .gCardBack{animation:gElv 1.4s ease-in-out infinite}
+@keyframes gElv{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2760,7 +2766,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.80.2</div>
+ <div class="tVer" id="tVer">ver.5.81.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3462,7 +3468,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.80.2</div>
+  <div class="aboutVer" id="aboutVer">ver.5.81.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3573,7 +3579,7 @@ const TREE_BASE_URL="https://raw.githubusercontent.com/Kanasama0809/COREMONSTERP
 ["xm01", "xm02", "xm03", "xm04", "xm05", "xm06", "xm07", "xm08", "xm09", "xm10", "xm11", "xm12", "xm13", "xm14", "xm15", "xm16", "xm17", "xm18", "xm19", "xm20", "xm01cr", "xm11cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});CARD_IMAGES.xm01_pr=TREE_BASE_URL+"pr-santa.webp";
 ["s3a1", "s3a2", "s3a3", "s3a4", "s3a5", "s3d1", "s3d2", "s3d3", "s3d4", "s3d5", "tm01", "tm02", "tm03", "tm04", "tm05", "tm06", "tm07", "tm08", "tm09", "tm10", "tm11", "tm12", "tm13", "tm14", "tm15", "tm16", "tm17", "tm18", "tm19", "tm20", "tm10cr", "tm20cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 天魔（12/1）
 ["ny01", "ny02", "ny03", "ny04", "ny05", "ny06", "ny07", "ny08", "ny09", "ny10", "ny11", "ny12", "ny13", "ny14", "ny15", "ny16", "ny17", "ny18", "ny01cr", "ny02cr", "ny03cr", "mrkcr", "b2f08cr", "b3l22cr", "b3m39cr", "lk07cr", "hn09cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});
-["s4k1", "s4s1", "s4k2", "s4s2", "s4k3", "s4s3", "s4s4", "s4k4", "s4b1", "s4g1", "s4b2", "s4g2", "s4b3", "s4g3", "s4b4", "s4g4", "s4tk", "s4tb", "s4ts", "s4tg", "s4al", "s4alcr", "s4k4b", "s4s4b", "s4tkb", "s4tsb", "s4b4b", "s4g4b", "s4tbb", "s4tgb", "s4ck", "s4lb"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 王立魔法学校ルミナリア（1/1）
+["s4k1", "s4s1", "s4k2", "s4s2", "s4k3", "s4s3", "s4s4", "s4k4", "s4b1", "s4g1", "s4b2", "s4g2", "s4b3", "s4g3", "s4b4", "s4g4", "s4tk", "s4tb", "s4ts", "s4tg", "s4al", "s4alcr", "s4k4b", "s4s4b", "s4tkb", "s4tsb", "s4b4b", "s4g4b", "s4tbb", "s4tgb", "s4ck", "s4lb", "tyn01", "tyn02", "tyn03", "tyn04", "tyn05", "tyn06", "tyn07", "tyn08", "tyn09", "tyn10", "tyo01", "tyo02", "tyo03", "tyo04", "tyo05", "tyo06", "tyo07", "tyo08", "tyo09", "tyo10", "b3l23cr", "b2v05cr", "pv04cr", "b2c10cr", "kaijoucr", "b2f04cr", "b3m43cr", "sk03cr", "lk08cr", "b3m37cr"].forEach(k=>{CARD_IMAGES[k]=TREE_BASE_URL+k+".webp"});   // 王立魔法学校ルミナリア（1/1）
 CARD_IMAGES.hn01_pr=TREE_BASE_URL+"pr-hayate.webp";CARD_IMAGES.ny01_pr=TREE_BASE_URL+"pr-meejin.webp";CARD_IMAGES.ny02_pr=TREE_BASE_URL+"pr-shishimai.webp";CARD_IMAGES.xm_hk=TREE_BASE_URL+"holyknight.webp";CARD_IMAGES.xm_jb=TREE_BASE_URL+"jinglebell.webp";   // 新春開運パック（12/31）・プレミアム ハヤテ
 CARD_IMAGES.s3a5_pr=TREE_BASE_URL+"pr-michael.webp";CARD_IMAGES.s3d5_pr=TREE_BASE_URL+"pr-satan.webp";   // 天魔のプレミアム
 CARD_IMAGES.xm11_pr=TREE_BASE_URL+"pr-mackrose.webp";   // クリスマスパック（11/25）・プレミアム
@@ -3714,6 +3720,36 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"id": "b3m39cr", "type": "monster", "cost": 6, "name": "鋼鉄の守護騎士", "rarity": "CR", "atk": 3000, "def": 6000, "text": "守護。【リンク「マキナ」】：自分のほかのモンスター全てのDEF+1000", "link": ["マキナ"], "pas": [{"if": "link", "aDef": 1000, "aTo": "others"}], "guard": 1, "pack": 106, "sortName": "こうてつのしゅごきし", "baseId": "b3m39", "fs": 1},
 {"id": "lk07cr", "type": "monster", "cost": 6, "name": "王の側近 ブラフ", "rarity": "CR", "atk": 4000, "def": 4000, "text": "登場時、【博打】表：相手のモンスター1体を破壊する／裏：次の自分のターンの開始まで、相手のモンスター1体のATKを-2000する", "onActs": [{"a": "gamble", "h": [{"a": "kill"}], "t": [{"a": "debuffOne", "atk": 2000}]}], "gamble": 1, "pack": 106, "sortName": "おうのそっきんぶらふ", "baseId": "lk07", "fs": 1},
 {"id": "hn09cr", "type": "monster", "cost": 5, "name": "仮面の商人 ムッシュ・マスク", "rarity": "CR", "atk": 2500, "def": 3500, "text": "登場時、自分の山札を2枚ドローし、自分のHPを-1000する。さらに、相手の手札を1枚ランダムに捨てさせる", "onActs": [{"a": "draw", "n": 2}, {"a": "selfDmg", "x": 1000}, {"a": "discardEnemy", "n": 1}], "pack": 106, "sortName": "かめんのしょうにんむっしゅますく", "baseId": "hn09", "fs": 1},
+{"type": "monster", "id": "tyn01", "name": "森の狩人 ディクサス", "sortName": "もりのかりゅうどでぃくさす", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。このモンスターが相手のモンスターを破壊した時、相手プレイヤーに、そのモンスターのコスト×1000ダメージ", "rarity": "CR", "charge": 1, "killDmgCost": 1000, "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn02", "name": "盲目の魔女 イデア", "sortName": "もうもくのまじょいであ", "cost": 6, "atk": 3500, "def": 4000, "text": "登場時、相手の手札の呪文を全て捨てさせる", "rarity": "CR", "onActs": [{"a": "discardSpells"}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn03", "name": "絶世の歌声 モスコミュール", "sortName": "ぜっせいのうたごえもすこみゅーる", "cost": 8, "atk": 4500, "def": 4500, "text": "相手のモンスター全てのATKとDEF-1500", "rarity": "CR", "pas": [{"eAtk": 1500, "eDef": 1500}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn04", "name": "闇の支配者 シュウ", "sortName": "やみのしはいしゃしゅう", "cost": 9, "atk": 6000, "def": 5000, "text": "突撃。二回攻撃", "rarity": "CR", "charge": 1, "double": 1, "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn05", "name": "殺人鬼 ジック", "sortName": "さつじんきじっく", "cost": 8, "atk": 6000, "def": 3000, "text": "突撃。【突破】二回攻撃。登場時、自分のHPを-2000する。【連撃2】攻撃時、相手のコスト5以下のモンスター1体を破壊する", "rarity": "CR", "charge": 1, "double": 1, "pas": [{"pierce": 1}, {"if": "ren2", "renMark": 1}], "onActs": [{"a": "selfDmg", "x": 2000}], "atkActs": [{"a": "kill", "maxCost": 5, "if": "ren2"}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn06", "name": "貴方の為に ウルファン", "sortName": "あなたのためにうるふぁん", "cost": 6, "atk": 3000, "def": 6000, "text": "守護。貫通されない。このモンスターが破壊された時、山札から「欲の為に ウルファン」を1枚手札に加え、そのコストを0にする", "rarity": "CR", "guard": 1, "noPierce": 1, "deathActs": [{"a": "search", "id": "tyn07", "free0": 1}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn07", "name": "欲の為に ウルファン", "sortName": "よくのためにうるふぁん", "cost": 7, "atk": 7000, "def": 3000, "text": "突撃。二回攻撃。自分のターン終了時、このモンスターを破壊する", "rarity": "CR", "charge": 1, "double": 1, "dieEnd": 1, "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn08", "name": "被検体MP-001 バグジー", "sortName": "ひけんたいえむぴーぜろぜろいちばぐじー", "cost": 7, "atk": 4500, "def": 4000, "text": "登場時、相手のモンスター1体に【感電2000】を与える。このモンスターが破壊された時、相手のモンスター1体に【感電2000】を与える", "rarity": "CR", "onActs": [{"a": "shock", "t": "one", "x": 2000}], "deathActs": [{"a": "shock", "t": "one", "x": 2000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn09", "name": "正義執行 シエル・ダン", "sortName": "せいぎしっこうしえるだん", "cost": 9, "atk": 4000, "def": 6000, "text": "登場時、相手のモンスター全てのATKとDEFを2000にする", "rarity": "CR", "onActs": [{"a": "setStatsAll", "x": 2000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyn10", "name": "欲の解放 ヘンリー", "sortName": "よくのかいほうへんりー", "cost": 6, "atk": 5000, "def": 3000, "text": "突撃。このモンスターが破壊された時、相手プレイヤーに1500ダメージ", "rarity": "CR", "charge": 1, "deathActs": [{"a": "dmg", "x": 1500}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo01", "name": "ピクニック中の勇者 コウ", "sortName": "ぴくにっくちゅうのゆうしゃこう", "cost": 7, "atk": 4500, "def": 5000, "text": "守護。登場時、自分のHPを+3000する。自分のほかのモンスター全てのDEF+1000", "rarity": "CR", "guard": 1, "onActs": [{"a": "heal", "x": 3000}], "pas": [{"aDef": 1000, "aTo": "others"}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo02", "name": "映画鑑賞中の勇者 アン", "sortName": "えいがかんしょうちゅうのゆうしゃあん", "cost": 7, "atk": 5000, "def": 4000, "text": "【突破】登場時、相手の手札を2枚ランダムに捨てさせる", "rarity": "CR", "pas": [{"pierce": 1}], "onActs": [{"a": "discardEnemy", "n": 2}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo03", "name": "バーベキュー中の勇者 ヒエン", "sortName": "ばーべきゅーちゅうのゆうしゃひえん", "cost": 8, "atk": 5500, "def": 4500, "text": "突撃。登場時、相手のモンスター全てに【感電1500】を与える", "rarity": "CR", "charge": 1, "onActs": [{"a": "shock", "t": "all", "x": 1500}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo04", "name": "温泉中の勇者 ミスズイ", "sortName": "おんせんちゅうのゆうしゃみすずい", "cost": 7, "atk": 4000, "def": 5500, "text": "登場時、自分のHPを+4000する。自分のターン終了時、自分のHPを+1000する", "rarity": "CR", "onActs": [{"a": "heal", "x": 4000}], "endActs": [{"a": "heal", "x": 1000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo05", "name": "家庭菜園中の勇者 コモク", "sortName": "かていさいえんちゅうのゆうしゃこもく", "cost": 7, "atk": 4000, "def": 6000, "text": "守護。貫通されない。自分のターン開始時、自分のHPを+1000する", "rarity": "CR", "guard": 1, "noPierce": 1, "startActs": [{"a": "heal", "x": 1000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo06", "name": "ゲーム中の勇者 ライカ", "sortName": "げーむちゅうのゆうしゃらいか", "cost": 8, "atk": 5000, "def": 4000, "text": "突撃。二回攻撃。攻撃時、相手のモンスター1体に【感電1000】を与える", "rarity": "CR", "charge": 1, "double": 1, "atkActs": [{"a": "shock", "t": "one", "x": 1000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo07", "name": "かき氷中の勇者 セツ", "sortName": "かきごおりちゅうのゆうしゃせつ", "cost": 7, "atk": 4000, "def": 5000, "text": "登場時、相手のモンスター全てを【凍結】する", "rarity": "CR", "onActs": [{"a": "freeze", "t": "all"}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo08", "name": "お花見中の勇者 ハヤテ", "sortName": "おはなみちゅうのゆうしゃはやて", "cost": 8, "atk": 5500, "def": 4000, "text": "突撃。二回攻撃。【連撃3】ATK+2000", "rarity": "CR", "charge": 1, "double": 1, "pas": [{"if": "ren3", "atk": 2000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo09", "name": "ジョギング中の勇者 イキル", "sortName": "じょぎんぐちゅうのゆうしゃいきる", "cost": 6, "atk": 4500, "def": 4000, "text": "突撃。登場時、自分の山札を2枚ドローする", "rarity": "CR", "charge": 1, "onActs": [{"a": "draw", "n": 2}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo10", "name": "昼寝中の勇者 デス", "sortName": "ひるねちゅうのゆうしゃです", "cost": 8, "atk": 5000, "def": 5000, "text": "このモンスターが破壊された時、相手のATKが一番高いモンスター1体を破壊する", "rarity": "CR", "deathActs": [{"a": "kill", "topAtk": 1}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"id": "b3l23cr", "type": "monster", "cost": 8, "name": "新月の黒龍 ノワールナ", "rarity": "CR", "atk": 5000, "def": 5500, "text": "自分の奇数回目のターンなら、このモンスターのコストを-2する。登場時、次の自分のターンの開始まで、相手のモンスター全てのATKを-1500する", "odd": 2, "onActs": [{"a": "debuffAll", "atk": 1500}], "pack": 108, "b3": "l", "sortName": "しんげつのこくりゅうのわーるな", "baseId": "b3l23", "promo": 1, "event": 1, "ty": 1},
+{"id": "b2v05cr", "type": "monster", "cost": 6, "name": "雷鳴の大鷲", "rarity": "CR", "atk": 3500, "def": 2500, "text": "突撃。このモンスターとバトルした相手のモンスターに【感電2500】を与える", "charge": 1, "shockHit": 2500, "pack": 108, "b2": "v", "sortName": "らいめいのおおわし", "baseId": "b2v05", "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "pv04cr", "name": "刻ノ将", "sortName": "ときのしょう", "cost": 5, "atk": 4000, "def": 2500, "text": "このモンスターが破壊された時、自分の山札を3枚墓地に置く", "death": "selfMill3", "rarity": "CR", "pack": 108, "promo": 1, "event": 1, "baseId": "pv04", "ty": 1},
+{"id": "b2c10cr", "type": "monster", "cost": 3, "name": "かまいたち", "rarity": "CR", "atk": 2500, "def": 1000, "text": "突撃。相手のモンスターを破壊した時、相手プレイヤーに500ダメージ", "charge": 1, "killDmg": 500, "pack": 108, "b2": "c", "sortName": "かまいたち", "baseId": "b2c10", "promo": 1, "event": 1, "ty": 1},
+{"id": "kaijoucr", "name": "営業しております！", "sortName": "えいぎょうしております", "type": "spell", "cost": 5, "atk": 0, "def": 0, "text": "相手の中央レーンのモンスターを破壊する。その後、破壊したモンスターのコスト×300ダメージを相手プレイヤーに与える", "eff": "enemyCenterKill", "rarity": "CR", "pack": 108, "baseId": "kaijou", "promo": 1, "event": 1, "ty": 1},
+{"id": "b2f04cr", "type": "monster", "cost": 6, "name": "ホッキョクグマン", "rarity": "CR", "atk": 4000, "def": 4500, "text": "守護。自分の他の守護モンスターのDEFを+1000する", "guard": 1, "guardDefAura": 1000, "pack": 108, "b2": "f", "sortName": "ほっきょくぐまん", "baseId": "b2f04", "promo": 1, "event": 1, "ty": 1},
+{"id": "b3m43cr", "type": "monster", "cost": 7, "name": "ギアゼロ・試作零号機", "rarity": "CR", "atk": 5000, "def": 4500, "text": "【リンク「ギア」】：登場時、相手のモンスター1体を凍結する", "link": ["ギア"], "onActs": [{"a": "freeze", "t": "one", "if": "link"}], "pack": 108, "b3": "m", "sortName": "ぎあぜろしさくれいごうき", "baseId": "b3m43", "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "sk03cr", "name": "ねっこねこ", "sortName": "ねっこねこ", "cost": 3, "atk": 1500, "def": 2500, "text": "守護。このモンスターが破壊された時、次の自分のターンの開始まで、相手のモンスター全てのATKを-1500する", "guard": 1, "deathActs": [{"a": "debuffAll", "atk": 1500}], "rarity": "CR", "pack": 108, "promo": 1, "event": 1, "baseId": "sk03", "ty": 1},
+{"id": "lk08cr", "type": "monster", "cost": 3, "name": "イカサマ師", "rarity": "CR", "atk": 1500, "def": 3000, "text": "自分の【博打】で裏が出た時、1ターンに1回、コインを投げ直す", "reroll": 1, "gamble": 1, "pack": 108, "b4": 1, "sortName": "いかさまし", "baseId": "lk08", "promo": 1, "event": 1, "ty": 1},
+{"id": "b3m37cr", "type": "monster", "cost": 5, "name": "ギアファング・轟牙", "rarity": "CR", "atk": 4000, "def": 2500, "text": "【リンク「ギア」】：突撃を得る", "link": ["ギア"], "pas": [{"if": "link", "charge": 1}], "pack": 108, "b3": "m", "sortName": "ぎあふぁんぐごうが", "baseId": "b3m37", "promo": 1, "event": 1, "ty": 1},
 {"type": "monster", "id": "s4ck", "name": "神の領域 コック・フェデリコ", "sortName": "かみのりょういきこっくふぇでりこ", "cost": 4, "atk": 3000, "def": 2000, "text": "登場時、相手プレイヤーに、自分の手札の枚数×1000ダメージ（最大3000）", "rarity": "SR", "onActs": [{"a": "dmgHand", "per": 1000, "max": 3000}], "pack": 0, "promo": 1, "event": 1, "passS": "s4"},
 {"type": "monster", "id": "s4lb", "name": "司書 マイク・グラディーン", "sortName": "ししょまいくぐらでぃーん", "cost": 4, "atk": 1500, "def": 3500, "text": "登場時、山札からランダムな呪文を1枚手札に加える。【リンク「首席」】：その呪文のコストを0にする", "rarity": "SR", "onActs": [{"a": "searchSpell", "free0": "link"}], "link": ["首席"], "pack": 0, "promo": 1, "event": 1, "passS": "s4"},
 {"type": "monster", "id": "s4k1", "name": "見習い炎術師 リオ", "sortName": "みならいえんじゅつしりお", "cost": 2, "atk": 1000, "def": 1000, "text": "突撃。【リンク「首席」】：ATK+1000", "rarity": "R", "charge": 1, "link": ["首席"], "pas": [{"if": "link", "atk": 1000}], "house": "k", "pack": 107, "promo": 1, "event": 1, "lm": 1},
@@ -4845,6 +4881,7 @@ const PACKS=[
  {id:100,name:"ラッキーナパック-04",sub:"賭けの国ラッキーナと大当たり王",open:true},
  {id:103,name:"桜の国ヒノモトパック-05",sub:"桜の勇者ハヤテと将軍の国",open:true},
  {id:107,name:"ルミナリアパック",sub:"王立魔法学校ルミナリア",open:true,cost:"ticket",ticket:"magic",noStep:true},
+ {id:108,name:"ありがとう2026！よろしく2027パック",sub:"2026年の感謝をこめて",open:true,ticket:"thanks",noStep:true,thanks:1,table:[["SR",70],["UR",25],["CR",5]]},   // 12/30〜1/7。10枚ぜんぶSR以上＋11枚目UR以上。新カード（新キャラ・オフの日の勇者・絵違い）が必ず1枚入る
  {id:106,name:"節目パック",sub:"レベルの節目のごほうび",open:true,cost:"ticket",ticket:"fushime",noStep:true,fushime:1}   // 節目チケットで引く。特別なCR1枚確定＋常設パックのカード（まだ持っていないカードが出やすい）
 ];
 function openPacks(){return PACKS.filter(p=>p.open)}
@@ -4899,6 +4936,8 @@ const GACHAS=[   // メイン（いつでも引ける・天井なし）→ イ�
  {id:"meian",pack:96,bg:"bgmeian.webp",title:"明暗の都パック-03a",sub:"光の国ソレイユと闇の地下街ルナール",period:"メイン",theme:["#c99a2e","#2a1640"],accent:"#ffe28a"},
  {id:"kikou",pack:97,bg:"bgkikou.webp",title:"機巧仕掛けの絆パック-03b",sub:"機械の王マキナと機巧島の仲間たち",period:"メイン",theme:["#b8722e","#1e1a14"],accent:"#ffc46a"},
  {id:"luminaria",pack:107,bg:"bgluminaria.webp",title:"ルミナリアパック",sub:"王立魔法学校ルミナリア",whenEvent:true,whenEventId:"luminaria",pity:{n:50,r:"CR",unowned:true},theme:["#3a2a6a","#0a0820"],accent:"#d8c0ff"},
+ {id:"thanks",pack:108,art:"tyn04.webp",title:"ありがとう2026！よろしく2027パック",sub:"10枚ぜんぶSR以上＋11枚目UR以上・新カード1枚確定",period:"1/7まで",start:"2026-12-30",end:"2027-01-07",theme:["#b0182a","#1a0610"],accent:"#ffd86a",
+  pulls:[{label:"感謝の10連券で引く",count:11,cost:1,cur:"ticket",guarantee:["TY","UR"]},{label:"💎2000で引く",count:11,cost:2000,guarantee:["TY","UR"]}]},
  {id:"fushime",pack:106,bg:"bgfushime.webp",title:"節目パック",sub:"10連・特別なCR1枚確定",period:"チケットがあるとき",needTicket:"fushime",theme:["#b08a1a","#1a1206"],accent:"#ffe08a",
   pulls:[{label:"10回引く",count:10,cost:1,cur:"ticket",guarantee:["FS"]}]},
  {id:"start",pack:1, bg:"bg_p1.webp", title:"スタートダッシュ",sub:"10連・SR以上1枚確定",period:"初回限定",theme:["#b5541a","#3a1206"],accent:"#ffc36a",
@@ -5788,7 +5827,8 @@ const TICKETS={
  tenma:{name:"聖魔の券",icon:"🪽",key:"cmTicketTm",day:"cmTicketDayTm"},
  otoshi:{name:"お年玉袋",icon:"🧧",key:"cmTicketNy",day:"cmTicketDayNy"},
  fushime:{name:"節目チケット",icon:"🎖️",key:"cmTicketFs",day:"cmTicketDayFs"},
- magic:{name:"魔法の券",icon:"🔮",key:"cmTicketMg",day:"cmTicketDayMg"}};   // 期限なし（かけらに換えない）
+ magic:{name:"魔法の券",icon:"🔮",key:"cmTicketMg",day:"cmTicketDayMg"},
+ thanks:{name:"感謝の10連券",icon:"🎁",key:"cmTicketTy",day:"cmTicketDayTy"}};   // 期限なし（かけらに換えない）
 // 上限アップで、ためていた経験値のぶんレベルが上がった人に、まとめて💎を渡す（ポップは1回だけ）
 function lvCatchUp(){const lv=playerLevel(),from=Math.max(lvGranted(),Math.min(lv,50));if(lv<=from)return 0;
  let gems=0;for(let l=from+1;l<=lv;l++)gems+=lvCrystal(l);crystal+=gems;saveCrystal();store.set("cmLvGranted",String(lv));
@@ -7613,7 +7653,7 @@ function openList(keepScroll){hideAll();$("list").classList.remove("hide");if(!k
 function detailCard(id){showD(by(id))}
 
 /* ================= 図鑑 ================= */
-const PACK_LABELS={0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔",104:"新春",106:"節目",107:"ルミナリア"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
+const PACK_LABELS={108:"ありがとう",0:"プロモ",90:"イベント",92:"第2弾",96:"第3弾 明暗",97:"第3弾 機巧",100:"第4弾",103:"第5弾",101:"クリスマス",102:"天魔",104:"新春",106:"節目",107:"ルミナリア"};   // 配布・ステップアップ特典の別イラストもプロモ(0)に入れる   // 90番はイベント報酬のプロモ弾
 function packLabel(p){return PACK_LABELS[p]||("第"+p+"弾")}
 let codexPackKeys=[];
 function codexPacks(){
@@ -7649,7 +7689,7 @@ function codexNextPage(){if(codexPage<codexPageCount()-1){codexPage++;renderCode
 /* 図鑑（12/25 リニューアル 案B）：はじめはアルバム（パックごとのバナーと集まりぐあい）→ 押すとそのパックを4列でスクロール。
    常設パックで持っていないカードは空枠（番号だけ）。レア度でしぼれる */
 let codexRar="all";
-const CODEX_BANNER={0:"",1:"p1",92:"volt",96:"meian",97:"kikou",100:"luckina",103:"hinomoto",101:"xmas",102:"tenma",104:"newyear",106:"fushime",107:"luminaria",98:"makina",95:"shokuju",94:"dragon",91:"halloween",90:"promo"};
+const CODEX_BANNER={108:"thanks",0:"",1:"p1",92:"volt",96:"meian",97:"kikou",100:"luckina",103:"hinomoto",101:"xmas",102:"tenma",104:"newyear",106:"fushime",107:"luminaria",98:"makina",95:"shokuju",94:"dragon",91:"halloween",90:"promo"};
 function codexBanner(k,L){const gid=CODEX_BANNER[k];const G=gid&&GACHAS.find(g=>g.id==gid);let u=G?gachaArtUrl(G):"";
  if(!u){const c=(L||[]).find(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]&&(c.rarity=="UR"||c.rarity=="CR"))||(L||[]).find(c=>ownedCount(c.id)>0&&CARD_IMAGES[c.id]);if(c)u=CARD_IMAGES[c.id]}
  return u}
@@ -7780,11 +7820,13 @@ function renderStepGacha(){
 // 確定枠を「最後にめくる側」から割り当てる
 function buildBatch(count,guarantee){
  const a=Array.from({length:count},()=>rollGacha());
+ const TY=(guarantee||[]).includes("TY");guarantee=(guarantee||[]).filter(r=>r!="TY");
  (guarantee||[]).slice().reverse().forEach((r,k)=>{const idx=count-1-k;if(idx<0)return;
   if(r=="FS"){const all=P.filter(c=>c.fs),un=all.filter(c=>ownedCount(c.id)<=0),pool=un.length?un:all;a[idx]=cp(pool[Math.random()*pool.length|0]);return}   // 節目パック：特別なCR（まだ持っていないものから）
   if(r=="CRx"){const pool=packPool("CR").filter(c=>!/^b2[vf]_(raika|setsu)_cr$/.test(c.id));a[idx]=pool.length?cp(pool[Math.random()*pool.length|0]):rollGachaMin("UR")}   // 勇者以外のCR
   else a[idx]=rollGachaMin(r)});
  applyPity(a);
+ if(TY&&!a.some(thanksNew)){const pool=P.filter(thanksNew),i=Math.random()*Math.max(1,count-1)|0;if(pool.length)a[i]=cp(pool[Math.random()*pool.length|0])}   // ありがとうパック：新カードを必ず1枚
  return a}
 // ===== 天井（ガチャごと） =====
 // 今の弾で天井を持つガチャ。1枚ずつ数えて、n枚目までに目当てのレア度が出なければn枚目を差し替える
@@ -7832,7 +7874,9 @@ function rollRarity(){const T=packTable(),total=T.reduce((s,x)=>s+x.w,0);let rol
 // （スターターのプロモは pack 0 なので、選べる弾には入らない）
 // unreleased:1 のカードはデータだけあって配っていない（ガチャにも図鑑にも出ない）
 const FUKU_SRC=[1,92,93,96,97,100,103];   // 福袋に入る常設パック
-function packPool(rarity){const PK=packById(curPack);if(PK&&(PK.fuku||PK.fushime))return P.filter(c=>c.rarity==rarity&&FUKU_SRC.includes(packOf(c))&&!c.unreleased&&!c.bossOnly&&!c.gItem);return P.filter(c=>c.rarity==rarity&&(packOf(c)==curPack||(c.packs&&c.packs.includes(curPack)))&&!c.unreleased&&!c.bossOnly)}
+const THANKS_RE=["xm03", "tm08", "allcharge", "b2c07", "b2f11", "gaikotsu", "b2f05", "s4g3", "b2v06", "b2c06", "s4b3", "s4k3", "s4s3", "b2v34", "ny06", "b2c31", "armor", "mikaera", "b3m07", "b2f02", "tm10", "mk01", "s4g4", "b2v04", "s4k4", "s4b4", "b3l25", "s4s4", "b3l24", "ny04", "tm09", "ny05", "xm02", "b3l18", "b2f07", "b2f08", "b3m94", "b2c35", "b3m09", "ny01", "mk02", "b3m05", "b3m04", "mk05", "b3m03", "solo", "b3m02", "sokougeki", "firecurve", "b3m08", "tm20", "mk03", "b2c01", "kou", "ny02", "b3s25", "s4tg", "s4tk", "b3m10", "s4tb", "s4ts", "b2c02", "kami", "kanpou", "b3m100", "xm_jb", "sk05", "b3s23", "b3s24", "hontou"];   // ありがとうパック：よく使われるUR・SR 70枚（今の絵のまま）
+function thanksNew(c){return !!(c&&c.ty)}
+function packPool(rarity){const PK=packById(curPack);if(PK&&PK.thanks){if(rarity=="CR")return P.filter(c=>c.rarity=="CR"&&!c.passS&&!c.unreleased&&!c.bossOnly&&!c.gItem);if(rarity=="UR"||rarity=="SR")return THANKS_RE.map(id=>by(id)).filter(c=>c&&c.rarity==rarity);return []}if(PK&&(PK.fuku||PK.fushime))return P.filter(c=>c.rarity==rarity&&FUKU_SRC.includes(packOf(c))&&!c.unreleased&&!c.bossOnly&&!c.gItem);return P.filter(c=>c.rarity==rarity&&(packOf(c)==curPack||(c.packs&&c.packs.includes(curPack)))&&!c.unreleased&&!c.bossOnly)}
 // その弾で実際に出るレア度に直した排出表。無いレア度は1段下へ、下に無ければ上へ寄せる
 // （プロモ弾はNが無いので、Nの分はRになる）
 function packRarityOf(r){const order=["CR","UR","SR","R","N"],i=order.indexOf(r);
@@ -7952,7 +7996,7 @@ function gachaIntroEnd(){if(!$("gOpenFx"))return;gaStop();
  // タップで1枚ずつめくる（12/29にもどした）。「まとめて開く」でも開ける
  if(gachaBatch.length>1)$("gachaOpenAllBtn").classList.remove("hide");gAllCheck()}
 // 全部めくれたら、NEW と SR以上を1枚ずつ大きく見せる
-function gachaFlipDone(){gaStop();$("gachaSkip").classList.add("off");
+function gachaFlipDone(){try{gAllCheck()}catch(e){}gaStop();$("gachaSkip").classList.add("off");
  const L=[];gachaBatch.forEach((c,i)=>{if(gachaNew[i]||c.rarity=="SR"||c.rarity=="UR"||c.rarity=="CR")L.push({card:c,isNew:gachaNew[i]})});
  renderGachaHave();
  if(!L.length)return;const order={N:0,R:1,SR:2,UR:3,CR:4};L.sort((a,b)=>order[a.card.rarity]-order[b.card.rarity]);
@@ -8040,6 +8084,7 @@ function renderGachaGrid(){
   const d=document.createElement("div");
   d.className="gCard "+c.rarity.toLowerCase()+(opened?" flipped":"")+(gachaShard[i]?" shard":"");
   if(gachaShow[i]==null)gachaShow[i]=gShowOf(c);d.dataset.s=gachaShow[i];
+  if(i==10&&gachaBatch.length==11)d.classList.add("gEleven");   // ありがとうパックの11枚目
   if(gachaFly){d.classList.add("flyIn");d.style.animationDelay=(i*70)+"ms"}
   const sv=slotSleeve();
   d.innerHTML=`<div class="gCardInner"><div class="gCardFace gCardBack${sv=="std"?"":" slvBack "+slvCls(sv)}"></div><div class="gCardFace gCardFront">${face}${shardMark}</div></div>`;
@@ -8195,10 +8240,10 @@ function gachaArtUrl(G){if(G.bg)return TREE_BASE_URL+G.bg;if(G.art)return TREE_B
  const ev=EVENTS.find(e=>e.gachaPack==G.pack);if(ev){const im=eventArtImg(ev);if(im)return im}return ""}
 function gachaPool(G){return P.filter(c=>packHasCard(G.pack,c)&&c.type!="item")}
 function gachaFeatured(G){const RO=RARITY_ORDER,used=new Set();
- return gachaPool(G).filter(c=>c.rarity!="CR"&&CARD_IMAGES[c.id]).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0))
+ return gachaPool(G).filter(c=>(c.rarity!="CR"||G.pack==108)&&CARD_IMAGES[c.id]).sort((a,b)=>(RO[b.rarity]||0)-(RO[a.rarity]||0))
   .filter(c=>{const k=c.baseId||c.id;if(used.has(k))return false;used.add(k);return true}).slice(0,6)}
 function gachaGroups(){const L=visibleGachas();
- return {ev:[...L.filter(G=>G.needTicket),...L.filter(G=>G.whenEvent),...L.filter(G=>!G.whenEvent&&!G.needTicket&&(G.limit||G.dailyLimit))],st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit&&!G.needTicket).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
+ return {ev:[...L.filter(G=>G.needTicket),...L.filter(G=>G.whenEvent),...L.filter(G=>!G.whenEvent&&!G.needTicket&&(G.limit||G.dailyLimit||G.end))],st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit&&!G.needTicket&&!G.end).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
 function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPool(G),own=pool.filter(c=>ownedCount(c.id)>0).length;
  const cnt={};pool.forEach(c=>cnt[c.rarity]=(cnt[c.rarity]||0)+1);const ev=!!(G.whenEvent||G.limit||G.needTicket);
  const feat=gachaFeatured(G);
@@ -8225,7 +8270,7 @@ function gachaGroups3(){const L=visibleGachas();
   sp:[...L.filter(G=>G.needTicket),...L.filter(G=>!G.whenEvent&&!G.needTicket&&(G.limit||G.dailyLimit))],
   st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit&&!G.needTicket).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
 function gachaTabOf(G){const g=gachaGroups3();return ["ev","sp","st"].find(k=>g[k].some(x=>x.id===G.id))||"st"}
-function gachaTagHtml(G,cls){const sp=!!(G.needTicket||G.limit||G.dailyLimit)&&!G.whenEvent,ev=!!G.whenEvent;
+function gachaTagHtml(G,cls){const sp=!!(G.needTicket||G.limit||G.dailyLimit||G.end)&&!G.whenEvent,ev=!!G.whenEvent;
  return '<span class="'+cls+(ev?' ev':sp?' sp':'')+'">'+escH(G.needTicket?tkOf(G.needTicket).icon+"×"+tickets(G.needTicket):(ev||sp)?gachaPeriodText(G):"常設")+'</span>'}
 // 持っている券・💎の数（引くボタンの上と、引いたあとの画面に出す）
 function gachaHaveHtml(G){if(!G)return"";
@@ -8310,8 +8355,8 @@ async function pullCustom(G,b){if(gachaBusy||!b)return;gpLast={k:"custom",f:()=>
  await sleep(120);
  showGachaResults();
  gachaBusy=false}
-function guaranteeText(g){const c={};(g||[]).forEach(r=>c[r]=(c[r]||0)+1);
- return Object.keys(c).map(r=>r=="FS"?"特別なCR "+c[r]+"枚確定（まだ持っていないものから）":r=="CRx"?"CR（勇者以外） "+c[r]+"枚確定":r+"以上 "+c[r]+"枚確定").join("・")}
+function guaranteeText(g){const c={};(g||[]).filter(r=>r!="TY").forEach(r=>c[r]=(c[r]||0)+1);const ty=(g||[]).includes("TY");
+ return Object.keys(c).map(r=>r=="FS"?"特別なCR "+c[r]+"枚確定（まだ持っていないものから）":r=="CRx"?"CR（勇者以外） "+c[r]+"枚確定":r+"以上 "+c[r]+"枚確定").concat(ty?["新カード 1枚確定"]:[]).join("・")}
 function gachaBackToList(){if(gachaBusy)return;gachaRareQueue=null;
  gachaPageId=visibleGachas().some(G=>G.id===curGacha)?curGacha:null;   // 引いたパックの画面にもどる
  gachaResetView();gachaMode("list");renderGachaList();$("app").scrollTop=0;sfx("sel")}
@@ -8913,8 +8958,9 @@ function auraSum(c,side,f){if(!onBoard(c,side))return 0;let v=0;
  b2B(side).forEach(m=>{if(m&&m.pas)pasOn(m,side,f).forEach(p=>{if(auraTo(p,m,c))v+=p[f]||0})});return v}
 function enemyAuraAtk(c,side){if(!onBoard(c,side))return 0;let v=0;const os=b2Other(side);
  b2B(os).forEach(m=>{if(m&&m.pas)pasOn(m,os).forEach(p=>{if(p.eAtk)v+=p.eAtk;if(p.eChargeAtk&&(c.charge||c.permCharge))v+=p.eChargeAtk})});return v}
+function enemyAuraDef(c,side){if(!onBoard(c,side))return 0;let v=0;const os=b2Other(side);b2B(os).forEach(m=>{if(m&&m.pas)pasOn(m,os).forEach(p=>{if(p.eDef)v+=p.eDef})});return v}   // モスコミュール（12/30）
 function b3Atk(c,side){return pasSum(c,side,"atk")+auraSum(c,side,"aAtk")-enemyAuraAtk(c,side)+(c.tBuff||0)}
-function b3Def(c,side){return pasSum(c,side,"def")+auraSum(c,side,"aDef")+(c.permDef||0)-(c.tDefDown||0)}
+function b3Def(c,side){return pasSum(c,side,"def")+auraSum(c,side,"aDef")+(c.permDef||0)-(c.tDefDown||0)-enemyAuraDef(c,side)}
 function pierceOn(m,side){return !!(m&&(m.tPierce||pasOn(m,side,"pierce").length))}
 function noPierceOn(m,side){if(!m)return false;if(m.noPierce)return true;
  return !!m.chain&&b2B(side).some(x=>x&&x.pas&&pasOn(x,side,"chainNoPierce").length)}
@@ -8985,7 +9031,7 @@ function b2Target(a,side,MB,EB,okKill){const os=b2Other(side);
  switch(a.a){
   case"freeze":if(a.t=="all"||a.t=="rand")return null;return {kind:"enemy",n:a.t=="two"?2:1,valid:(m,sd)=>sd==os,score:(m,sd)=>(isFrozen(m)?-5000:0)+at(m,sd)-(frzKillable(m,sd,side)?6000:0),apply:(sd,i)=>applyFreeze(sd,i,a._nm)};
   case"shock":if(a.t=="all")return null;return {kind:"enemy",n:1,valid:(m,sd)=>sd==os,score:(m,sd)=>((m.shock||0)>=a.x?-5000:0)+at(m,sd)+(m.cost||0)*200,apply:(sd,i)=>applyShock(sd,i,a.x,a._nm)};
-  case"kill":return {kind:"enemy",n:1,valid:(m,sd)=>sd==os&&okKill(m),score:(m,sd)=>at(m,sd)+df(m,sd)*0.3+(m.cost||0)*200-(m.shock||0)*0.8,apply:(sd,i)=>{const m=b2B(sd)[i];if(m){log(a._nm+"：「"+m.name+"」を破壊");if(side=="p"&&a._src&&(a._src.baseId||a._src.id)=="hn14"&&!FM.on)try{ttSet("hnBatto",1)}catch(e){}boomKill(sd,i)}}};
+  case"kill":return {kind:"enemy",n:1,valid:(m,sd)=>sd==os&&okKill(m)&&(a.maxCost==null||(m.cost||0)<=a.maxCost)&&(a.maxDef==null||df(m,sd)<=a.maxDef),score:(m,sd)=>a.topAtk?at(m,sd):at(m,sd)+df(m,sd)*0.3+(m.cost||0)*200-(m.shock||0)*0.8,apply:(sd,i)=>{const m=b2B(sd)[i];if(m){log(a._nm+"：「"+m.name+"」を破壊");if(side=="p"&&a._src&&(a._src.baseId||a._src.id)=="hn14"&&!FM.on)try{ttSet("hnBatto",1)}catch(e){}boomKill(sd,i)}}};
   case"killHeal":return {kind:"enemy",n:1,valid:(m,sd)=>sd==os&&okKill(m),score:(m,sd)=>at(m,sd)*1.5+df(m,sd)*0.3,apply:(sd,i)=>{const m=b2B(sd)[i];if(m){const v=at(m,sd);log(a._nm+"：「"+m.name+"」を破壊してHP+"+v);boomKill(sd,i);healHero(side,v)}}};
   case"lsTurn":return {kind:"ally",n:1,valid:(m,sd)=>sd==side&&!m.lifesteal,score:(m,sd)=>at(m,sd)+(m.used?0:3000),apply:(sd,i)=>{const m=b2B(sd)[i];if(m){m.lifesteal=1;m.lsTurn=1;log(m.name+"：このターンだけ【吸収】")}}};
   case"debuffOne":return {kind:"enemy",n:1,valid:(m,sd)=>sd==os,score:(m,sd)=>a.def&&!a.atk?df(m,sd):at(m,sd),apply:(sd,i)=>{const m=b2B(sd)[i];if(!m)return;
@@ -9054,6 +9100,8 @@ function doActs(acts,side,src,opt){if(!S||!acts)return;const os=b2Other(side),MB
   case"freezeSelf":{const i=MB.findIndex(m=>m&&src&&m.uid===src.uid);if(i>=0){MB[i].lazy=1;log(MB[i].name+"はダルくて、次のターン攻撃できない")}break}   // 凍結ではない（氷にならず、守護もできる）
   case"shock":EB.forEach((m,i)=>{if(m)applyShock(os,i,a.x,nm)});break;
   case"dmg":heroDmg(os,a.x,side);break;
+  case"discardSpells":{const H=os=="p"?S.ph:S.ch,G=os=="p"?S.pg:S.cg;let n=0;for(let i=H.length-1;i>=0;i--)if(H[i]&&H[i].type=="spell"){G.push(H.splice(i,1)[0]);n++}log(nm+"：相手の手札の呪文を"+n+"枚捨てさせた");break}   // イデア（12/30）
+  case"setStatsAll":EB.forEach(m=>{if(m){m.atk=a.x;m.def=a.x;m.buff=0;m.defBuff=0;m.permAtk=0;m.permDef=0;m.curse=0;m.curseDef=0}});log(nm+"：相手のモンスター全てのATKとDEFを"+a.x+"にした");break;   // シエル・ダン（12/30）
   case"dmgHand":{const H=side=="p"?S.ph:S.ch,n=Math.min(a.max,H.length*a.per);if(n>0)heroDmg(os,n,side);else log(nm+"：手札がない");break}   // コック・フェデリコ
   case"selfDmg":heroDmg(side,a.x,side);break;
   case"bothDmg":heroDmg(os,a.x,side);heroDmg(side,a.x,side);break;
@@ -9203,6 +9251,8 @@ function b2CpuGate(c){const A=c.acts||[],EB=S.pb,MB=S.cb,en=EB.filter(Boolean).l
   case"killAll":{const f=(m,sd)=>m&&(a.maxCost==null||m.cost<=a.maxCost)&&(a.maxDef==null||df(m,sd)<=a.maxDef)&&(!a.evenCost||((m.cost||0)%2==0));const th=EB.filter(m=>f(m,"p")).length,mi=a.both?MB.filter(m=>f(m,"c")).length:0;if(th>=1&&th>mi)ok=true;break}
   case"dmg":ok=true;break;
   case"dmgHand":if(S.ch.length>=1)ok=true;break;
+  case"discardSpells":if(S.ph.some(x=>x&&x.type=="spell"))ok=true;break;
+  case"setStatsAll":if(EB.some(m=>m&&(at(m,"p")>2000||df(m,"p")>2000)))ok=true;break;
   case"heal":if(S.chp<=7000)ok=true;break;
   case"draw":if(S.ch.length<=4)ok=true;break;
   case"buffAll":case"buffOne":case"buffTwo":if(mn>0&&(a.def||MB.some(m=>m&&(!m.used||a.charge))))ok=true;break;
@@ -11230,6 +11280,7 @@ async function battle(as,ai,ds,di){const AB=b2B(as),DB=b2B(ds),a=AB[ai],d=DB[di]
  if(a.freezeHit&&dA)applyFreeze(ds,di,a.name);
  if((d.freezeHit||d.freezeAttacker)&&aA)applyFreeze(as,ai,d.name);
  if(a.killDmg&&!dA&&!S.over){heroDmg(ds,a.killDmg,as);log(a.name+"："+a.killDmg+"ダメージ")}
+ if(a.killDmgCost&&!dA&&!S.over){const v=(d.cost||0)*a.killDmgCost;if(v>0){heroDmg(ds,v,as);log(a.name+"：コスト"+(d.cost||0)+"×"+a.killDmgCost+"＝"+v+"ダメージ")}}   // ディクサス（12/30）
  if(as=="p"&&aA&&!dA&&(a.baseId||a.id)=="b2c20"){try{const tt=turnTotal();if(a.kT!==tt){a.kT=tt;a.kN=0}a.kN++;if(a.kN>=2)ttSet("futamata",1)}catch(e){}}   // 称号：二股がバレた
  render();chk()}
 async function battleCore(as,ai,ds,di){const AB=as=="p"?S.pb:S.cb,DB=ds=="p"?S.pb:S.cb;
@@ -11315,6 +11366,7 @@ async function turnEndDeaths(side){if(!S||S.over)return;const B=side=="p"?S.pb:S
  try{b2TurnEnd(side)}catch(e){}
  for(let i=0;i<3;i++){const m=B[i];if(m&&m.choiDie){log(m.name+"は酔いつぶれた（ちょい呑み）");await boomKill(side,i);if(S.over)return}}
  for(let i=0;i<3;i++){const m=B[i];if(m&&m.limDie){log(m.name+"は力を使いはたした（リミッター解除）");await boomKill(side,i);if(S.over)return}}
+ for(let i=0;i<3;i++){const m=B[i];if(m&&m.dieEnd){log(m.name+"は力を使いはたした");await boomKill(side,i);if(S.over)return}}   // 欲の為に ウルファン（12/30）
  if(S)S.logPh=""}
 async function endTurn(){if(netPaused())return log2Toast("通信の復帰を待っています");if(coopIsGuest())return coopGuestNext();if(S&&S.coop&&FM.on&&FM.role=="host")return coopEndTurn();
  if(FM.on&&FM.role=="guest")return fmGuestEnd();
