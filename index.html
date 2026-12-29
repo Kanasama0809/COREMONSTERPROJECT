@@ -2707,6 +2707,33 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
 .d2nm .dep x-rt{font-size:.7em}
 .d2nm .hasRb,.d2nm .dep{padding-top:.55em}.d2nm .dep+.dnm{padding-top:0}
 .d2nm .dnm.hasRb{padding-top:.5em}
+
+/* ガチャのレア度予告（12/29）：裏の色（見せているレア度）と、パックの光 */
+.gCard[data-s] .gCardBack{transition:box-shadow .3s,background .3s,border-color .3s}
+.gCard[data-s="r"] .gCardBack{border-color:#4ea8ff}
+.gCard[data-s="r"] .gCardBack::after{content:"✦";color:#8fd0ff;text-shadow:none}
+.gCard[data-s="sr"] .gCardBack{border-color:#b56bff;box-shadow:0 0 12px #2ed4ff44 inset,0 0 10px 2px #b56bffaa}
+.gCard[data-s="sr"] .gCardBack::after{content:"✦";color:#d3acff;text-shadow:0 0 12px #b56bff}
+.gCard[data-s="ur"] .gCardBack{border-color:#ffd24a;background:linear-gradient(150deg,#5a4512,#241a04);box-shadow:0 0 14px #ffd24a55 inset,0 0 14px 4px #ffd24acc}
+.gCard[data-s="ur"] .gCardBack::after{content:"★";color:#ffe39a;text-shadow:0 0 14px #f0c76a}
+.gCard[data-s="cr"] .gCardBack{border-color:#fff;background:linear-gradient(135deg,#ff9ad8,#ffe27a,#8affc0,#8ad6ff,#c49bff);background-size:300% 300%;animation:gRb 3s linear infinite;box-shadow:0 0 16px 5px #6ad8ff}
+.gCard[data-s="cr"] .gCardBack::after{content:"✦";color:#fff;text-shadow:0 0 10px #fff}
+@keyframes gRb{50%{background-position:100% 100%}}
+.gCard.gPromo .gCardBack{animation:gPr .9s ease-in-out}
+@keyframes gPr{0%,100%{transform:scale(1)}20%{transform:scale(1.08) rotate(-3deg)}40%{transform:scale(1.08) rotate(3deg)}60%{transform:scale(1.18);filter:brightness(2.2)}}
+.gCard.gPromo::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,#fff,#fff0 60%);animation:gPf .9s ease-out forwards;pointer-events:none;z-index:3}
+@keyframes gPf{0%,50%{opacity:0;transform:scale(.3)}70%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+.gOpenFx .pk{transition:box-shadow .4s}
+.gOpenFx .pk.gsr{box-shadow:0 0 0 3px #d9b6ff,0 0 44px 10px #b56bffcc}
+.gOpenFx .pk.gur{box-shadow:0 0 0 3px #ffe27a,0 0 54px 16px #ffd24add;animation:gpkShk .08s infinite}
+.gOpenFx .pk.gcr{animation:gpkShk .06s infinite,gPkHue 1.2s linear infinite}
+@keyframes gPkHue{0%,100%{box-shadow:0 0 0 3px #fff,0 0 60px 20px #ff9ad8}25%{box-shadow:0 0 0 3px #fff,0 0 60px 20px #ffe27a}50%{box-shadow:0 0 0 3px #fff,0 0 60px 20px #8affc0}75%{box-shadow:0 0 0 3px #fff,0 0 60px 20px #8ad6ff}}
+.gOpenFx .pk.gJump{animation:gPkJ .5s ease-out}
+@keyframes gPkJ{40%{transform:scale(1.12);filter:brightness(2)}}
+.gRays{position:absolute;left:50%;top:46%;width:160vmax;height:160vmax;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .5s;-webkit-mask:radial-gradient(circle,#000 8%,#0000 40%);mask:radial-gradient(circle,#000 8%,#0000 40%);animation:gRaySpin 14s linear infinite}
+.gRays.gsr{background:repeating-conic-gradient(#b56bff66 0 5deg,#0000 5deg 15deg)}.gRays.gur{background:repeating-conic-gradient(#ffd24a77 0 5deg,#0000 5deg 15deg)}.gRays.gcr{background:repeating-conic-gradient(#ffffff77 0 5deg,#0000 5deg 15deg)}
+.gRays.on{opacity:.55}
+@keyframes gRaySpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 </style>
 <!-- 遊ばれている回数を数える（GoatCounter：個人情報・クッキーなし） -->
 <script data-goatcounter="https://coremon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
@@ -2717,7 +2744,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.78.4</div>
+ <div class="tVer" id="tVer">ver.5.79.0</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3419,7 +3446,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.78.4</div>
+  <div class="aboutVer" id="aboutVer">ver.5.79.0</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -7678,6 +7705,13 @@ function renderCodex(){
 
 /* ================= ガチャ(ベータ演出) ================= */
 const GACHA_TABLE=[{r:"N",w:55},{r:"R",w:30},{r:"SR",w:11},{r:"UR",w:3.5},{r:"CR",w:0.5}];
+let gachaShow=[];   // 裏に見せるレア度（12/29）：URやCRは、ときどき1つ下に見せておいて、めくる時に昇格する
+function gShowOf(c){const r=(c.rarity||"N").toLowerCase();if(c.gItem)return "r";if(r=="ur"&&Math.random()<.35)return "sr";if(r=="cr"&&Math.random()<.5)return "ur";return r=="n"?"r":r}
+function gTapCard(i,d){if(gachaOpened[i]||d.dataset.busy)return;const c=gachaBatch[i],r=(c.rarity||"N").toLowerCase();
+ if(!c.gItem&&gachaShow[i]!==r&&(r=="ur"||r=="cr")){d.dataset.busy=1;d.classList.add("gPromo");sfx("cast");
+  setTimeout(()=>{gachaShow[i]=r;d.dataset.s=r},450);setTimeout(()=>{d.classList.remove("gPromo");delete d.dataset.busy;flipGachaCard(i);gAllCheck()},1100);return}
+ flipGachaCard(i);gAllCheck()}
+function gAllCheck(){if(gachaBatch.every((c,i)=>gachaOpened[i])){$("gachaOpenAllBtn").classList.add("hide");$("gachaSkip").classList.add("off")}}
 let gachaBusy=false,gachaBatch=[],gachaOpened=[],gachaNew=[],gachaShard=[],gachaSaved=[],gachaAnimStart=0,gachaFly=false;
 // ◆点滅を全カードで同期させる（めくった時刻に依らず共通の位相にする）
 function gachaShardDelay(){return (-(((Date.now()-gachaAnimStart)%1800)/1000))+"s"}
@@ -7882,8 +7916,15 @@ function showGachaResults(){
  const fx=document.createElement("div");fx.className="gOpenFx";fx.id="gOpenFx";
  fx.innerHTML='<div class="pk" style="'+(art?'background-image:url('+art+')':'background:linear-gradient(135deg,'+G.theme[0]+','+G.theme[1]+')')+'"></div><small>パックをあけています…</small>';
  fx.onclick=()=>gachaIntroEnd();document.body.appendChild(fx);sfx("draw");
- gaT.push(setTimeout(()=>{const pk=fx.querySelector(".pk");if(pk)pk.classList.add("tear");gFlash();sfx("cast")},850));
- gaT.push(setTimeout(gachaIntroEnd,1300));
+ // パックの光（12/29）：いちばん良いカードの色に、段階的に変わる（URは紫→金、CRは金→虹）
+ gachaShow=[];const has=r=>gachaBatch.some(c=>!c.gItem&&c.rarity==r),best=has("CR")?"cr":has("UR")?"ur":has("SR")?"sr":"r";
+ const steps={r:[],sr:["sr"],ur:Math.random()<.5?["sr","ur"]:["ur"],cr:["ur","cr"]}[best];
+ if(best!="r"){const ry=document.createElement("div");ry.className="gRays g"+best;fx.insertBefore(ry,fx.firstChild)}
+ steps.forEach((st,k)=>gaT.push(setTimeout(()=>{const pk=fx.querySelector(".pk");if(!pk)return;pk.className="pk g"+st+" gJump";void pk.offsetWidth;pk.classList.remove("gJump");sfx(k==steps.length-1&&best!="sr"?"cast":"sel");
+  if(k==steps.length-1){const ry=fx.querySelector(".gRays");if(ry)ry.classList.add("on")}},500+k*700)));
+ const tOpen=500+steps.length*700+(best=="r"?350:400);
+ gaT.push(setTimeout(()=>{const pk=fx.querySelector(".pk");if(pk)pk.classList.add("tear");gFlash();sfx("cast")},tOpen));
+ gaT.push(setTimeout(gachaIntroEnd,tOpen+450));
 }
 let gaT=[];
 function gaStop(){gaT.forEach(clearTimeout);gaT=[];const fx=$("gOpenFx");if(fx)fx.remove()}
@@ -7891,9 +7932,8 @@ function gFlash(){const f=document.createElement("div");f.className="gFlashW";do
 function gachaIntroEnd(){if(!$("gOpenFx"))return;gaStop();
  gachaFly=true;setTimeout(()=>{gachaFly=false},900);
  const grid=$("gachaGrid");grid.classList.remove("gHold");renderGachaGrid();
- const n=gachaBatch.length;
- gachaBatch.forEach((c,i)=>gaT.push(setTimeout(()=>{if(!gachaOpened[i])flipGachaCard(i,true)},500+i*230)));
- gaT.push(setTimeout(gachaFlipDone,500+n*230+250))}
+ // タップで1枚ずつめくる（12/29にもどした）。「まとめて開く」でも開ける
+ if(gachaBatch.length>1)$("gachaOpenAllBtn").classList.remove("hide");gAllCheck()}
 // 全部めくれたら、NEW と SR以上を1枚ずつ大きく見せる
 function gachaFlipDone(){gaStop();$("gachaSkip").classList.add("off");
  const L=[];gachaBatch.forEach((c,i)=>{if(gachaNew[i]||c.rarity=="SR"||c.rarity=="UR"||c.rarity=="CR")L.push({card:c,isNew:gachaNew[i]})});
@@ -7982,10 +8022,11 @@ function renderGachaGrid(){
   const shardMark=gachaShard[i]?`<div class="gCardShard" style="animation-delay:${gachaShardDelay()}">◆</div>`:"";
   const d=document.createElement("div");
   d.className="gCard "+c.rarity.toLowerCase()+(opened?" flipped":"")+(gachaShard[i]?" shard":"");
+  if(gachaShow[i]==null)gachaShow[i]=gShowOf(c);d.dataset.s=gachaShow[i];
   if(gachaFly){d.classList.add("flyIn");d.style.animationDelay=(i*70)+"ms"}
   const sv=slotSleeve();
   d.innerHTML=`<div class="gCardInner"><div class="gCardFace gCardBack${sv=="std"?"":" slvBack "+slvCls(sv)}"></div><div class="gCardFace gCardFront">${face}${shardMark}</div></div>`;
-  d.onclick=()=>flipGachaCard(i);
+  d.onclick=()=>gTapCard(i,d);
   g.appendChild(d)})}
 function flipGachaCard(i,quiet,silent){const c=gachaBatch[i];
  if(!gachaOpened[i]){gachaOpened[i]=true;
@@ -8029,7 +8070,7 @@ function advanceRareQueue(){
  gachaRareQueue.index++;
  if(gachaRareQueue.index>=gachaRareQueue.cards.length){gachaRareQueue=null;$("ov").classList.remove("show");return}
  showRareCard(gachaRareQueue.cards[gachaRareQueue.index])}
-function openAllGacha(){let any=false;const rareReveals=[];
+function openAllGacha(){let any=false;const rareReveals=[];$("gachaOpenAllBtn").classList.add("hide");$("gachaSkip").classList.add("off");
  gachaBatch.forEach((c,i)=>{if(!gachaOpened[i]){gachaOpened[i]=true;any=true;
   if(!gachaSaved[i]){gachaShard[i]=ownedCount(c.id)>=CARD_MAX;gachaNew[i]=unlockCard(c.id);onGachaPull();gachaSaved[i]=true}
   giveGachaRw(i);
