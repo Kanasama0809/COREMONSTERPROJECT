@@ -2717,7 +2717,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.78.0</div>
+ <div class="tVer" id="tVer">ver.5.78.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3419,7 +3419,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.78.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.78.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -7984,7 +7984,7 @@ function renderGachaGrid(){
   d.className="gCard "+c.rarity.toLowerCase()+(opened?" flipped":"")+(gachaShard[i]?" shard":"");
   if(gachaFly){d.classList.add("flyIn");d.style.animationDelay=(i*70)+"ms"}
   const sv=slotSleeve();
-  d.innerHTML=`<div class="gCardInner"><div class="gCardFace gCardBack${sv=="std"?"":" slvBack "+slvCls(sv)}"></div><div class="gCardFace gCardFront">${face}${c.gItem?"":fzH("gcCs",c.cost)+fzH("gcRr",c.rarity||"N")}${shardMark}</div></div>`;
+  d.innerHTML=`<div class="gCardInner"><div class="gCardFace gCardBack${sv=="std"?"":" slvBack "+slvCls(sv)}"></div><div class="gCardFace gCardFront">${face}${shardMark}</div></div>`;
   d.onclick=()=>flipGachaCard(i);
   g.appendChild(d)})}
 function flipGachaCard(i,quiet,silent){const c=gachaBatch[i];
@@ -10610,7 +10610,7 @@ function showD2(c){const img=CARD_IMAGES[c.id]||(c.baseId&&CARD_IMAGES[c.baseId]
  $("dc").className="dc dc2 rar-"+r;$("ov").classList.remove("acqOn");
  const box=(cl,lb,v,sp)=>`<div class="bx2 ${cl}"${sp?' style="grid-column:span 2"':''}><small>${lb}</small><b>${v}</b></div>`;
  $("dc").innerHTML=`<div class=d2art>${img?`<img src="${img}">`:`<div class=d2ph>${c.type=="monster"?"👾":"✨"}</div>`}${fzH("d2rar",c.rarity||"N")}</div>
-  <div class=d2pan><div class=d2nm>${dNameHtml(c)}</div><div class=d2box>${box("c","コスト",c.cost)}${c.type=="monster"?box("a","⚔️ ATK",c.atk)+box("d","🛡️ DEF",c.def):box("s","しゅるい","呪文",1)}</div>
+  <div class=d2pan><div class=d2nm>${dNameHtml(c)}</div><div class=d2box>${box("c","コスト",c.cost)}${c.type=="monster"?box("a","⚔️ ATK",c.atk)+box("d","🛡️ DEF",c.def):box("s","じゅもん","呪文",1)}</div>
   <div class=d2ab>${markTerms(c.text)||"効果なし"}${termNotes(c)}</div></div>`;
  if(blockAsk)$("blockPop").classList.remove("show");
  $("ov").classList.add("show")}
