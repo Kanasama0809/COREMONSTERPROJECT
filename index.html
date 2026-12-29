@@ -2766,7 +2766,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.81.1</div>
+ <div class="tVer" id="tVer">ver.5.81.2</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3468,7 +3468,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.81.1</div>
+  <div class="aboutVer" id="aboutVer">ver.5.81.2</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -8267,8 +8267,8 @@ function gachaBlockHtml(G){const art=gachaArtUrl(G),no=gachaNum(G),pool=gachaPoo
 let gachaTab=null,gachaPageId=null;
 function gachaGroups3(){const L=visibleGachas();
  return {ev:L.filter(G=>G.whenEvent),
-  sp:[...L.filter(G=>G.needTicket),...L.filter(G=>!G.whenEvent&&!G.needTicket&&(G.limit||G.dailyLimit))],
-  st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit&&!G.needTicket).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
+  sp:[...L.filter(G=>G.needTicket),...L.filter(G=>!G.whenEvent&&!G.needTicket&&(G.limit||G.dailyLimit||G.end))],
+  st:L.filter(G=>!G.whenEvent&&!G.limit&&!G.dailyLimit&&!G.needTicket&&!G.end).sort((a,b)=>gachaNum(a).localeCompare(gachaNum(b),"ja",{numeric:true}))}}
 function gachaTabOf(G){const g=gachaGroups3();return ["ev","sp","st"].find(k=>g[k].some(x=>x.id===G.id))||"st"}
 function gachaTagHtml(G,cls){const sp=!!(G.needTicket||G.limit||G.dailyLimit||G.end)&&!G.whenEvent,ev=!!G.whenEvent;
  return '<span class="'+cls+(ev?' ev':sp?' sp':'')+'">'+escH(G.needTicket?tkOf(G.needTicket).icon+"×"+tickets(G.needTicket):(ev||sp)?gachaPeriodText(G):"常設")+'</span>'}
