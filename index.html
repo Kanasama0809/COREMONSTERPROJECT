@@ -2766,7 +2766,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <div class="tSpacer"></div>
  <div id="titleStart" class="tLoad">読み込み中…</div>
  <div id="titleSave" class="tSave hide"></div>
- <div class="tVer" id="tVer">ver.5.81.0</div>
+ <div class="tVer" id="tVer">ver.5.81.1</div>
 </div>
 
 <div id="topCover"></div><div id="app">
@@ -3468,7 +3468,7 @@ body.calm .phaseCut.go{animation:pcFade 1s ease-out forwards}
  <h3>このアプリについて</h3>
  <div class="aboutBody">
   <div class="aboutName dot">CORE MONSTERS</div>
-  <div class="aboutVer" id="aboutVer">ver.5.81.0</div>
+  <div class="aboutVer" id="aboutVer">ver.5.81.1</div>
   <div class="aboutRow">開発：かな（KanasamaGames）</div>
   <div class="aboutNote">カードのイラストは画像生成AIを使用して作成しています。</div>
  </div>
@@ -3730,16 +3730,16 @@ const P=[{"id":"aichu","name":"アイチュ","sortName":"あいちゅ","type":"m
 {"type": "monster", "id": "tyn08", "name": "被検体MP-001 バグジー", "sortName": "ひけんたいえむぴーぜろぜろいちばぐじー", "cost": 7, "atk": 4500, "def": 4000, "text": "登場時、相手のモンスター1体に【感電2000】を与える。このモンスターが破壊された時、相手のモンスター1体に【感電2000】を与える", "rarity": "CR", "onActs": [{"a": "shock", "t": "one", "x": 2000}], "deathActs": [{"a": "shock", "t": "one", "x": 2000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
 {"type": "monster", "id": "tyn09", "name": "正義執行 シエル・ダン", "sortName": "せいぎしっこうしえるだん", "cost": 9, "atk": 4000, "def": 6000, "text": "登場時、相手のモンスター全てのATKとDEFを2000にする", "rarity": "CR", "onActs": [{"a": "setStatsAll", "x": 2000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
 {"type": "monster", "id": "tyn10", "name": "欲の解放 ヘンリー", "sortName": "よくのかいほうへんりー", "cost": 6, "atk": 5000, "def": 3000, "text": "突撃。このモンスターが破壊された時、相手プレイヤーに1500ダメージ", "rarity": "CR", "charge": 1, "deathActs": [{"a": "dmg", "x": 1500}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo01", "name": "ピクニック中の勇者 コウ", "sortName": "ぴくにっくちゅうのゆうしゃこう", "cost": 7, "atk": 4500, "def": 5000, "text": "守護。登場時、自分のHPを+3000する。自分のほかのモンスター全てのDEF+1000", "rarity": "CR", "guard": 1, "onActs": [{"a": "heal", "x": 3000}], "pas": [{"aDef": 1000, "aTo": "others"}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo02", "name": "映画鑑賞中の勇者 アン", "sortName": "えいがかんしょうちゅうのゆうしゃあん", "cost": 7, "atk": 5000, "def": 4000, "text": "【突破】登場時、相手の手札を2枚ランダムに捨てさせる", "rarity": "CR", "pas": [{"pierce": 1}], "onActs": [{"a": "discardEnemy", "n": 2}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo03", "name": "バーベキュー中の勇者 ヒエン", "sortName": "ばーべきゅーちゅうのゆうしゃひえん", "cost": 8, "atk": 5500, "def": 4500, "text": "突撃。登場時、相手のモンスター全てに【感電1500】を与える", "rarity": "CR", "charge": 1, "onActs": [{"a": "shock", "t": "all", "x": 1500}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo04", "name": "温泉中の勇者 ミスズイ", "sortName": "おんせんちゅうのゆうしゃみすずい", "cost": 7, "atk": 4000, "def": 5500, "text": "登場時、自分のHPを+4000する。自分のターン終了時、自分のHPを+1000する", "rarity": "CR", "onActs": [{"a": "heal", "x": 4000}], "endActs": [{"a": "heal", "x": 1000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo05", "name": "家庭菜園中の勇者 コモク", "sortName": "かていさいえんちゅうのゆうしゃこもく", "cost": 7, "atk": 4000, "def": 6000, "text": "守護。貫通されない。自分のターン開始時、自分のHPを+1000する", "rarity": "CR", "guard": 1, "noPierce": 1, "startActs": [{"a": "heal", "x": 1000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo06", "name": "ゲーム中の勇者 ライカ", "sortName": "げーむちゅうのゆうしゃらいか", "cost": 8, "atk": 5000, "def": 4000, "text": "突撃。二回攻撃。攻撃時、相手のモンスター1体に【感電1000】を与える", "rarity": "CR", "charge": 1, "double": 1, "atkActs": [{"a": "shock", "t": "one", "x": 1000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo07", "name": "かき氷中の勇者 セツ", "sortName": "かきごおりちゅうのゆうしゃせつ", "cost": 7, "atk": 4000, "def": 5000, "text": "登場時、相手のモンスター全てを【凍結】する", "rarity": "CR", "onActs": [{"a": "freeze", "t": "all"}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo08", "name": "お花見中の勇者 ハヤテ", "sortName": "おはなみちゅうのゆうしゃはやて", "cost": 8, "atk": 5500, "def": 4000, "text": "突撃。二回攻撃。【連撃3】ATK+2000", "rarity": "CR", "charge": 1, "double": 1, "pas": [{"if": "ren3", "atk": 2000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo09", "name": "ジョギング中の勇者 イキル", "sortName": "じょぎんぐちゅうのゆうしゃいきる", "cost": 6, "atk": 4500, "def": 4000, "text": "突撃。登場時、自分の山札を2枚ドローする", "rarity": "CR", "charge": 1, "onActs": [{"a": "draw", "n": 2}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
-{"type": "monster", "id": "tyo10", "name": "昼寝中の勇者 デス", "sortName": "ひるねちゅうのゆうしゃです", "cost": 8, "atk": 5000, "def": 5000, "text": "このモンスターが破壊された時、相手のATKが一番高いモンスター1体を破壊する", "rarity": "CR", "deathActs": [{"a": "kill", "topAtk": 1}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo01", "name": "ピクニック中の勇者 コウ", "sortName": "ぴくにっくちゅうのゆうしゃこう", "cost": 8, "atk": 6000, "def": 4000, "text": "自分の偶数回目のターンなら、このモンスターのコストを-2する。登場時、相手のDEF2000以下のモンスター全てを破壊する。自分のHPを+3000する", "rarity": "CR", "even": 2, "onActs": [{"a": "killAll", "maxDef": 2000}, {"a": "heal", "x": 3000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo02", "name": "映画鑑賞中の勇者 アン", "sortName": "えいがかんしょうちゅうのゆうしゃあん", "cost": 9, "atk": 4500, "def": 6500, "text": "自分の奇数回目のターンなら、このモンスターのコストを-2する。相手のモンスターの召喚コストと、呪文のコストを+1する", "rarity": "CR", "odd": 2, "aura": "allCost", "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo03", "name": "バーベキュー中の勇者 ヒエン", "sortName": "ばーべきゅーちゅうのゆうしゃひえん", "cost": 7, "atk": 5000, "def": 3000, "text": "突撃。二回攻撃", "rarity": "CR", "charge": 1, "double": 1, "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo04", "name": "温泉中の勇者 ミスズイ", "sortName": "おんせんちゅうのゆうしゃみすずい", "cost": 6, "atk": 3500, "def": 3500, "text": "登場時、自分の山札を3枚ドローする", "rarity": "CR", "onActs": [{"a": "draw", "n": 3}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo05", "name": "家庭菜園中の勇者 コモク", "sortName": "かていさいえんちゅうのゆうしゃこもく", "cost": 5, "atk": 2500, "def": 5500, "text": "守護。貫通されない", "rarity": "CR", "guard": 1, "noPierce": 1, "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo06", "name": "ゲーム中の勇者 ライカ", "sortName": "げーむちゅうのゆうしゃらいか", "cost": 8, "atk": 3500, "def": 3000, "text": "突撃。二回攻撃。攻撃時、相手のモンスター全てに【感電1000】を与える", "rarity": "CR", "charge": 1, "double": 1, "atkActs": [{"a": "shock", "t": "all", "x": 1000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo07", "name": "かき氷中の勇者 セツ", "sortName": "かきごおりちゅうのゆうしゃせつ", "cost": 8, "atk": 4000, "def": 6000, "text": "守護。貫通されない。登場時、相手のモンスター全てを【凍結】する", "rarity": "CR", "guard": 1, "noPierce": 1, "onActs": [{"a": "freeze", "t": "all"}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo08", "name": "お花見中の勇者 ハヤテ", "sortName": "おはなみちゅうのゆうしゃはやて", "cost": 7, "atk": 5000, "def": 4000, "text": "突撃。【連撃2】ATK+1500／【連撃3】ATK+3000にする／【連撃4】さらに二回攻撃を得る", "rarity": "CR", "charge": 1, "pas": [{"if": "ren2", "atk": 1500}, {"if": "ren3", "atk": 1500}, {"if": "ren4", "renDbl": 1}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo09", "name": "ジョギング中の勇者 イキル", "sortName": "じょぎんぐちゅうのゆうしゃいきる", "cost": 6, "atk": 4000, "def": 4500, "text": "突撃。このモンスターが破壊された時、自分のHPを+3000する", "rarity": "CR", "charge": 1, "deathActs": [{"a": "heal", "x": 3000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
+{"type": "monster", "id": "tyo10", "name": "昼寝中の勇者 デス", "sortName": "ひるねちゅうのゆうしゃです", "cost": 6, "atk": 4000, "def": 4500, "text": "守護。このモンスターが破壊された時、相手プレイヤーに3000ダメージ", "rarity": "CR", "guard": 1, "deathActs": [{"a": "dmg", "x": 3000}], "pack": 108, "promo": 1, "event": 1, "ty": 1},
 {"id": "b3l23cr", "type": "monster", "cost": 8, "name": "新月の黒龍 ノワールナ", "rarity": "CR", "atk": 5000, "def": 5500, "text": "自分の奇数回目のターンなら、このモンスターのコストを-2する。登場時、次の自分のターンの開始まで、相手のモンスター全てのATKを-1500する", "odd": 2, "onActs": [{"a": "debuffAll", "atk": 1500}], "pack": 108, "b3": "l", "sortName": "しんげつのこくりゅうのわーるな", "baseId": "b3l23", "promo": 1, "event": 1, "ty": 1},
 {"id": "b2v05cr", "type": "monster", "cost": 6, "name": "雷鳴の大鷲", "rarity": "CR", "atk": 3500, "def": 2500, "text": "突撃。このモンスターとバトルした相手のモンスターに【感電2500】を与える", "charge": 1, "shockHit": 2500, "pack": 108, "b2": "v", "sortName": "らいめいのおおわし", "baseId": "b2v05", "promo": 1, "event": 1, "ty": 1},
 {"type": "monster", "id": "pv04cr", "name": "刻ノ将", "sortName": "ときのしょう", "cost": 5, "atk": 4000, "def": 2500, "text": "このモンスターが破壊された時、自分の山札を3枚墓地に置く", "death": "selfMill3", "rarity": "CR", "pack": 108, "promo": 1, "event": 1, "baseId": "pv04", "ty": 1},
@@ -10321,9 +10321,9 @@ if(S&&S.rule=="blood"&&c.type=="spell")return 0;   // へんてこ：命をけ�
  if(S&&S.costDown&&S.costDown[side]&&c.type=="monster"&&S.costDown[side].t===ownTurn(side)&&linkNameHit(S.costDown[side].name,c))v-=S.costDown[side].n;   // 王子のおこづかい
  if((c.baseId||c.id)=="b2c03"&&S&&(side=="p"?S.pb:S.cb).some(m=>m&&m.runeAura))v-=1;   // 嵐龍騎士 ルネ
  let e=side=="p"?"c":"p";
- if(c.type=="monster"&&aura(e,"monsterCost"))v+=1;
+ if(c.type=="monster"&&(aura(e,"monsterCost")||aura(e,"allCost")))v+=1;
  if(c.type=="monster"&&S&&S.sumTax&&S.sumTax[side])v+=S.sumTax[side];   // 影の執事 ノクス
- if(c.type=="spell"&&aura(e,"spellCost"))v+=1;
+ if(c.type=="spell"&&(aura(e,"spellCost")||aura(e,"allCost")))v+=1;   // 映画鑑賞中の勇者 アン：モンスターも呪文も+1
  return Math.max(0,v)}
 function lane(B,c){return B.findIndex(x=>x&&x.uid==c.uid)}
 function at(c,side){if(!c)return 0;let B=side=="p"?S.pb:S.cb,i=lane(B,c),v=(c.atk||0)+(c.buff||0)+(c.permAtk||0);
